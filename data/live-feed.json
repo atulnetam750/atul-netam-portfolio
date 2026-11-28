@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T09:57:59Z",
+  "updated_at": "2026-11-28T18:07:09Z",
   "summary": {
     "total_videos": 22,
     "total_views": 67971,
@@ -20,10 +20,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/rZQpZJmWoqc/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=rZQpZJmWoqc"
+      "url": "https://www.youtube.com/watch?v=rZQpZJmWoqc",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "clVJVPqR3dk",
@@ -37,10 +38,11 @@
       "likes": 42,
       "likes_display": "42",
       "duration_sec": 794,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/clVJVPqR3dk/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=clVJVPqR3dk"
+      "url": "https://www.youtube.com/watch?v=clVJVPqR3dk",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "rjqJ6LEHvI0",
@@ -54,10 +56,11 @@
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/rjqJ6LEHvI0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=rjqJ6LEHvI0"
+      "url": "https://www.youtube.com/watch?v=rjqJ6LEHvI0",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "TvVsvxd3JwY",
@@ -71,10 +74,11 @@
       "likes": 1,
       "likes_display": "1",
       "duration_sec": 1960,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/TvVsvxd3JwY/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=TvVsvxd3JwY"
+      "url": "https://www.youtube.com/watch?v=TvVsvxd3JwY",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "nG_WrINs7Xc",
@@ -88,10 +92,11 @@
       "likes": 4,
       "likes_display": "4",
       "duration_sec": 653,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/nG_WrINs7Xc/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=nG_WrINs7Xc"
+      "url": "https://www.youtube.com/watch?v=nG_WrINs7Xc",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "MgChUJknAlM",
@@ -105,10 +110,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/MgChUJknAlM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=MgChUJknAlM"
+      "url": "https://www.youtube.com/watch?v=MgChUJknAlM",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "iteSkoeMiW4",
@@ -122,10 +128,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/iteSkoeMiW4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=iteSkoeMiW4"
+      "url": "https://www.youtube.com/watch?v=iteSkoeMiW4",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "LqjeIpjBqUs",
@@ -139,10 +146,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 39,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/LqjeIpjBqUs/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=LqjeIpjBqUs"
+      "url": "https://www.youtube.com/watch?v=LqjeIpjBqUs",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "bFrQvd7bczw",
@@ -156,10 +164,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 63,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/bFrQvd7bczw/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=bFrQvd7bczw"
+      "url": "https://www.youtube.com/watch?v=bFrQvd7bczw",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "2Y4tfLnULdI",
@@ -173,10 +182,11 @@
       "likes": 34,
       "likes_display": "34",
       "duration_sec": 817,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/2Y4tfLnULdI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=2Y4tfLnULdI"
+      "url": "https://www.youtube.com/watch?v=2Y4tfLnULdI",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "xIIu44nAJAQ",
@@ -190,10 +200,11 @@
       "likes": 9,
       "likes_display": "9",
       "duration_sec": 1496,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/xIIu44nAJAQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=xIIu44nAJAQ"
+      "url": "https://www.youtube.com/watch?v=xIIu44nAJAQ",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "vatiFZ1jc_E",
@@ -207,10 +218,11 @@
       "likes": 20,
       "likes_display": "20",
       "duration_sec": 1257,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/vatiFZ1jc_E/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=vatiFZ1jc_E"
+      "url": "https://www.youtube.com/watch?v=vatiFZ1jc_E",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "wzFw2Rga438",
@@ -224,10 +236,11 @@
       "likes": 4,
       "likes_display": "4",
       "duration_sec": 690,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/wzFw2Rga438/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=wzFw2Rga438"
+      "url": "https://www.youtube.com/watch?v=wzFw2Rga438",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "YWD5c-k6l4s",
@@ -241,10 +254,11 @@
       "likes": 5,
       "likes_display": "5",
       "duration_sec": 542,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/YWD5c-k6l4s/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=YWD5c-k6l4s"
+      "url": "https://www.youtube.com/watch?v=YWD5c-k6l4s",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "CZdfSLwGMXg",
@@ -258,10 +272,11 @@
       "likes": 25,
       "likes_display": "25",
       "duration_sec": 819,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/CZdfSLwGMXg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=CZdfSLwGMXg"
+      "url": "https://www.youtube.com/watch?v=CZdfSLwGMXg",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "HIauWkdd1eA",
@@ -275,10 +290,11 @@
       "likes": 6,
       "likes_display": "6",
       "duration_sec": 945,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/HIauWkdd1eA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=HIauWkdd1eA"
+      "url": "https://www.youtube.com/watch?v=HIauWkdd1eA",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "0ndXpLlI0nA",
@@ -292,10 +308,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 117,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/0ndXpLlI0nA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=0ndXpLlI0nA"
+      "url": "https://www.youtube.com/watch?v=0ndXpLlI0nA",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "rdm41bY4z3s",
@@ -309,10 +326,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/rdm41bY4z3s/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=rdm41bY4z3s"
+      "url": "https://www.youtube.com/watch?v=rdm41bY4z3s",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "j3jYKuVND7o",
@@ -326,10 +344,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 90,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/j3jYKuVND7o/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=j3jYKuVND7o"
+      "url": "https://www.youtube.com/watch?v=j3jYKuVND7o",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "eWHFSFtjqXg",
@@ -343,10 +362,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/eWHFSFtjqXg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=eWHFSFtjqXg"
+      "url": "https://www.youtube.com/watch?v=eWHFSFtjqXg",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "Kko20g5ALiE",
@@ -360,10 +380,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 103,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/Kko20g5ALiE/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Kko20g5ALiE"
+      "url": "https://www.youtube.com/watch?v=Kko20g5ALiE",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "6KJ_8Xw2AC4",
@@ -377,10 +398,11 @@
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
-      "stats_status": "fresh",
+      "stats_status": "stale",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/6KJ_8Xw2AC4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6KJ_8Xw2AC4"
+      "url": "https://www.youtube.com/watch?v=6KJ_8Xw2AC4",
+      "error": "HTTP Error 429: Too Many Requests"
     }
   ],
   "ibc24_narayanpur": [
