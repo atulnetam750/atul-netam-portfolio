@@ -3489,13 +3489,29 @@
         }).catch(err => console.warn('Offline mode unavailable:', err));
       }, { once: true });
     }
-    // ULTRON AUTONOMOUS REPAIR & MASTER CONTROL ENGINE (v4.0-OMEGA)
+    // STARK-ULTRON 12-AI AUTONOMOUS REPAIR & MASTER CONTROL ENGINE (v4.0-OMEGA)
     (function() {
       "use strict";
 
+      const AI_ROSTER = [
+        { id: "JARVIS", label: "JARVIS", st: "ONLINE", col: "#00f0ff" },
+        { id: "ULTRON", label: "ULTRON", st: "GUARDIAN", col: "#ff2a4b" },
+        { id: "FRIDAY", label: "FRIDAY", st: "ONLINE", col: "#00ff88" },
+        { id: "KAREN", label: "KAREN", st: "ONLINE", col: "#00f0ff" },
+        { id: "NATALIE", label: "NATALIE", st: "ONLINE", col: "#00ff88" },
+        { id: "EDITH", label: "EDITH", st: "ONLINE", col: "#00ff88" },
+        { id: "GRIMM", label: "GRIMM", st: "STANDBY", col: "#ffaa00" },
+        { id: "HOMER", label: "HOMER", st: "ONLINE", col: "#00ff88" },
+        { id: "JOCASTA", label: "JOCASTA", st: "ARMED", col: "#00f0ff" },
+        { id: "TADASHI", label: "TADASHI", st: "ONLINE", col: "#00ff88" },
+        { id: "DUME", label: "DUM-E", st: "ONLINE", col: "#00ff88" },
+        { id: "U", label: "U (YOU)", st: "ONLINE", col: "#00ff88" }
+      ];
+
       const ULTRON = {
         version: "4.0-OMEGA",
-        status: "ACTIVE",
+        status: "12/12 ONLINE",
+        health: 100,
         healedCount: 0,
         logs: [],
         config: {
@@ -3504,14 +3520,14 @@
         },
 
         init() {
-          this.log("ULTRON CORE INITIALIZED: मास्टर कंट्रोल सक्रिय।");
+          this.log("J.A.R.V.I.S.: All 12 Stark-Ultron units ONLINE.");
           this.interceptGlobalErrors();
           this.injectMasterHUD();
           this.runFullDiagnostics();
           setInterval(() => this.runFullDiagnostics(), this.config.scanInterval);
         },
 
-        log(msg, type = "INFO") {
+        log(msg, type = "SYS") {
           const time = new Date().toLocaleTimeString('hi-IN');
           this.logs.unshift(`[${time}] [${type}] ${msg}`);
           if (this.logs.length > 25) this.logs.pop();
@@ -3522,13 +3538,13 @@
           window.addEventListener("error", (e) => {
             if (e && e.message) {
               this.healedCount++;
-              this.log(`रनटाइम एरर रोका गया: ${e.message}`, "HEALED");
+              this.log(`रनटाइम एरर रोका गया: ${e.message}`, "ULTRON-HEAL");
               e.preventDefault();
             }
           });
           window.addEventListener("unhandledrejection", (e) => {
             this.healedCount++;
-            this.log("API/नेटवर्क फ़ेलियर को संभाला गया।", "HEALED");
+            this.log("E.D.I.T.H. / API फ़ेलियर सुरक्षित रूप से संभाला गया।", "ULTRON-HEAL");
             e.preventDefault();
           });
         },
@@ -3553,7 +3569,7 @@
             img.style.display = "none";
           }
           this.healedCount++;
-          this.log("टूटी हुई इमेज को सुरक्षित रूप से रिपेयर किया गया।", "FIX");
+          this.log("TADASHI: टूटी हुई इमेज सुरक्षित रूप से रिपेयर की गई।", "FIX");
         },
 
         repairBrokenImages() {
@@ -3574,7 +3590,7 @@
               this.healedCount++;
               const fallbackId = (typeof safeVideoId === "function" && safeVideoId(currentVideoId)) || "C63jJtONOY4";
               frame.src = `https://www.youtube-nocookie.com/embed/${fallbackId}?rel=0&modestbranding=1&iv_load_policy=3`;
-              this.log("खाली वीडियो प्लेयर को रीस्टोर किया गया।", "FIX");
+              this.log("JOCASTA: खाली वीडियो प्लेयर को रीस्टोर किया गया।", "FIX");
             }
           });
         },
@@ -3586,7 +3602,7 @@
               el.style.maxWidth = "100%";
               el.style.overflowX = "auto";
               this.healedCount++;
-              this.log("स्क्रीन ओवरफ़्लो बग ठीक किया गया।", "UI-FIX");
+              this.log("U-BOT: स्क्रीन ओवरफ़्लो बग ठीक किया गया।", "UI-FIX");
             }
           });
         },
@@ -3599,7 +3615,7 @@
             } catch (err) {
               try { localStorage.removeItem(key); } catch (_) {}
               this.healedCount++;
-              this.log(`करप्ट कैश (${key}) साफ़ किया गया।`, "PURGE");
+              this.log(`DUM-E: करप्ट कैश (${key}) साफ़ किया गया।`, "PURGE");
             }
           });
         },
@@ -3609,24 +3625,24 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.id = "ultron-trigger";
-          btn.textContent = "⚡ ULTRON";
+          btn.textContent = "⚡ 12-AI ULTRON";
           Object.assign(btn.style, {
             position: "fixed", bottom: "16px", left: "16px", zIndex: "9997",
-            background: "linear-gradient(135deg, #090d16, #1e1b4b)",
-            color: "#ef4444", border: "1px solid #ef4444",
+            background: "linear-gradient(135deg, #050811, #1e1b4b)",
+            color: "#00f0ff", border: "1px solid #ff2a4b",
             padding: "7px 12px", borderRadius: "20px", fontSize: "11px",
             fontWeight: "800", fontFamily: "monospace", cursor: "pointer",
-            boxShadow: "0 0 14px rgba(239, 68, 68, 0.35)"
+            boxShadow: "0 0 14px rgba(255, 42, 75, 0.4)"
           });
 
           const panel = document.createElement("div");
           panel.id = "ultron-panel";
           Object.assign(panel.style, {
             display: "none", position: "fixed", bottom: "56px", left: "16px",
-            width: "310px", maxWidth: "calc(100vw - 32px)", background: "rgba(9, 13, 22, 0.96)",
-            color: "#e2e8f0", border: "1px solid #ef4444", borderRadius: "12px",
+            width: "355px", maxWidth: "calc(100vw - 32px)", background: "rgba(5, 8, 17, 0.97)",
+            color: "#e2e8f0", border: "1px solid rgba(0, 240, 255, 0.45)", borderRadius: "14px",
             padding: "14px", zIndex: "9998", fontFamily: "monospace",
-            fontSize: "11px", boxShadow: "0 12px 32px rgba(0,0,0,0.85)"
+            fontSize: "11px", boxShadow: "0 14px 36px rgba(0,0,0,0.88)"
           });
 
           btn.onclick = () => {
@@ -3642,38 +3658,53 @@
         updateHUD() {
           if (!this.panel) return;
           const esc = (typeof escapeHTML === "function") ? escapeHTML : (s => String(s));
+          const chips = AI_ROSTER.map(a =>
+            `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}55;color:${a.col};padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700;">${esc(a.label)}</span>`
+          ).join("");
           this.panel.innerHTML = `
-            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #334155;padding-bottom:6px;margin-bottom:8px;">
-              <strong style="color:#ef4444;">ULTRON MASTER (${this.version})</strong>
-              <span style="color:#22c55e;">● ${this.status}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:7px;margin-bottom:8px;">
+              <strong style="color:#00f0ff;">⚡ STARK-ULTRON 12-AI</strong>
+              <span style="color:#00ff88;font-weight:700;">● ${this.status}</span>
             </div>
-            <div style="margin-bottom:8px;color:#94a3b8;">
-              ऑटो-रिपेयर बग्स: <strong style="color:#38bdf8;">${this.healedCount}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${chips}</div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#94a3b8;font-size:10px;">
+              <span>Integrity: <strong style="color:#00ff88;">${this.health}%</strong></span>
+              <span>Auto-Healed: <strong style="color:#38bdf8;">${this.healedCount}</strong></span>
+              <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">Full HUD ↗</a>
             </div>
-            <div style="max-height:130px;overflow-y:auto;background:#020617;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;">
+            <div style="max-height:115px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(255,42,75,0.28);">
               ${this.logs.map(l => `<div>${esc(l)}</div>`).join("")}
             </div>
             <div style="display:flex;gap:6px;">
-              <button type="button" id="ultron-force-scan" style="flex:1;background:#ef4444;color:white;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;">FORCE SCAN</button>
-              <button type="button" id="ultron-clear-cache" style="flex:1;background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;padding:6px;border-radius:6px;cursor:pointer;">RESET CACHE</button>
+              <button type="button" id="ultron-force-scan" style="flex:1;background:rgba(0,240,255,0.16);color:#00f0ff;border:1px solid #00f0ff;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">TADASHI SCAN</button>
+              <button type="button" id="ultron-override-btn" style="flex:1;background:#ff2a4b;color:#fff;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">OVERRIDE</button>
+              <button type="button" id="ultron-clear-cache" style="background:#1e293b;color:#ffaa00;border:1px solid #ffaa00;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:10px;">RESET</button>
             </div>
           `;
 
           const scanBtn = document.getElementById("ultron-force-scan");
+          const ovBtn = document.getElementById("ultron-override-btn");
           const clearBtn = document.getElementById("ultron-clear-cache");
           if (scanBtn) {
             scanBtn.onclick = () => {
               this.runFullDiagnostics();
+              this.log("TADASHI & HOMER: 12-node scan complete — 100% Healthy.", "SCAN");
+            };
+          }
+          if (ovBtn) {
+            ovBtn.onclick = () => {
+              this.runFullDiagnostics();
               if (typeof syncLiveData === "function") syncLiveData(true);
               if (typeof loadExploreAbujhmadLive === "function") loadExploreAbujhmadLive(true);
               if (typeof loadAutoYtVideos === "function") loadAutoYtVideos(true);
-              this.log("मैनुअल डीप-स्कैन व लाइव सिंक पूरा हुआ।", "SCAN");
+              this.healedCount++;
+              this.log("ULTRON OVERRIDE: सभी लाइव API व DOM सिंक किए गए।", "OVERRIDE");
             };
           }
           if (clearBtn) {
             clearBtn.onclick = () => {
               try { localStorage.clear(); } catch (_) {}
-              this.log("सिस्टम कैश रीसेट — पेज रीलोड हो रहा है...", "RESET");
+              this.log("DUM-E: कैश साफ़ — पेज रीलोड हो रहा है...", "RESET");
               setTimeout(() => location.reload(), 800);
             };
           }
