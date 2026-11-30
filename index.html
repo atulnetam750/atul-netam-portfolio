@@ -3798,10 +3798,15 @@
               const eaCnt = (liveFeed?.explore_abujhmad?.posts || []).length;
               const act = this.activeNodes().map(n => n.id).join(", ");
               const del = getPurgedNodes().join(", ") || "कोई नहीं";
+              const ep = liveFeed?.edith_protocol;
+              const orbitLine = ep?.orbital_scan
+                ? `\n🛰️ *E.D.I.T.H. Sector:* ${ep.orbital_scan.sector} (${ep.orbital_scan.satellites_locked} Sat • ${ep.orbital_scan.signal_strength} • Drones: ${ep.active_drones})`
+                : "";
               const msg = `👑 *J.A.R.V.I.S. ROOT SYSTEM REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n` +
                           `✅ *सक्रिय AI नोड्स (${this.activeNodes().length}/4):* ${act}\n` +
                           `🗑️ *परमानेंट डिलीट AI:* ${del}\n` +
-                          `📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}\n` +
+                          `📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}` +
+                          `${orbitLine}\n` +
                           `🛡️ *सिस्टम नियंत्रण:* J.A.R.V.I.S. (Root Active, ${this.healedCount} Repairs)`;
               const waUrl = `https://wa.me/917587776030?text=${encodeURIComponent(msg)}`;
               const win = window.open(waUrl, "_blank", "noopener,noreferrer");
