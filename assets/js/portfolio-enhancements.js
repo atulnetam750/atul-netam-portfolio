@@ -2,6 +2,8 @@ import "./config.js";
 import { supabase, supabaseReady } from "./supabase-client.js";
 
 const config = window.PORTFOLIO_CONFIG || {};
+// Guard public visitors from seeing a broken unconfigured AI launcher/error banner.
+if (supabaseReady) {
 const css = `
 #an-chat-launcher{position:fixed;right:20px;bottom:22px;z-index:9998;border:0;border-radius:999px;padding:14px 18px;background:#e7b84b;color:#111;font-weight:800;box-shadow:0 12px 35px #0006;cursor:pointer}
 #an-chat-panel{position:fixed;right:18px;bottom:84px;z-index:9999;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 120px));display:none;flex-direction:column;background:#11141d;color:#f7f7f7;border:1px solid #373b49;border-radius:18px;box-shadow:0 20px 70px #0009;overflow:hidden;font:14px/1.45 system-ui,sans-serif}
@@ -143,4 +145,5 @@ if (contactForm && supabaseReady) {
     if (error) { alert("संदेश भेजा नहीं जा सका। कृपया दोबारा प्रयास करें।"); }
     else { alert("आपका संदेश भेज दिया गया है। धन्यवाद!"); contactForm.reset(); }
   });
+}
 }

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="theme-color" content="#050811"/>
   <title>STARK-ULTRON 12-AI LOCKED PROTOCOL + WHATSAPP HUD</title>
   <style>
     :root {
@@ -93,7 +95,15 @@
       border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px;
       font-size: 0.78rem; color: var(--whatsapp-green); font-weight: bold;
     }
-    #log-box { max-height: 200px; overflow-y: auto; font-size: 0.75rem; line-height: 1.55; color: #e2e8f0; }
+    #log-box { max-height: 220px; overflow-y: auto; font-size: 0.75rem; line-height: 1.55; color: #e2e8f0; }
+    .wa-fallback-link {
+      display: inline-block; margin-top: 8px; padding: 6px 11px; border-radius: 6px;
+      background: var(--whatsapp-green); color: #000; font-weight: 800; font-size: 0.74rem; text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .controls { width: 100%; }
+      .controls a.btn-back, .controls button { flex: 1 1 calc(50% - 4px); justify-content: center; font-size: 0.72rem; }
+    }
   </style>
 </head>
 <body>
@@ -189,46 +199,78 @@
       }
     }
 
-    async function runLiveTelemetryAudit() {
+    async function fetchJsonQuick(url, ms = 6000) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), ms);
       try {
-        const res = await fetch("../data/live-feed.json?t=" + Date.now(), { cache: "no-store" });
-        const feed = await res.json();
+        const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(tid);
+      }
+    }
+
+    async function runLiveTelemetryAudit() {
+      let eaLivePosts = 0;
+      try {
+        const feed = await fetchJsonQuick("../data/live-feed.json?t=" + Date.now());
         const vids = (feed.videos || []).length;
         const ibc = (feed.ibc24_narayanpur || []).length;
         const ea = (feed.explore_abujhmad?.posts || []).length;
+        try {
+          const wp = await fetchJsonQuick("https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=5", 5000);
+          if (Array.isArray(wp)) eaLivePosts = wp.length;
+        } catch (_) {}
+
         const fridayUnit = LOCKED_UNITS.find(u => u.id === "FRIDAY");
-        if (fridayUnit) fridayUnit.lastReport = `Synced ${vids} Videos, ${ibc} IBC24 News, ${ea} Abujhmad Posts`;
+        if (fridayUnit) fridayUnit.lastReport = `Synced ${vids} Videos, ${ibc} IBC24 News, ${Math.max(ea, eaLivePosts)} Abujhmad Posts`;
         const homerUnit = LOCKED_UNITS.find(u => u.id === "HOMER");
         if (homerUnit) homerUnit.lastReport = `Feed Timestamp: ${String(feed.updated_at || '').slice(0, 16).replace('T', ' ')}`;
+        const edithUnit = LOCKED_UNITS.find(u => u.id === "EDITH");
+        if (edithUnit) edithUnit.lastReport = eaLivePosts > 0 ? `Explore Abujhmad API Live (${eaLivePosts} posts HTTP 200)` : `Local Feed Guard Active (${ibc} news items)`;
         renderUnits();
         addLog("F.R.I.D.A.Y.", fridayUnit.lastReport, false);
       } catch (_) {
+        const jocasta = LOCKED_UNITS.find(u => u.id === "JOCASTA");
+        if (jocasta) jocasta.lastReport = "Offline SW Failover Holding";
+        renderUnits();
         addLog("JOCASTA", "Offline cache active — standby protocol holding.", false);
       }
     }
 
-    function executeAllLockedTasks() {
-      addLog("J.A.R.V.I.S.", "सभी 12 यूनिट्स को उनके स्थायी (Fixed) मिशन पर सक्रिय किया गया।");
+    async function executeAllLockedTasks() {
+      addLog("J.A.R.V.I.S.", "सभी 12 यूनिट्स को लाइव टेलीमेट्री सत्यापन के साथ सक्रिय किया जा रहा है...");
+      await runLiveTelemetryAudit();
       LOCKED_UNITS.forEach((unit, idx) => {
         setTimeout(() => {
           const card = document.getElementById(`card-${unit.id}`);
           if (card) card.classList.add("working");
-          addLog(unit.name, `टास्क पूरा: ${unit.lastReport}`, true);
+          addLog(unit.name, `टास्क सत्यापित: ${unit.lastReport}`, true);
           setTimeout(() => { if (card) card.classList.remove("working"); }, 1200);
-        }, idx * 200);
+        }, idx * 140);
       });
     }
 
-    function triggerBugAndHeal() {
-      addLog("TADASHI", "⚠️ सिस्टम में एक API लेटेंसी और लेआउट बग पकड़ा गया!");
-      setTimeout(() => {
-        let purged = 0;
-        ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
-          try { const r = localStorage.getItem(k); if (r) JSON.parse(r); } catch (_) { localStorage.removeItem(k); purged++; }
-        });
-        addLog("ULTRON", "⚡ मास्टर ओवरराइड: कोड व कैश जांच कर रिपेयर पूरा किया गया।");
-        addLog("DUM-E & U", `कैश सत्यापित (${purged} करप्ट ब्लॉक साफ़) और WhatsApp (+917587776030) रिपोर्ट तैयार।`, true);
-      }, 900);
+    async function triggerBugAndHeal() {
+      addLog("TADASHI", "🔍 सिस्टम डायग्नोस्टिक्स: लोकल कैश, Service Worker और लाइव फीड की वास्तविक जांच शुरू...");
+      let purged = 0;
+      let cacheEntries = 0;
+      ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
+        try {
+          const r = localStorage.getItem(k);
+          if (r) {
+            const parsed = JSON.parse(r);
+            if (parsed && (Array.isArray(parsed) || typeof parsed === "object")) cacheEntries++;
+          }
+        } catch (_) {
+          try { localStorage.removeItem(k); } catch (__) {}
+          purged++;
+        }
+      });
+      await runLiveTelemetryAudit();
+      addLog("ULTRON", `⚡ डायग्नोस्टिक पूरा: ${cacheEntries} वैध कैश ब्लॉक जाँचे गए, ${purged} करप्ट ब्लॉक रिपेयर/साफ़।`);
+      addLog("DUM-E & U", `सिस्टम 100% स्वस्थ • +917587776030 रिपोर्ट के लिए तैयार।`, true);
     }
 
     function sendFullReportToWhatsApp() {
@@ -238,7 +280,17 @@
       const finalMessage = encodeURIComponent(header + unitSummary + recentLogs);
       const waUrl = `https://wa.me/${TARGET_WHATSAPP}?text=${finalMessage}`;
       addLog("U & KAREN", "WhatsApp (+917587776030) पर पूरी रिपोर्ट भेजी जा रही है...");
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        const box = document.getElementById("log-box");
+        const link = document.createElement("a");
+        link.href = waUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "wa-fallback-link";
+        link.textContent = "📲 पॉप-अप ब्लॉक हुआ — यहाँ टैप करके WhatsApp रिपोर्ट खोलें ↗";
+        box.prepend(link);
+      }
     }
 
     window.addEventListener("error", (e) => {

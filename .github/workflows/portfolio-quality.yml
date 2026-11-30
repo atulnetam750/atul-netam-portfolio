@@ -20,12 +20,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check JavaScript syntax
+      - name: Check JavaScript syntax & inline HTML scripts
         run: |
           node --check assets/js/config.js
           node --check assets/js/supabase-client.js
           node --check assets/js/portfolio-enhancements.js
           node --check admin/admin.js
+          node --check sw.js
+          python3 - <<'PY'
+          import re, subprocess, tempfile, pathlib
+          for html_path in ("index.html", "admin/ultron-hud.html"):
+            txt = pathlib.Path(html_path).read_text(encoding="utf-8")
+            scripts = [m for m in re.findall(r'<script(?![^>]*application/ld\+json)[^>]*>(.*?)</script>', txt, re.S) if m.strip()]
+            for idx, body in enumerate(scripts):
+              with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tmp:
+                tmp.write(body)
+                tmp.flush()
+                subprocess.run(["node", "--check", tmp.name], check=True)
+            print(f"Syntax OK: {html_path} ({len(scripts)} inline scripts)")
+          PY
       - name: Validate live feed JSON
         run: |
           python3 - <<'PY'

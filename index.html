@@ -11,13 +11,19 @@
   <meta property="og:title" content="Atul Netam | Video Journalist & Digital Creator"/>
   <meta property="og:description" content="Portfolio, ground reports, video archive and professional projects."/>
   <meta property="og:url" content="https://atulnetam750.github.io/atul-netam-portfolio/"/>
+  <meta property="og:image" content="https://atulnetam750.github.io/atul-netam-portfolio/atul-photo.jpg"/>
+  <meta property="og:image:alt" content="Atul Netam - Cameraman & Video Journalist (IBC24 News)"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Atul Netam | IBC24 Bastar News & Portfolio"/>
+  <meta name="twitter:description" content="22+ Ground Video Reports, Live YouTube Analytics & Narayanpur News Hub."/>
+  <meta name="twitter:image" content="https://atulnetam750.github.io/atul-netam-portfolio/atul-photo.jpg"/>
   <link rel="canonical" href="https://atulnetam750.github.io/atul-netam-portfolio/"/>
   <link rel="manifest" href="./manifest.webmanifest"/>
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png"/>
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <meta name="keywords" content="Atul Netam, Atul Netam IBC24, Narayanpur Journalist, Bastar Sandesh, AVS Bastar, Explore Abujhmad, Video Journalist Chhattisgarh"/>
+  <meta name="keywords" content="Atul Netam, Atul Netam IBC24, Narayanpur Journalist, Bastar Sandesh, Explore Abujhmad, Video Journalist Chhattisgarh"/>
 
   <!-- Google SEO Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -27,6 +33,7 @@
     "name": "Atul Netam",
     "alternateName": "अतुल नेताम",
     "jobTitle": "Cameraman & Video Journalist",
+    "image": "https://atulnetam750.github.io/atul-netam-portfolio/atul-photo.jpg",
     "worksFor": {
       "@type": "NewsMediaOrganization",
       "name": "IBC24 News Network"
@@ -41,6 +48,7 @@
     "url": "https://atulnetam750.github.io/atul-netam-portfolio/",
     "sameAs": [
       "https://exploreabujhmad.in/",
+      "https://www.youtube.com/@AtulNetam",
       "https://instagram.com/atul.netam",
       "https://x.com/Atulnetam21",
       "https://linkedin.com/in/atul-singh-netam-933ab6211",
@@ -484,7 +492,7 @@
       animation: blink 1.2s infinite;
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-    .ticker-scroll-wrap { overflow: hidden; white-space: nowrap; width: 100%; }
+    .ticker-scroll-wrap { overflow: hidden; white-space: nowrap; width: 100%; min-width: 0; flex: 1; }
     .ticker-items {
       display: inline-block;
       animation: tickerRun 36s linear infinite;
@@ -1130,6 +1138,21 @@
       display: flex; flex-direction: column; justify-content: space-between; transition: var(--ease);
     }
     .ea-post-card:hover { border-color: #10b981; transform: translateY(-2px); background: rgba(16,185,129,0.08); }
+    .ea-post-thumb {
+      width: 100%; height: 120px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #0a1412;
+    }
+    .ea-post-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proj-del-btn {
+      margin-left: auto; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5; font-size: 0.62rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; cursor: pointer;
+    }
+    .proj-del-btn:hover { background: #ef4444; color: #fff; }
+    @media (hover: none), (pointer: coarse) {
+      #cursor-glow { display: none !important; }
+    }
+    @media (max-width: 640px) {
+      footer { padding-bottom: 66px; }
+    }
     .ea-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 0.65rem; }
     .ea-post-tag { background: rgba(16,185,129,0.18); color: #6ee7b7; padding: 2px 7px; border-radius: 10px; font-weight: 700; }
     .ea-post-title { font-size: 0.84rem; font-weight: 800; color: #fff; line-height: 1.35; margin-bottom: 5px; }
@@ -1154,7 +1177,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <canvas id="fx-canvas"></canvas>
   <div id="cursor-glow"></div>
@@ -1190,12 +1213,12 @@
   <!-- 2. COMPACT HEADER -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="#top" class="brand">
         <span class="brand-badge">IBC24</span>
         <span class="brand-title">बस्तर <span>न्यूज़ & वीडियो हब</span></span>
       </a>
       <ul class="nav-menu">
-        <li><a href="#videos">वीडियो रिपोर्ट्स (22)</a></li>
+        <li><a href="#videos">वीडियो रिपोर्ट्स (<span id="navVidCount">23</span>)</a></li>
         <li><a href="#analytics">YouTube Analytics</a></li>
         <li><a href="#ibc-portal">IBC24 नारायणपुर न्यूज़</a></li>
         <li><a href="#explore-abujhmad">🌿 Explore Abujhmad</a></li>
@@ -1233,10 +1256,10 @@
         <p id="syncMetaLine">कैमरामैन अतुल नेताम की 22+ वीडियो रिपोर्ट्स, लाइव YouTube Likes/Views एनालिटिक्स एवं IBC24 पोर्टल से ऑटो-अपडेटेड खबरें</p>
       </div>
       <div class="hub-quick-kpis">
-        <div class="kpi-chip"><strong id="topTotalVideos">23</strong><span>रिपोर्ट्स</span></div>
-        <div class="kpi-chip"><strong id="topTotalViews">67,778</strong><span>कुल Views</span></div>
+        <div class="kpi-chip"><strong id="topTotalVideos">22</strong><span>रिपोर्ट्स</span></div>
+        <div class="kpi-chip"><strong id="topTotalViews">68,167</strong><span>कुल Views</span></div>
         <div class="kpi-chip"><strong id="topTotalLikes">325</strong><span>कुल Likes</span></div>
-        <div class="kpi-chip"><strong id="topIbcCount">80</strong><span>IBC24 खबरें</span></div>
+        <div class="kpi-chip"><strong id="topIbcCount">81</strong><span>IBC24 खबरें</span></div>
       </div>
     </div>
 
@@ -1284,7 +1307,7 @@
                 <button class="ctrl-btn" onclick="nextVideo()">अगला ⏭</button>
                 <button class="ctrl-btn" onclick="toggleCinema()">🖥 थियेटर मोड</button>
                 <button class="ctrl-btn" onclick="copyCurrentVideo()">🔗 लिंक कॉपी</button>
-                <a class="ctrl-btn" id="npWaShare" href="#" target="_blank" rel="noopener noreferrer">💬 शेयर</a>
+                <a class="ctrl-btn" id="npWaShare" href="https://wa.me/?text=IBC24%20Ground%20Report%20-%20https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DrZQpZJmWoqc" target="_blank" rel="noopener noreferrer">💬 शेयर</a>
                 <a class="ctrl-btn" id="npYtOpen" href="https://www.youtube.com/watch?v=rZQpZJmWoqc" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
               </div>
             </div>
@@ -1295,7 +1318,7 @@
             <div class="np-analytics-strip">
               <div class="np-stat-mini views">
                 <span>कुल Views</span>
-                <strong id="npViews">12,917</strong>
+                <strong id="npViews">13,008</strong>
               </div>
               <div class="np-stat-mini likes">
                 <span>कुल Likes</span>
@@ -1329,7 +1352,7 @@
       <div class="ab-kpis">
         <div class="ab-kpi-card">
           <div class="ab-kpi-lbl">कुल वीडियो Views</div>
-          <div class="ab-kpi-val" id="abTotalViews">67,729</div>
+          <div class="ab-kpi-val" id="abTotalViews">68,167</div>
           <div class="ab-kpi-sub">सभी 22 रिपोर्ट्स का योग</div>
         </div>
         <div class="ab-kpi-card">
@@ -1339,12 +1362,12 @@
         </div>
         <div class="ab-kpi-card">
           <div class="ab-kpi-lbl">औसत Views / वीडियो</div>
-          <div class="ab-kpi-val" id="abAvgViews">3,078</div>
+          <div class="ab-kpi-val" id="abAvgViews">3,099</div>
           <div class="ab-kpi-sub">प्रति रिपोर्ट पहुंच</div>
         </div>
         <div class="ab-kpi-card">
           <div class="ab-kpi-lbl">टॉप व्यूड रिपोर्ट</div>
-          <div class="ab-kpi-val" style="color:var(--blue)" id="abTopViewNum">13,755</div>
+          <div class="ab-kpi-val" style="color:var(--blue)" id="abTopViewNum">13,769</div>
           <div class="ab-kpi-sub" id="abTopViewTitle">नारायणपुर-कोण्डागांव सड़क</div>
         </div>
         <div class="ab-kpi-card">
@@ -1396,7 +1419,7 @@
     <!-- SECTION 3: IBC24 NEWS PORTAL NARAYANPUR LIVE FEED -->
     <section id="ibc-portal" class="ibc-portal-box fx-reveal">
       <div class="section-head" style="flex-wrap:wrap;gap:8px;">
-        <h2 class="sec-title">IBC24 न्यूज़ पोर्टल — नारायणपुर की सभी ताज़ा खबरें (<span id="ibcAllCount">60+</span>)</h2>
+        <h2 class="sec-title">IBC24 न्यूज़ पोर्टल — नारायणपुर की सभी ताज़ा खबरें (<span id="ibcAllCount">81</span>)</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" onclick="syncLiveData(true)" class="add-proj-btn" style="background:rgba(16,185,129,0.16);color:#4ade80;border:1px solid rgba(74,222,128,0.35);">
             🔄 अभी लाइव सिंक करें
@@ -1928,9 +1951,6 @@
               <a href="https://linktr.ee/Atulnetam" target="_blank" rel="noopener noreferrer" data-cat="media" class="cmd-social-pill" style="color:var(--gold-light)">
                 <i class="fas fa-link" style="color:var(--gold)"></i> Linktree
               </a>
-              <a href="https://avsbastar.com" target="_blank" rel="noopener noreferrer" data-cat="media" class="cmd-social-pill">
-                <i class="fas fa-globe" style="color:#4ade80"></i> avsbastar.com
-              </a>
               <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" data-cat="media" class="cmd-social-pill">
                 <i class="fas fa-mountain-sun" style="color:#10b981"></i> Explore Abujhmad
               </a>
@@ -1983,7 +2003,7 @@
             </div>
           </form>
           <div class="cmd-desk-foot">
-            <span><i class="fas fa-envelope" style="color:var(--gold);margin-right:4px"></i> atulnetam5@gmail.com</span>
+            <a href="mailto:atulnetam5@gmail.com" style="color:inherit;text-decoration:none;"><i class="fas fa-envelope" style="color:var(--gold);margin-right:4px"></i> atulnetam5@gmail.com</a>
             <span>नारायणपुर प्रेस क्लब</span>
           </div>
         </div>
@@ -2026,7 +2046,7 @@
         <i class="fas fa-plus-circle" style="color:var(--gold);margin-right:5px"></i> नया प्रोजेक्ट या रिपोर्ट जोड़ें
       </div>
       <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.45;margin-bottom:12px;">
-        यहाँ जोड़ा गया प्रोजेक्ट तुरंत आपकी वेबसाइट पर जुड़ जाएगा। स्थायी ऑटो-सिंक के लिए आप कोड में <code>GOOGLE_SHEET_CSV_URL</code> भी जोड़ सकते हैं।
+        यहाँ जोड़ा गया प्रोजेक्ट आपके ब्राउज़र में तुरंत सेव होकर पोर्टफोलियो सूची में दिखने लगेगा (और ज़रूरत पड़ने पर आप उसे हटा भी सकते हैं)।
       </p>
       <div style="display:flex;flex-direction:column;gap:9px;">
         <input type="text" id="new-proj-title" class="wa-input" placeholder="प्रोजेक्ट / रिपोर्ट का शीर्षक *"/>
@@ -2120,6 +2140,14 @@
         const allowed = ['ibc24.in', 'www.ibc24.in', 'news.google.com', 'github.com', 'www.github.com', 'atulnetam750.github.io', 'exploreabujhmad.in', 'www.exploreabujhmad.in'];
         return u.protocol === 'https:' && allowed.includes(u.hostname) ? u.href : 'https://www.ibc24.in/city/narayanpur';
       } catch (_) { return 'https://www.ibc24.in/city/narayanpur'; }
+    }
+    function safeExternalHttpsUrl(value, fallback = '') {
+      const raw = String(value || '').trim();
+      if (!raw || raw === '#') return fallback;
+      try {
+        const u = new URL(raw);
+        return u.protocol === 'https:' ? u.href : fallback;
+      } catch (_) { return fallback; }
     }
     function safeImageUrl(value) {
       if (!value || !String(value).trim()) return '';
@@ -2217,8 +2245,12 @@
       if (badge) badge.textContent = `✔ ${total} वीडियो लाइव (${now})`;
       const allCountEl = document.getElementById('allVidCountBadge');
       const liveCountEl = document.getElementById('ytLiveCount');
+      const navVidEl = document.getElementById('navVidCount');
+      const topTotalVidEl = document.getElementById('topTotalVideos');
       if (allCountEl) allCountEl.textContent = String(total);
       if (liveCountEl) liveCountEl.textContent = String(liveYtExtras.length);
+      if (navVidEl) navVidEl.textContent = String(total);
+      if (topTotalVidEl) topTotalVidEl.textContent = String(total);
       renderPlaylist();
       if (manual) showToast(`YouTube से ${liveYtExtras.length} लाइव वीडियो अपडेट हुए!`);
     }
@@ -2232,12 +2264,16 @@
 
       const player = document.getElementById('mainYtPlayer');
       const screen = player.closest('.video-screen-container');
-      if (screen && autoplay) {
-        screen.classList.remove('player-flash');
-        void screen.offsetWidth;
-        screen.classList.add('player-flash');
+      const needsLoad = !player.dataset.loadedId || player.dataset.loadedId !== vid.id || autoplay;
+      if (needsLoad) {
+        if (screen && autoplay) {
+          screen.classList.remove('player-flash');
+          void screen.offsetWidth;
+          screen.classList.add('player-flash');
+        }
+        player.dataset.loadedId = vid.id;
+        player.src = `https://www.youtube-nocookie.com/embed/${vid.id}?autoplay=${autoplay ? 1 : 0}&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&controls=1`;
       }
-      player.src = `https://www.youtube-nocookie.com/embed/${vid.id}?autoplay=${autoplay ? 1 : 0}&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&controls=1`;
 
       document.getElementById('npBadge').textContent = vid.mention ? '★ कैमरामैन अतुल मेंशन' : `${vid.cat}`;
       document.getElementById('npTitle').textContent = `${vid.num}. ${vid.title}`;
@@ -2353,7 +2389,7 @@
       const topView = [...vids].sort((a, b) => b.views - a.views)[0];
       const topLike = [...vids].sort((a, b) => (b.likes || 0) - (a.likes || 0))[0];
 
-      document.getElementById('topTotalVideos').textContent = vids.length;
+      document.getElementById('topTotalVideos').textContent = getAllTheaterVideos().length;
       document.getElementById('topTotalViews').textContent = totalViews.toLocaleString('en-IN');
       document.getElementById('topTotalLikes').textContent = totalLikes.toLocaleString('en-IN');
       document.getElementById('topIbcCount').textContent = (liveFeed.ibc24_narayanpur || []).length || '24';
@@ -2736,20 +2772,18 @@
           ...(r1.status === 'fulfilled' ? r1.value : []),
           ...(r3.status === 'fulfilled' ? r3.value : [])
         ];
-        const archived = liveFeed.ibc24_narayanpur || [];
+        let cachedPrev = [];
+        try {
+          const rawCached = JSON.parse(localStorage.getItem('cached_ibc24_news') || '[]');
+          if (Array.isArray(rawCached)) cachedPrev = rawCached.map(n => ({ ...n, image: safeImageUrl(n.image) }));
+        } catch (e) {}
+        const archived = liveFeed.ibc24_narayanpur && liveFeed.ibc24_narayanpur.length > 5 ? liveFeed.ibc24_narayanpur : mergeIbcNewsList(liveFeed.ibc24_narayanpur || [], cachedPrev);
         const gNews = r2.status === 'fulfilled' ? r2.value : [];
         const combinedLive = mergeIbcNewsList(withThumbsFirst, mergeIbcNewsList(archived, gNews));
         if (combinedLive.length > 0) {
           liveFeed.ibc24_narayanpur = combinedLive;
           try { localStorage.setItem('cached_ibc24_news', JSON.stringify(combinedLive.slice(0, 80))); } catch (e) {}
-          syncOk = true;
-        } else if (!liveFeed.ibc24_narayanpur || liveFeed.ibc24_narayanpur.length === 0) {
-          try {
-            const cached = JSON.parse(localStorage.getItem('cached_ibc24_news') || '[]');
-            if (Array.isArray(cached) && cached.length) {
-              liveFeed.ibc24_narayanpur = cached.map(n => ({ ...n, image: safeImageUrl(n.image) }));
-            }
-          } catch (e) {}
+          if (withThumbsFirst.length > 0 || gNews.length > 0) syncOk = true;
         }
         const nowTime = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
         if (ibcStatus) ibcStatus.textContent = `✔ लाइव अपडेटेड (${nowTime}) • कुल ${(liveFeed.ibc24_narayanpur || []).length} नारायणपुर खबरें उपलब्ध`;
@@ -2777,7 +2811,7 @@
         { tag: "Identity", title: "📖 Our Story", text: "Explore Abujhmad is dedicated to showcasing the natural beauty, hidden destinations, culture and unique identity of Abujhmad and the Bastar region of Chhattisgarh." },
         { tag: "Future", title: "🔭 Our Vision", text: "We envision Explore Abujhmad as a trusted platform for discovering the natural beauty, rich heritage and hidden destinations of Abujhmad and Bastar." },
         { tag: "Purpose", title: "🎯 Our Mission", text: "Bringing the beauty of Abujhmad and Bastar closer to the world through meaningful travel information, nature stories and cultural insights." },
-        { tag: "Highlights", title: "✨ Why Explore Abujhmad?", text: "Surrounding lush forests, scenic landscapes and unexplored destinations brought together through inspiring guides and authentic visual stories." }
+        { tag: "Highlights", title: "✨ Why Explore Abujhmad?", text: "Lush forests, scenic landscapes and unexplored destinations brought together through inspiring guides and authentic visual stories." }
       ],
       destinationsAndUpdates: [
         {
@@ -2853,6 +2887,12 @@
       txt.innerHTML = String(str || '');
       return txt.value;
     }
+    function mediaStem(url) {
+      return String(url || '').split('?')[0].split('/').pop().toLowerCase()
+        .replace(/\.[a-z0-9]+$/, '')
+        .replace(/-(scaled|edited|rotated|removebg-preview|\d+x\d+|\d+)$/g, '')
+        .replace(/_/g, '-');
+    }
     function renderExploreAbujhmadLive(data, isLive = true) {
       const postsEl = document.getElementById('eaLivePostsGrid');
       const mediaEl = document.getElementById('eaLiveMediaGrid');
@@ -2863,9 +2903,11 @@
         postsEl.innerHTML = posts.slice(0, 6).map(p => {
           const url = safeNewsUrl(p.url);
           const dateLabel = escapeHTML((p.date || '').slice(0, 10) || 'नया अपडेट');
+          const postImg = safeImageUrl(p.image);
           return `
             <a href="${url}" target="_blank" rel="noopener noreferrer" class="ea-post-card glow-card">
               <div>
+                ${postImg ? `<div class="ea-post-thumb"><img src="${postImg}" alt="${escapeHTML(p.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'"/></div>` : ''}
                 <div class="ea-post-meta">
                   <span class="ea-post-tag">${escapeHTML(p.kind || 'Explore Abujhmad')}</span>
                   <span style="color:var(--text-muted)">📅 ${dateLabel}</span>
@@ -2901,9 +2943,10 @@
         const [pRes, pgRes, mRes] = await Promise.allSettled([
           fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=15&_embed', {}, 6500),
           fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/pages?per_page=15&_embed', {}, 6500),
-          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=12', {}, 6500)
+          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=24', {}, 6500)
         ]);
         const posts = [];
+        const seenPostUrls = new Set();
         const addWpItems = async (resPromise, kindLabel) => {
           if (resPromise.status !== 'fulfilled' || !resPromise.value.ok) return;
           const arr = await resPromise.value.json();
@@ -2911,12 +2954,17 @@
           arr.forEach(it => {
             const slug = String(it.slug || '').toLowerCase();
             const link = String(it.link || '').trim();
-            if (skipSlugs.has(slug) || link.replace(/\/+$/, '') === 'https://exploreabujhmad.in') return;
+            const normLink = link.replace(/\/+$/, '');
+            if (skipSlugs.has(slug) || normLink === 'https://exploreabujhmad.in' || seenPostUrls.has(normLink)) return;
+            seenPostUrls.add(normLink);
             const title = decodeHtmlEntities(String(it.title?.rendered || '').replace(/<[^>]+>/g, '')).trim();
             if (!title) return;
             const rawBody = it.excerpt?.rendered || it.content?.rendered || '';
             const excerpt = decodeHtmlEntities(rawBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim().slice(0, 140);
-            posts.push({ title, excerpt, url: link, date: String(it.date || '').slice(0, 10), kind: kindLabel });
+            const embMedia = it._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
+            const bodyImgMatch = String(it.content?.rendered || '').match(/https:\/\/exploreabujhmad\.in\/wp-content\/uploads\/[^\s"'<>]+/i);
+            const image = safeImageUrl(embMedia || (bodyImgMatch ? bodyImgMatch[0] : ''));
+            posts.push({ title, excerpt, url: link, date: String(it.date || '').slice(0, 10), kind: kindLabel, image });
           });
         };
         await addWpItems(pRes, 'नया पोस्ट');
@@ -2924,13 +2972,18 @@
         posts.sort((a, b) => b.date.localeCompare(a.date));
 
         const media = [];
+        const seenStems = new Set();
         if (mRes.status === 'fulfilled' && mRes.value.ok) {
           const mArr = await mRes.value.json();
           if (Array.isArray(mArr)) {
             mArr.forEach(m => {
               const sizes = m.media_details?.sizes || {};
               const img = sizes.medium_large?.source_url || sizes.large?.source_url || m.source_url || '';
-              if (!img || img.includes('file_')) return;
+              const lowImg = img.toLowerCase();
+              if (!img || lowImg.includes('file_') || lowImg.includes('removebg-preview')) return;
+              const stem = mediaStem(m.source_url || img);
+              if (stem && seenStems.has(stem)) return;
+              if (stem) seenStems.add(stem);
               media.push({
                 title: decodeHtmlEntities(String(m.title?.rendered || m.alt_text || 'Abujhmad Photo')).replace(/<[^>]+>/g, '').trim(),
                 image: img,
@@ -3120,8 +3173,8 @@
         const desc = escapeHTML(repo.description || 'AI, न्यूज़ ऑटोमेशन एवं डिजिटल प्रोजेक्ट — अतुल नेताम (Atul Netam)');
         const lang = escapeHTML(repo.language || 'Web / Code');
         const name = escapeHTML(repo.name);
-        const repoUrl = safeNewsUrl(repo.html_url);
-        const liveUrl = safeNewsUrl(repo.homepage || repo.html_url);
+        const repoUrl = safeExternalHttpsUrl(repo.html_url, 'https://github.com/atulnetam750');
+        const liveUrl = safeExternalHttpsUrl(repo.homepage, repoUrl);
         return `
           <div class="gh-repo-card glow-card">
             <div>
@@ -3237,10 +3290,14 @@
         const borderStyle = p.accent ? `style="border-left:3px solid ${p.accent}"` : '';
         const catStyle = p.accent ? `style="color:${p.accent}"` : '';
         const tagHtml = Array.isArray(p.pills) ? p.pills.map(t => `<span class="p-pill">${escapeHTML(t)}</span>`).join('') : '';
-        const linkHtml = p.url && p.url !== '#' && (!p.pills?.length || p.linkLabel)
-          ? `<a href="${safeNewsUrl(p.url)}" target="_blank" rel="noopener noreferrer" class="p-pill" style="color:var(--gold);text-decoration:none">${escapeHTML(p.linkLabel || 'खोलें ↗')}</a>`
+        const extUrl = safeExternalHttpsUrl(p.url, '');
+        const linkHtml = extUrl && (!p.pills?.length || p.linkLabel)
+          ? `<a href="${extUrl}" target="_blank" rel="noopener noreferrer" class="p-pill" style="color:var(--gold);text-decoration:none">${escapeHTML(p.linkLabel || 'खोलें ↗')}</a>`
           : '';
-        const pillsHtml = tagHtml + linkHtml;
+        const delBtn = p.customId
+          ? `<button type="button" class="proj-del-btn" onclick="deleteCustomProject('${escapeHTML(p.customId)}')">हटाएं</button>`
+          : '';
+        const pillsHtml = tagHtml + linkHtml + delBtn;
         return `
           <div class="proj-item glow-card" ${borderStyle}>
             <div>
@@ -3257,7 +3314,11 @@
     async function loadAutonomousProjects() {
       let localAdded = [];
       try { localAdded = JSON.parse(localStorage.getItem('atul_auto_projects') || '[]'); } catch (e) {}
-      allKeyProjects = [...(Array.isArray(localAdded) ? localAdded : []), ...coreKeyProjects];
+      const normalizedLocal = (Array.isArray(localAdded) ? localAdded : []).map((p, idx) => ({
+        ...p,
+        customId: p.customId || `local-${idx}`
+      }));
+      allKeyProjects = [...normalizedLocal, ...coreKeyProjects];
       if (GOOGLE_SHEET_CSV_URL) {
         try {
           const res = await fetch(GOOGLE_SHEET_CSV_URL);
@@ -3267,7 +3328,7 @@
             if (cols[0] && cols[0].trim()) {
               allKeyProjects.unshift({
                 title: cols[0].trim(), tag: (cols[1] || 'Auto-Sheet').trim(),
-                desc: (cols[2] || '').trim(), url: (cols[3] || '#').trim(), pills: []
+                desc: (cols[2] || '').trim(), url: (cols[3] || '').trim(), pills: []
               });
             }
           });
@@ -3290,15 +3351,25 @@
       const m = document.getElementById('add-modal');
       if (m) m.classList.toggle('open');
     }
+    function deleteCustomProject(customId) {
+      let existing = [];
+      try { existing = JSON.parse(localStorage.getItem('atul_auto_projects') || '[]'); } catch (e) {}
+      const updated = (Array.isArray(existing) ? existing : []).filter((p, idx) => (p.customId || `local-${idx}`) !== customId);
+      try { localStorage.setItem('atul_auto_projects', JSON.stringify(updated)); } catch (e) {}
+      loadAutonomousProjects();
+      showToast('प्रोजेक्ट हटाया गया!');
+    }
     function saveCustomProject() {
       const title = document.getElementById('new-proj-title')?.value.trim() || '';
       const tag = document.getElementById('new-proj-tag')?.value.trim() || 'Featured Update';
       const desc = document.getElementById('new-proj-desc')?.value.trim() || '';
-      const url = document.getElementById('new-proj-link')?.value.trim() || '#';
+      const rawUrl = document.getElementById('new-proj-link')?.value.trim() || '';
       if (!title || !desc) { showToast('कृपया शीर्षक और विवरण भरें!'); return; }
+      const safeUrl = rawUrl ? safeExternalHttpsUrl(rawUrl, '') : '';
+      if (rawUrl && !safeUrl) { showToast('कृपया सही https:// लिंक दर्ज करें या खाली छोड़ें!'); return; }
       let existing = [];
       try { existing = JSON.parse(localStorage.getItem('atul_auto_projects') || '[]'); } catch (e) {}
-      existing.unshift({ title, tag, desc, url, pills: [] });
+      existing.unshift({ customId: 'c-' + Date.now(), title, tag, desc, url: safeUrl, pills: [] });
       try { localStorage.setItem('atul_auto_projects', JSON.stringify(existing)); } catch (e) {}
       document.getElementById('new-proj-title').value = '';
       document.getElementById('new-proj-tag').value = '';
@@ -3523,15 +3594,17 @@
           this.log("J.A.R.V.I.S.: All 12 Stark-Ultron units ONLINE.");
           this.interceptGlobalErrors();
           this.injectMasterHUD();
-          this.runFullDiagnostics();
-          setInterval(() => this.runFullDiagnostics(), this.config.scanInterval);
+          this.runFullDiagnostics(true);
+          setInterval(() => this.runFullDiagnostics(false), this.config.scanInterval);
         },
 
         log(msg, type = "SYS") {
           const time = new Date().toLocaleTimeString('hi-IN');
           this.logs.unshift(`[${time}] [${type}] ${msg}`);
           if (this.logs.length > 25) this.logs.pop();
-          this.updateHUD();
+          if (this.panel && this.panel.style.display !== "none") {
+            this.updateHUD();
+          }
         },
 
         interceptGlobalErrors() {
@@ -3549,10 +3622,10 @@
           });
         },
 
-        runFullDiagnostics() {
+        runFullDiagnostics(checkLayout = false) {
           this.repairBrokenImages();
           this.repairBrokenIframes();
-          this.repairLayoutOverflow();
+          if (checkLayout) this.repairLayoutOverflow();
           this.verifyStorageIntegrity();
         },
 
@@ -3689,38 +3762,51 @@
           const clearBtn = document.getElementById("ultron-clear-cache");
           if (scanBtn) {
             scanBtn.onclick = () => {
-              this.runFullDiagnostics();
+              this.runFullDiagnostics(true);
               this.log("TADASHI & HOMER: 12-node scan complete — 100% Healthy.", "SCAN");
             };
           }
           if (ovBtn) {
-            ovBtn.onclick = () => {
-              this.runFullDiagnostics();
-              if (typeof syncLiveData === "function") syncLiveData(true);
-              if (typeof loadExploreAbujhmadLive === "function") loadExploreAbujhmadLive(true);
-              if (typeof loadAutoYtVideos === "function") loadAutoYtVideos(true);
+            ovBtn.onclick = async () => {
+              this.runFullDiagnostics(true);
+              const jobs = [];
+              if (typeof syncLiveData === "function") jobs.push(syncLiveData(false));
+              if (typeof loadExploreAbujhmadLive === "function") jobs.push(loadExploreAbujhmadLive(false));
+              if (typeof loadAutoYtVideos === "function") jobs.push(loadAutoYtVideos(false));
+              await Promise.allSettled(jobs);
               this.healedCount++;
               this.log("ULTRON OVERRIDE: सभी लाइव API व DOM सिंक किए गए।", "OVERRIDE");
+              if (typeof showToast === "function") showToast("ULTRON Override: सभी लाइव फीड सिंक हो गईं!");
             };
           }
           if (waBtn) {
             waBtn.onclick = () => {
-              const vids = (liveFeed?.videos || []).length;
+              const vids = typeof getAllTheaterVideos === "function" ? getAllTheaterVideos().length : (liveFeed?.videos || []).length;
               const newsCnt = (liveFeed?.ibc24_narayanpur || []).length;
               const eaCnt = (liveFeed?.explore_abujhmad?.posts || []).length;
               const hdr = `⚡ *STARK-ULTRON 12-AI MASTER REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n`;
               const stats = `✅ *System Integrity:* ${this.health}% | *Auto-Healed:* ${this.healedCount}\n📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}\n\n`;
               const units = AI_ROSTER.map(a => `🔹 *${a.label}:* ${a.st} 🔒`).join("\n");
               const logsTxt = this.logs.length ? `\n\n📡 *Recent Logs:*\n${this.logs.slice(0, 4).join("\n")}` : "";
-              window.open(`https://wa.me/917587776030?text=${encodeURIComponent(hdr + stats + units + logsTxt)}`, "_blank", "noopener,noreferrer");
+              const waUrl = `https://wa.me/917587776030?text=${encodeURIComponent(hdr + stats + units + logsTxt)}`;
+              const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+              if (!win) window.location.href = waUrl;
               this.log("U & KAREN: +91 7587776030 पर WhatsApp रिपोर्ट भेजी गई।", "WHATSAPP");
             };
           }
           if (clearBtn) {
-            clearBtn.onclick = () => {
-              try { localStorage.clear(); } catch (_) {}
-              this.log("DUM-E: कैश साफ़ — पेज रीलोड हो रहा है...", "RESET");
-              setTimeout(() => location.reload(), 800);
+            clearBtn.onclick = async () => {
+              ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad"].forEach(k => {
+                try { localStorage.removeItem(k); } catch (_) {}
+              });
+              try {
+                if ("caches" in window) {
+                  const keys = await caches.keys();
+                  await Promise.all(keys.map(k => caches.delete(k)));
+                }
+              } catch (_) {}
+              this.log("DUM-E: फीड व ऑफलाइन कैश साफ़ — पेज रीलोड हो रहा है...", "RESET");
+              setTimeout(() => location.reload(), 650);
             };
           }
         }
@@ -3734,6 +3820,5 @@
       }
     })();
   </script>
-  <script type="module" src="./assets/js/portfolio-enhancements.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@ import html as html_lib
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -14,10 +15,11 @@ from email.utils import parsedate_to_datetime
 # Keep the last successful measurements when an upstream page temporarily blocks scraping.
 PREVIOUS_STATS = {}
 PREVIOUS_NEWS = []
+PREVIOUS_EXPLORE = {"posts": [], "media": []}
 
 
 def load_previous_stats():
-    global PREVIOUS_NEWS
+    global PREVIOUS_NEWS, PREVIOUS_EXPLORE
     try:
         with open("data/live-feed.json", "r", encoding="utf-8") as f:
             previous = json.load(f)
@@ -26,6 +28,12 @@ def load_previous_stats():
                 PREVIOUS_STATS[item["id"]] = item
         if isinstance(previous.get("ibc24_narayanpur"), list):
             PREVIOUS_NEWS = previous["ibc24_narayanpur"]
+        prev_ea = previous.get("explore_abujhmad")
+        if isinstance(prev_ea, dict):
+            PREVIOUS_EXPLORE = {
+                "posts": prev_ea.get("posts", []) if isinstance(prev_ea.get("posts"), list) else [],
+                "media": prev_ea.get("media", []) if isinstance(prev_ea.get("media"), list) else [],
+            }
     except (OSError, ValueError, TypeError):
         pass
 
@@ -205,10 +213,22 @@ def format_pubdate(pub_raw):
         return pub_raw or "IBC24 ताज़ा खबर"
 
 
+def safe_ascii_url(url):
+    """Percent-encode non-ASCII path characters cleanly so browsers and strict HTTP clients both load the URL."""
+    s = (url or "").strip()
+    if not s or s.isascii():
+        return s
+    parts = urllib.parse.urlsplit(s)
+    path = urllib.parse.quote(parts.path, safe="/%:@!$&'()*+,;=-._~")
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
+
+
 def merge_article(store, art):
     key = article_key(art.get("url", ""))
     if not key:
         return
+    if art.get("image"):
+        art["image"] = safe_ascii_url(art["image"])
     ts = parse_ibc_timestamp(art.get("pub_iso") or art.get("date", ""))
     art["_ts"] = max(ts, store.get(key, {}).get("_ts", 0.0))
     existing = store.get(key)
@@ -344,10 +364,20 @@ def fetch_ibc24_narayanpur():
     return cleaned
 
 
+def _media_stem(url):
+    """Normalize uploaded WordPress media filenames so cropped/cutout duplicates collapse cleanly."""
+    name = (url or "").split("?")[0].rsplit("/", 1)[-1].lower()
+    name = re.sub(r"\.[a-z0-9]+$", "", name)
+    name = re.sub(r"-(scaled|edited|rotated|removebg-preview|\d+x\d+|\d+)$", "", name)
+    return name.replace("_", "-")
+
+
 def fetch_explore_abujhmad():
     """Fetch latest posts, travel guides, and media uploads from exploreabujhmad.in WordPress REST API."""
     posts_out = []
     media_out = []
+    seen_post_urls = set()
+    seen_media_stems = set()
     skip_slugs = {"contact", "privacy-policy", "terms-and-conditions", "cookie-policy", "about", "home", "sample-page"}
 
     for kind, endpoint in (
@@ -361,8 +391,10 @@ def fetch_explore_abujhmad():
             for it in items:
                 slug = (it.get("slug") or "").lower()
                 link = (it.get("link") or "").strip()
-                if slug in skip_slugs or link.rstrip("/") == "https://exploreabujhmad.in":
+                norm_link = link.rstrip("/")
+                if slug in skip_slugs or norm_link == "https://exploreabujhmad.in" or norm_link in seen_post_urls:
                     continue
+                seen_post_urls.add(norm_link)
                 raw_title = (it.get("title") or {}).get("rendered") or ""
                 title = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_title)).strip()
                 if not title:
@@ -391,7 +423,7 @@ def fetch_explore_abujhmad():
             print(f"Warning fetching exploreabujhmad {endpoint}: {exc}")
 
     try:
-        media_items = json.loads(fetch_url("https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=12", timeout=12))
+        media_items = json.loads(fetch_url("https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=24", timeout=12))
         if isinstance(media_items, list):
             for m in media_items:
                 sizes = ((m.get("media_details") or {}).get("sizes") or {})
@@ -401,8 +433,13 @@ def fetch_explore_abujhmad():
                     or m.get("source_url")
                     or ""
                 )
-                if not img or "file_" in img:
+                low_img = img.lower()
+                if not img or "file_" in low_img or "removebg-preview" in low_img:
                     continue
+                stem = _media_stem(m.get("source_url") or img)
+                if stem and stem in seen_media_stems:
+                    continue
+                seen_media_stems.add(stem)
                 raw_cap = (m.get("title") or {}).get("rendered") or m.get("alt_text") or "Abujhmad Photo"
                 cap = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_cap)).strip()
                 media_out.append({
@@ -413,6 +450,11 @@ def fetch_explore_abujhmad():
                 })
     except Exception as exc:
         print(f"Warning fetching exploreabujhmad media: {exc}")
+
+    if not posts_out and PREVIOUS_EXPLORE.get("posts"):
+        posts_out = PREVIOUS_EXPLORE["posts"]
+    if not media_out and PREVIOUS_EXPLORE.get("media"):
+        media_out = PREVIOUS_EXPLORE["media"]
 
     posts_out.sort(key=lambda x: x.get("date") or "", reverse=True)
     return {"posts": posts_out[:16], "media": media_out[:12]}

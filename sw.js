@@ -1,12 +1,12 @@
-const CACHE_NAME = 'atul-portfolio-v3';
+const CACHE_NAME = 'atul-portfolio-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './admin/ultron-hud.html',
   './manifest.webmanifest',
   './atul-photo.jpg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/js/portfolio-enhancements.js',
   './data/live-feed.json'
 ];
 

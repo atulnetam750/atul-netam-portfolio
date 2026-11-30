@@ -52,10 +52,12 @@ jobs:
           assert isinstance(news, list), "News feed must be a list"
           print(f"Validated feed: {len(videos)} videos, {len(news)} news items")
           PY
-          # Ensure no banned old phone number exists
-          if grep -q "9406175560" index.html; then
-            sed -i 's/+91 9406175560//g; s/9406175560//g' index.html
-          fi
+          # Ensure no banned old phone number exists anywhere in tracked web/feed files
+          for target in index.html admin/ultron-hud.html data/live-feed.json; do
+            if [ -f "$target" ] && grep -q "9406175560" "$target"; then
+              sed -i 's/+91 9406175560//g; s/9406175560//g' "$target"
+            fi
+          done
 
       - name: Auto Commit Updated Feed & Fixes
         uses: stefanzweifel/git-auto-commit-action@v5
