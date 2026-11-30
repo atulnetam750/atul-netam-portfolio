@@ -116,6 +116,40 @@ class JARVISSystem:
         return "\n".join(results)
 
 
+class FRIDAYCombatEngine:
+    """F.R.I.D.A.Y. adaptive pattern recognition and nanotech power shielding engine."""
+
+    def __init__(self):
+        self.nanotech_integrity = 100.0
+        self.pattern_database = {}
+
+    def analyze_threat_pattern(self, entity_id, attack_vectors):
+        """इनकमिंग पैटर्न को स्कैन करके तुरंत काउंटर-मेजर तैयार करना"""
+        signature = "-".join(attack_vectors)
+        if entity_id in self.pattern_database:
+            counter_strategy = "COUNTER_SHIELD_AND_DEFLECT_V2"
+            confidence = "98.4%"
+        else:
+            self.pattern_database[entity_id] = signature
+            counter_strategy = "ADAPTIVE_NANO_BARRIER_V1"
+            confidence = "87.0%"
+
+        return {
+            "target": entity_id,
+            "pattern_locked": signature,
+            "counter_measure": counter_strategy,
+            "win_probability": confidence,
+        }
+
+    def reallocate_nanotech(self, zone, power_boost):
+        """ज़रूरत के हिसाब से सिस्टम पावर को एक हिस्से में शिफ्ट करना"""
+        self.nanotech_integrity = round(max(10.0, self.nanotech_integrity - (power_boost * 0.1)), 1)
+        return (
+            f"[F.R.I.D.A.Y.] Nanotech shifted to {zone} (+{power_boost}% Output) | "
+            f"Core Integrity: {self.nanotech_integrity}%"
+        )
+
+
 # Keep the last successful measurements when an upstream page temporarily blocks scraping.
 PREVIOUS_STATS = {}
 PREVIOUS_NEWS = []
@@ -584,11 +618,15 @@ def main():
     load_previous_stats()
     jarvis = JARVISSystem()
     ultron = UltronCore()
+    friday = FRIDAYCombatEngine()
     edith = EDITHProtocol(commander="ATUL_NETAM")
 
     orbital_raw = edith.orbital_scan("Narayanpur-Abujhmad", lat=19.7167, lon=81.2500)
     swarm_log = edith.deploy_swarm_action("SECTOR_04_LIVE_COVERAGE", "TACTICAL_BROADCAST")
+    threat_analysis = friday.analyze_threat_pattern("DDOS_SPIKE_01", ["SYN_FLOOD", "API_OVERLOAD"])
+    nanotech_log = friday.reallocate_nanotech("FIREWALL_SHIELD", 45)
     print(swarm_log)
+    print(nanotech_log)
 
     def _safe_video_job(v):
         return ultron.self_heal_and_evolve(fetch_video_stats, v, fallback=lambda: _recover_video_entry(v))
@@ -630,6 +668,12 @@ def main():
             "protocol": "HOUSE_PARTY_PROTOCOL",
             "subsystems": jarvis.subsystems,
             "diagnostics": house_party_report.splitlines(),
+        },
+        "friday_combat": {
+            "nanotech_integrity": friday.nanotech_integrity,
+            "pattern_analysis": threat_analysis,
+            "power_allocation": nanotech_log,
+            "tracked_patterns": len(friday.pattern_database),
         },
         "ultron_core": {
             "version": round(ultron.version, 1),

@@ -3800,8 +3800,12 @@
               const del = getPurgedNodes().join(", ") || "कोई नहीं";
               const ep = liveFeed?.edith_protocol;
               const js = liveFeed?.jarvis_system;
+              const fc = liveFeed?.friday_combat;
               const diagLine = js?.subsystems
                 ? `\n⚡ *House Party Subsystems:* ${Object.entries(js.subsystems).map(([k, v]) => `${k}=${v}`).join(", ")}`
+                : "";
+              const fridayLine = fc?.pattern_analysis
+                ? `\n🛡️ *F.R.I.D.A.Y. Shield:* ${fc.pattern_analysis.counter_measure} (${fc.pattern_analysis.win_probability}) • Nanotech: ${fc.nanotech_integrity}%`
                 : "";
               const orbitLine = ep?.orbital_scan
                 ? `\n🛰️ *E.D.I.T.H. Sector:* ${ep.orbital_scan.sector} (${ep.orbital_scan.satellites_locked} Sat • ${ep.orbital_scan.signal_strength} • Drones: ${ep.active_drones})`
@@ -3810,7 +3814,7 @@
                           `✅ *सक्रिय AI नोड्स (${this.activeNodes().length}/4):* ${act}\n` +
                           `🗑️ *परमानेंट डिलीट AI:* ${del}\n` +
                           `📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}` +
-                          `${diagLine}${orbitLine}\n` +
+                          `${diagLine}${fridayLine}${orbitLine}\n` +
                           `🛡️ *सिस्टम नियंत्रण:* J.A.R.V.I.S. (Root Active, ${this.healedCount} Repairs)`;
               const waUrl = `https://wa.me/917587776030?text=${encodeURIComponent(msg)}`;
               const win = window.open(waUrl, "_blank", "noopener,noreferrer");

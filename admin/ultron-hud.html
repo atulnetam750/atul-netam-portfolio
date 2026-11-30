@@ -399,7 +399,12 @@
           if (Array.isArray(wp)) eaLive = wp.length;
         } catch (_) {}
         const friday = CORE_AI_BLUEPRINT.find(u => u.id === "FRIDAY");
-        if (friday) friday.telemetry = `${vids} Videos | ${ibc} IBC24 | ${Math.max(ea, eaLive)} Abujhmad Posts`;
+        const fc = feed.friday_combat;
+        if (friday) {
+          friday.telemetry = fc
+            ? `${vids} Videos | ${ibc} IBC24 | ${Math.max(ea, eaLive)} Abujhmad | Nanotech: ${fc.nanotech_integrity}% (${fc.pattern_analysis?.counter_measure || "SHIELD"})`
+            : `${vids} Videos | ${ibc} IBC24 | ${Math.max(ea, eaLive)} Abujhmad Posts`;
+        }
         const jarvis = CORE_AI_BLUEPRINT.find(u => u.id === "JARVIS");
         const edith = CORE_AI_BLUEPRINT.find(u => u.id === "EDITH");
         const ep = feed.edith_protocol;
