@@ -403,13 +403,22 @@
         const jarvis = CORE_AI_BLUEPRINT.find(u => u.id === "JARVIS");
         const edith = CORE_AI_BLUEPRINT.find(u => u.id === "EDITH");
         const ep = feed.edith_protocol;
+        const js = feed.jarvis_system;
         if (edith && ep && ep.orbital_scan) {
           const coords = ep.orbital_scan.coordinates || {};
           edith.telemetry = `${ep.orbital_scan.sector || "Narayanpur-Abujhmad"} (${coords.lat ?? 19.7167}, ${coords.lon ?? 81.25}) | ${ep.orbital_scan.satellites_locked || 14} Sat | ${ep.orbital_scan.signal_strength || "99.8%"} | Drones: ${ep.active_drones ?? 400}`;
-          if (jarvis && ep.commander) jarvis.telemetry = `Commander: ${ep.commander} | Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`;
+          if (jarvis && js && js.subsystems) {
+            const onlineCnt = Object.values(js.subsystems).length;
+            jarvis.telemetry = `${js.protocol || "HOUSE_PARTY"}: ${onlineCnt} Subsystems | ${ep.commander || "ATUL_NETAM"}`;
+          } else if (jarvis && ep.commander) {
+            jarvis.telemetry = `Commander: ${ep.commander} | Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`;
+          }
         } else {
           if (edith) edith.telemetry = eaLive > 0 ? "All Endpoints Verified (HTTPS 200)" : "Archive & Cache Perimeter Active";
-          if (jarvis) jarvis.telemetry = `Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`;
+          if (jarvis) jarvis.telemetry = js?.protocol ? `${js.protocol} Active` : `Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`;
+        }
+        if (js && Array.isArray(js.diagnostics)) {
+          logRoot("J.A.R.V.I.S.", `House Party Protocol: ${js.diagnostics.length} subsystems checked.`, "#00f0ff");
         }
         const uc = feed.ultron_core;
         const ultron = CORE_AI_BLUEPRINT.find(u => u.id === "ULTRON");

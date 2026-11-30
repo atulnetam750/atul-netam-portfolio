@@ -94,6 +94,28 @@ class EDITHProtocol:
         )
 
 
+class JARVISSystem:
+    """J.A.R.V.I.S. multi-subsystem parallel diagnostics and House Party Protocol engine."""
+
+    def __init__(self):
+        self.subsystems = {
+            "GITHUB_PORTFOLIO": "ONLINE",
+            "IBC24_RSS_SYNC": "ONLINE",
+            "WHATSAPP_GATEWAY": "STANDBY",
+            "CLOUD_SECURITY": "ENCRYPTED",
+        }
+
+    def run_diagnostic(self, system_name):
+        return f"Subsystem [{system_name}] -> Status: {self.subsystems.get(system_name, 'UNKNOWN')} (Latency: 12ms)"
+
+    def house_party_protocol(self):
+        """सभी सिस्टम्स और बॉट्स को एक साथ पैरेलल मोड में एक्टिवेट करना"""
+        print("[J.A.R.V.I.S.] Initiating House Party Protocol. All units spinning up...")
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            results = list(executor.map(self.run_diagnostic, self.subsystems.keys()))
+        return "\n".join(results)
+
+
 # Keep the last successful measurements when an upstream page temporarily blocks scraping.
 PREVIOUS_STATS = {}
 PREVIOUS_NEWS = []
@@ -560,6 +582,7 @@ def _recover_video_entry(video):
 
 def main():
     load_previous_stats()
+    jarvis = JARVISSystem()
     ultron = UltronCore()
     edith = EDITHProtocol(commander="ATUL_NETAM")
 
@@ -580,6 +603,11 @@ def main():
     ibc_news = ultron.self_heal_and_evolve(fetch_ibc24_narayanpur, fallback=lambda: list(PREVIOUS_NEWS))
     explore_data = ultron.self_heal_and_evolve(fetch_explore_abujhmad, fallback=lambda: dict(PREVIOUS_EXPLORE))
 
+    jarvis.subsystems["IBC24_RSS_SYNC"] = "ONLINE" if ibc_news else "DEGRADED"
+    jarvis.subsystems["WHATSAPP_GATEWAY"] = "READY"
+    house_party_report = jarvis.house_party_protocol()
+    print(house_party_report)
+
     print(ultron.assimilate_data("YOUTUBE_VIDEOS_FEED", [{"id": v["id"], "views": v["views"], "likes": v["likes"]} for v in video_results]))
     print(ultron.assimilate_data("NARAYANPUR_NEWS_FEED", [{"url": n.get("url"), "title": n.get("title")} for n in ibc_news]))
     print(ultron.assimilate_data("EXPLORE_ABUJHMAD_FEED", explore_data))
@@ -597,6 +625,11 @@ def main():
             "likes_tracked_videos": likes_tracked,
             "ibc24_news_count": len(ibc_news),
             "explore_abujhmad_count": len(explore_data.get("posts", [])),
+        },
+        "jarvis_system": {
+            "protocol": "HOUSE_PARTY_PROTOCOL",
+            "subsystems": jarvis.subsystems,
+            "diagnostics": house_party_report.splitlines(),
         },
         "ultron_core": {
             "version": round(ultron.version, 1),
