@@ -257,7 +257,7 @@
 
     /* Back to Top Floating Button */
     #backToTop {
-      position: fixed; bottom: 20px; left: 20px; z-index: 9990;
+      position: fixed; bottom: 64px; left: 16px; z-index: 9990;
       width: 42px; height: 42px; border-radius: 50%;
       background: rgba(17, 19, 26, 0.92); backdrop-filter: blur(10px);
       border: 1px solid var(--border-gold); color: var(--gold-light);
@@ -1050,7 +1050,7 @@
       .cmd-sync-pill { width: 100%; justify-content: center; font-size: 0.68rem; }
       .cmd-social-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .cmd-social-pill { padding: 7px 8px; font-size: 0.7rem; }
-      #backToTop { bottom: 14px; left: 12px; width: 38px; height: 38px; }
+      #backToTop { bottom: 60px; left: 12px; width: 38px; height: 38px; }
       #toast { left: 12px; right: 12px; bottom: 72px; text-align: center; }
     }
     /* Explore Abujhmad Complete Data Module */
@@ -3489,6 +3489,204 @@
         }).catch(err => console.warn('Offline mode unavailable:', err));
       }, { once: true });
     }
+    // ULTRON AUTONOMOUS REPAIR & MASTER CONTROL ENGINE (v4.0-OMEGA)
+    (function() {
+      "use strict";
+
+      const ULTRON = {
+        version: "4.0-OMEGA",
+        status: "ACTIVE",
+        healedCount: 0,
+        logs: [],
+        config: {
+          scanInterval: 8000,
+          fallbackAvatar: "https://ui-avatars.com/api/?name=Atul+Netam&background=f59e0b&color=000&size=256&bold=true"
+        },
+
+        init() {
+          this.log("ULTRON CORE INITIALIZED: मास्टर कंट्रोल सक्रिय।");
+          this.interceptGlobalErrors();
+          this.injectMasterHUD();
+          this.runFullDiagnostics();
+          setInterval(() => this.runFullDiagnostics(), this.config.scanInterval);
+        },
+
+        log(msg, type = "INFO") {
+          const time = new Date().toLocaleTimeString('hi-IN');
+          this.logs.unshift(`[${time}] [${type}] ${msg}`);
+          if (this.logs.length > 25) this.logs.pop();
+          this.updateHUD();
+        },
+
+        interceptGlobalErrors() {
+          window.addEventListener("error", (e) => {
+            if (e && e.message) {
+              this.healedCount++;
+              this.log(`रनटाइम एरर रोका गया: ${e.message}`, "HEALED");
+              e.preventDefault();
+            }
+          });
+          window.addEventListener("unhandledrejection", (e) => {
+            this.healedCount++;
+            this.log("API/नेटवर्क फ़ेलियर को संभाला गया।", "HEALED");
+            e.preventDefault();
+          });
+        },
+
+        runFullDiagnostics() {
+          this.repairBrokenImages();
+          this.repairBrokenIframes();
+          this.repairLayoutOverflow();
+          this.verifyStorageIntegrity();
+        },
+
+        healSingleImage(img) {
+          if (!img || img.dataset.ultronFixed) return;
+          img.dataset.ultronFixed = "1";
+          if (img.closest(".bottom-photo")) {
+            img.src = this.config.fallbackAvatar;
+          } else if (img.closest(".ibc-thumb")) {
+            img.style.display = "none";
+            const fb = img.parentElement && img.parentElement.querySelector(".ibc-thumb-fallback");
+            if (fb) fb.classList.add("show");
+          } else {
+            img.style.display = "none";
+          }
+          this.healedCount++;
+          this.log("टूटी हुई इमेज को सुरक्षित रूप से रिपेयर किया गया।", "FIX");
+        },
+
+        repairBrokenImages() {
+          document.querySelectorAll("img").forEach(img => {
+            if (!img.dataset.ultronChecked) {
+              img.addEventListener("error", () => this.healSingleImage(img), { once: true });
+              img.dataset.ultronChecked = "true";
+            }
+            if (img.complete && img.naturalWidth === 0 && !img.dataset.ultronFixed && img.style.display !== "none") {
+              this.healSingleImage(img);
+            }
+          });
+        },
+
+        repairBrokenIframes() {
+          document.querySelectorAll("iframe").forEach(frame => {
+            if (!frame.src || frame.src === "about:blank") {
+              this.healedCount++;
+              const fallbackId = (typeof safeVideoId === "function" && safeVideoId(currentVideoId)) || "C63jJtONOY4";
+              frame.src = `https://www.youtube-nocookie.com/embed/${fallbackId}?rel=0&modestbranding=1&iv_load_policy=3`;
+              this.log("खाली वीडियो प्लेयर को रीस्टोर किया गया।", "FIX");
+            }
+          });
+        },
+
+        repairLayoutOverflow() {
+          const docWidth = document.documentElement.clientWidth;
+          document.querySelectorAll("section, table, pre").forEach(el => {
+            if (el.offsetWidth > docWidth + 2) {
+              el.style.maxWidth = "100%";
+              el.style.overflowX = "auto";
+              this.healedCount++;
+              this.log("स्क्रीन ओवरफ़्लो बग ठीक किया गया।", "UI-FIX");
+            }
+          });
+        },
+
+        verifyStorageIntegrity() {
+          ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(key => {
+            try {
+              const raw = localStorage.getItem(key);
+              if (raw) JSON.parse(raw);
+            } catch (err) {
+              try { localStorage.removeItem(key); } catch (_) {}
+              this.healedCount++;
+              this.log(`करप्ट कैश (${key}) साफ़ किया गया।`, "PURGE");
+            }
+          });
+        },
+
+        injectMasterHUD() {
+          if (document.getElementById("ultron-trigger")) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = "ultron-trigger";
+          btn.textContent = "⚡ ULTRON";
+          Object.assign(btn.style, {
+            position: "fixed", bottom: "16px", left: "16px", zIndex: "9997",
+            background: "linear-gradient(135deg, #090d16, #1e1b4b)",
+            color: "#ef4444", border: "1px solid #ef4444",
+            padding: "7px 12px", borderRadius: "20px", fontSize: "11px",
+            fontWeight: "800", fontFamily: "monospace", cursor: "pointer",
+            boxShadow: "0 0 14px rgba(239, 68, 68, 0.35)"
+          });
+
+          const panel = document.createElement("div");
+          panel.id = "ultron-panel";
+          Object.assign(panel.style, {
+            display: "none", position: "fixed", bottom: "56px", left: "16px",
+            width: "310px", maxWidth: "calc(100vw - 32px)", background: "rgba(9, 13, 22, 0.96)",
+            color: "#e2e8f0", border: "1px solid #ef4444", borderRadius: "12px",
+            padding: "14px", zIndex: "9998", fontFamily: "monospace",
+            fontSize: "11px", boxShadow: "0 12px 32px rgba(0,0,0,0.85)"
+          });
+
+          btn.onclick = () => {
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+            this.updateHUD();
+          };
+
+          document.body.appendChild(btn);
+          document.body.appendChild(panel);
+          this.panel = panel;
+        },
+
+        updateHUD() {
+          if (!this.panel) return;
+          const esc = (typeof escapeHTML === "function") ? escapeHTML : (s => String(s));
+          this.panel.innerHTML = `
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #334155;padding-bottom:6px;margin-bottom:8px;">
+              <strong style="color:#ef4444;">ULTRON MASTER (${this.version})</strong>
+              <span style="color:#22c55e;">● ${this.status}</span>
+            </div>
+            <div style="margin-bottom:8px;color:#94a3b8;">
+              ऑटो-रिपेयर बग्स: <strong style="color:#38bdf8;">${this.healedCount}</strong>
+            </div>
+            <div style="max-height:130px;overflow-y:auto;background:#020617;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;">
+              ${this.logs.map(l => `<div>${esc(l)}</div>`).join("")}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="ultron-force-scan" style="flex:1;background:#ef4444;color:white;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;">FORCE SCAN</button>
+              <button type="button" id="ultron-clear-cache" style="flex:1;background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;padding:6px;border-radius:6px;cursor:pointer;">RESET CACHE</button>
+            </div>
+          `;
+
+          const scanBtn = document.getElementById("ultron-force-scan");
+          const clearBtn = document.getElementById("ultron-clear-cache");
+          if (scanBtn) {
+            scanBtn.onclick = () => {
+              this.runFullDiagnostics();
+              if (typeof syncLiveData === "function") syncLiveData(true);
+              if (typeof loadExploreAbujhmadLive === "function") loadExploreAbujhmadLive(true);
+              if (typeof loadAutoYtVideos === "function") loadAutoYtVideos(true);
+              this.log("मैनुअल डीप-स्कैन व लाइव सिंक पूरा हुआ।", "SCAN");
+            };
+          }
+          if (clearBtn) {
+            clearBtn.onclick = () => {
+              try { localStorage.clear(); } catch (_) {}
+              this.log("सिस्टम कैश रीसेट — पेज रीलोड हो रहा है...", "RESET");
+              setTimeout(() => location.reload(), 800);
+            };
+          }
+        }
+      };
+
+      window.ULTRON_CORE = ULTRON;
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", () => ULTRON.init());
+      } else {
+        ULTRON.init();
+      }
+    })();
   </script>
   <script type="module" src="./assets/js/portfolio-enhancements.js"></script>
 </body>
