@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-11-30T18:09:43Z",
+  "updated_at": "2026-11-30T18:14:58Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68167,
+    "total_views": 68166,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 81,
-    "explore_abujhmad_count": 0
+    "explore_abujhmad_count": 6
   },
   "videos": [
     {
@@ -340,7 +340,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9428,
+      "views": 9427,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -1035,7 +1035,129 @@
     }
   ],
   "explore_abujhmad": {
-    "posts": [],
-    "media": []
+    "posts": [
+      {
+        "title": "आदिमपर जलप्रपात – अबूझमाड़ की छिपी हुई सुंदरता को जानें",
+        "excerpt": "Explore Abujhmad · Travel Journal AadimparWaterfall A journey into the untouched landscapes of Abujhmad, where flowing water, forest trails ",
+        "url": "https://exploreabujhmad.in/2682-2/",
+        "date": "2026-11-26",
+        "kind": "पोस्ट / गाइड",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-scaled.jpg"
+      },
+      {
+        "title": "Travel GUIDES",
+        "excerpt": "Explore Abujhmad · Travel Collection Travel Guides Every destination has a story. Find the routes, discover the journey and explore the unex",
+        "url": "https://exploreabujhmad.in/travel-diaries/",
+        "date": "2026-11-26",
+        "kind": "एक्सपीडिशन / पेज",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-scaled.jpg"
+      },
+      {
+        "title": "Aadimpar Waterfall – Discover the Hidden Beauty of Abujhmad",
+        "excerpt": "EXPLORE ABUJHMAD · TRAVEL JOURNAL AADIMPAR WATERFALL A journey through the unexplored landscapes of Abujhmad. Discover the route, the forest",
+        "url": "https://exploreabujhmad.in/aadimpar-waterfall-discover-the-hidden-beauty-of-abujhmad/",
+        "date": "2026-11-25",
+        "kind": "पोस्ट / गाइड",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-scaled.jpg"
+      },
+      {
+        "title": "abujhmad expedition",
+        "excerpt": "AN EXPLORATION INTO THE WILD ABUJHMADEXPEDITION Discover hidden waterfalls, explore untouched landscapes and experience the spirit of advent",
+        "url": "https://exploreabujhmad.in/abujhmad-expedition/",
+        "date": "2026-11-25",
+        "kind": "एक्सपीडिशन / पेज",
+        "image": ""
+      },
+      {
+        "title": "DESTINATIONS",
+        "excerpt": "destinations Waterfalls & Rivers Discover the beautiful waterfalls and flowing rivers of Abujhmad and Bastar. Explore peaceful natural surro",
+        "url": "https://exploreabujhmad.in/projects/",
+        "date": "2026-11-15",
+        "kind": "एक्सपीडिशन / पेज",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-rotated-1-edited-1-1024x717.jpg"
+      },
+      {
+        "title": "Services",
+        "excerpt": "Our Services DISCOVER ABUJHMAD Explore the beauty of the Nature Explore Abujhmad is dedicated to discovering and showcasing the untouched na",
+        "url": "https://exploreabujhmad.in/services/",
+        "date": "2026-11-15",
+        "kind": "एक्सपीडिशन / पेज",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/SAVE_20250709_143118-683x1024.jpg"
+      }
+    ],
+    "media": [
+      {
+        "title": "whatsapp image 2026 11 30 at 8.54.44 pm removebg preview",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp_Image_2026-11-30_at_8.54.44_PM-removebg-preview-768x255.png",
+        "url": "https://exploreabujhmad.in/whatsapp_image_2026-11-30_at_8-54-44_pm-removebg-preview/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "whatsapp image 2026 11 30 at 8.54.44 pm",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.54.44-PM-768x256.png",
+        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-54-44-pm-2/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "screenshot",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4790-1-768x1352.jpg",
+        "url": "https://exploreabujhmad.in/screenshot-2/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "1754417746874 (1)",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/1754417746874-1-768x512.jpg",
+        "url": "https://exploreabujhmad.in/1754417746874-1/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "whatsapp image 2026 11 30 at 8.54.44 pm",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.54.44-PM-768x256.jpeg",
+        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-54-44-pm/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "whatsapp image 2026 11 30 at 8.48.41 pm",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.48.41-PM-768x314.jpeg",
+        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-48-41-pm/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "img 4539",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4539-768x1024.jpg",
+        "url": "https://exploreabujhmad.in/img_4539/",
+        "date": "2026-11-26"
+      },
+      {
+        "title": "img 4475",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4475-768x1024.jpg",
+        "url": "https://exploreabujhmad.in/aadimpar-waterfall-discover-the-hidden-beauty-of-abujhmad/img_4475/",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "img 4349",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-768x1024.jpg",
+        "url": "https://exploreabujhmad.in/img_4349-3/",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "dsc00868",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC00868-768x1152.jpg",
+        "url": "https://exploreabujhmad.in/dsc00868/",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "img 4343",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4343-768x1024.jpg",
+        "url": "https://exploreabujhmad.in/img_4343/",
+        "date": "2026-11-25"
+      },
+      {
+        "title": "screenshot",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4790-768x1352.jpg",
+        "url": "https://exploreabujhmad.in/screenshot/",
+        "date": "2026-11-25"
+      }
+    ]
   }
 }
