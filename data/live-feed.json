@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-29T23:49:22Z",
+  "updated_at": "2026-11-30T05:29:09Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68081,
+    "total_views": 68102,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 80
@@ -16,7 +16,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 12986,
+      "views": 12992,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
@@ -101,7 +101,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3566,
+      "views": 3568,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
@@ -227,7 +227,8 @@
       "stats_status": "fresh",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/wzFw2Rga438/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=wzFw2Rga438"
+      "url": "https://www.youtube.com/watch?v=wzFw2Rga438",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "YWD5c-k6l4s",
@@ -278,7 +279,8 @@
       "stats_status": "fresh",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/HIauWkdd1eA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=HIauWkdd1eA"
+      "url": "https://www.youtube.com/watch?v=HIauWkdd1eA",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "0ndXpLlI0nA",
@@ -305,7 +307,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1783,
+      "views": 1785,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
@@ -322,14 +324,15 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1152,
+      "views": 1153,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 90,
       "stats_status": "fresh",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/j3jYKuVND7o/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=j3jYKuVND7o"
+      "url": "https://www.youtube.com/watch?v=j3jYKuVND7o",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "eWHFSFtjqXg",
@@ -339,7 +342,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9394,
+      "views": 9404,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
