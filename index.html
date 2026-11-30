@@ -744,10 +744,21 @@
     }
     .ibc-card:hover { border-color: var(--gold); transform: translateY(-2px); background: var(--surface-hover); }
     .ibc-thumb {
-      height: 120px; background: #0d0f15; overflow: hidden; position: relative;
+      height: 120px; background: linear-gradient(135deg, #1b0e14 0%, #101420 55%, #1c170d 100%);
+      overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
     }
-    .ibc-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .ibc-cat-tag {
+    .ibc-thumb img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+    .ibc-thumb-fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; padding: 10px; text-align: center;
+      background: radial-gradient(circle at 25% 25%, rgba(229, 57, 53, 0.22), transparent 60%),
+                  radial-gradient(circle at 80% 80%, rgba(245, 192, 66, 0.16), transparent 60%),
+                  #11131d;
+    }
+    .ibc-thumb-fallback.show { display: flex; }
+    .ibc-thumb-fallback strong { font-size: 0.78rem; font-weight: 800; color: var(--gold-light); letter-spacing: 0.4px; }
+    .ibc-thumb-fallback span { font-size: 0.65rem; color: var(--text-muted); }
+    .ibc-cat-tag { z-index: 2;
       position: absolute; top: 8px; left: 8px;
       background: rgba(229, 57, 53, 0.92); color: #fff;
       font-size: 0.62rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;
@@ -2061,11 +2072,13 @@
       } catch (_) { return 'https://www.ibc24.in/city/narayanpur'; }
     }
     function safeImageUrl(value) {
-      if (!value || !String(value).trim()) return './atul-photo.jpg';
+      if (!value || !String(value).trim()) return '';
+      const raw = String(value).trim();
+      if (raw.includes('atul-photo.jpg')) return '';
       try {
-        const u = new URL(String(value).trim(), location.href);
-        return u.protocol === 'https:' ? u.href : './atul-photo.jpg';
-      } catch (_) { return './atul-photo.jpg'; }
+        const u = new URL(raw, location.href);
+        return u.protocol === 'https:' ? u.href : '';
+      } catch (_) { return ''; }
     }
 
     function fmtDuration(sec) {
@@ -2372,14 +2385,20 @@
     }
     function mergeIbcNewsList(primaryList, secondaryList) {
       const map = new Map();
-      const seenTitles = new Set();
+      const seenTitles = new Map();
       [...(primaryList || []), ...(secondaryList || [])].forEach(n => {
         if (!n || !n.title || !n.url) return;
-        const key = extractIbcArticleKey(n.url);
-        const titleKey = String(n.title).replace(/\s+/g, ' ').trim().slice(0, 35).toLowerCase();
-        if (!map.has(key) && !seenTitles.has(titleKey)) {
-          map.set(key, n);
-          seenTitles.add(titleKey);
+        const cleanImg = safeImageUrl(n.image);
+        const item = { ...n, image: cleanImg };
+        const key = extractIbcArticleKey(item.url);
+        const titleKey = String(item.title).replace(/\s+/g, ' ').trim().slice(0, 35).toLowerCase();
+        const existingKey = seenTitles.get(titleKey);
+        if (!map.has(key) && !existingKey) {
+          map.set(key, item);
+          seenTitles.set(titleKey, key);
+        } else {
+          const prev = map.get(key) || map.get(existingKey);
+          if (prev && !prev.image && cleanImg) prev.image = cleanImg;
         }
       });
       return Array.from(map.values());
@@ -2414,21 +2433,29 @@
         grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted)">इस श्रेणी में कोई खबर नहीं मिली — <a href="https://www.ibc24.in/city/narayanpur" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">सीधे IBC24 पोर्टल पर देखें ↗</a></div>`;
         return;
       }
-      grid.innerHTML = news.map(n => `
-        <a class="ibc-card" href="${safeNewsUrl(n.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="ibc-thumb">
-            <img src="${safeImageUrl(n.image)}" alt="IBC24 Narayanpur News" loading="lazy" onerror="this.onerror=null;this.src='./atul-photo.jpg'"/>
-            <span class="ibc-cat-tag">${escapeHTML(n.category || 'Narayanpur')}</span>
-          </div>
-          <div class="ibc-body">
-            <div class="ibc-title">${escapeHTML(n.title)}</div>
-            <div class="ibc-foot">
-              <span>🕒 ${escapeHTML(n.date || 'IBC24')}</span>
-              <span style="color:var(--gold);font-weight:700">पढ़ें ↗</span>
+      grid.innerHTML = news.map(n => {
+        const imgUrl = safeImageUrl(n.image);
+        return `
+          <a class="ibc-card" href="${safeNewsUrl(n.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="ibc-thumb">
+              ${imgUrl ? `<img src="${imgUrl}" alt="IBC24 Narayanpur News" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.add('show');"/>` : ''}
+              <div class="ibc-thumb-fallback ${imgUrl ? '' : 'show'}">
+                <i class="fas fa-newspaper" style="color:var(--red);font-size:1.35rem"></i>
+                <strong>IBC24 • नारायणपुर ब्यूरो</strong>
+                <span>${escapeHTML(n.source || 'ताज़ा समाचार रिपोर्ट')}</span>
+              </div>
+              <span class="ibc-cat-tag">${escapeHTML(n.category || 'Narayanpur')}</span>
             </div>
-          </div>
-        </a>
-      `).join('');
+            <div class="ibc-body">
+              <div class="ibc-title">${escapeHTML(n.title)}</div>
+              <div class="ibc-foot">
+                <span>🕒 ${escapeHTML(n.date || 'IBC24')}</span>
+                <span style="color:var(--gold);font-weight:700">पढ़ें ↗</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
     }
 
     // Self-Healing Auto-Fixer Engine + Dynamic Glow Card Enhancement
@@ -2440,17 +2467,20 @@
       }
     }
     document.addEventListener('error', function(e) {
-      if (e.target && e.target.tagName === 'IMG' && !e.target.dataset.avatarTried) {
-        if (!e.target.dataset.fallbackTried) {
-          e.target.dataset.fallbackTried = '1';
-          e.target.src = './atul-photo.jpg';
-        } else {
-          e.target.dataset.avatarTried = '1';
-          e.target.src = 'https://ui-avatars.com/api/?name=Atul+Netam&background=f59e0b&color=000&size=256&bold=true';
-        }
-        autoHealCount++;
-        updateHealthStatus();
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG' || img.dataset.healed) return;
+      img.dataset.healed = '1';
+      if (img.closest('.bottom-photo')) {
+        img.src = 'https://ui-avatars.com/api/?name=Atul+Netam&background=f59e0b&color=000&size=256&bold=true';
+      } else if (img.closest('.ibc-thumb')) {
+        img.style.display = 'none';
+        const fb = img.parentElement.querySelector('.ibc-thumb-fallback');
+        if (fb) fb.classList.add('show');
+      } else {
+        img.style.display = 'none';
       }
+      autoHealCount++;
+      updateHealthStatus();
     }, true);
 
     // Auto-Screen Responsive Layout Synchronizer (Mobile / Tablet / Laptop-Mac / Desktop)
@@ -2578,20 +2608,24 @@
       selectVideo(currentVideoId, false);
       runAutoFixer();
 
-      // Live multi-source browser sync (IBC24 RSS + Google News site:ibc24.in + Direct AllOrigins scrape)
+      // Live multi-source browser sync (IBC24 RSS + Direct AllOrigins scrape + Google News site:ibc24.in)
       async function fetchIbc24RssDirect() {
         const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.ibc24.in/city/narayanpur/feed'), {}, 6500);
         if (!res.ok) return [];
         const data = await res.json();
         if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
-        return data.items.map(it => ({
-          title: String(it.title || '').trim(),
-          url: safeNewsUrl(it.link),
-          date: it.pubDate ? new Date(it.pubDate).toLocaleString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'IBC24 ताज़ा',
-          image: safeImageUrl(it.thumbnail || it.enclosure?.link || ''),
-          category: 'Narayanpur',
-          source: 'IBC24 Live RSS'
-        })).filter(it => it.title && it.url);
+        return data.items.map(it => {
+          const bodyHtml = `${it.description || ''} ${it.content || ''}`;
+          const imgMatch = bodyHtml.match(/https:\/\/images\.ibc24\.in\/[^\s"'<>]+/i);
+          return {
+            title: String(it.title || '').trim(),
+            url: safeNewsUrl(it.link),
+            date: it.pubDate ? new Date(it.pubDate).toLocaleString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'IBC24 ताज़ा',
+            image: safeImageUrl(it.thumbnail || it.enclosure?.link || (imgMatch ? imgMatch[0] : '')),
+            category: 'Narayanpur',
+            source: 'IBC24 Live RSS'
+          };
+        }).filter(it => it.title && it.url);
       }
 
       async function fetchGoogleNewsIBC24() {
@@ -2646,19 +2680,24 @@
           fetchGoogleNewsIBC24(),
           scrapeDirectIBC24()
         ]);
-        const liveMerged = [
+        // Prioritize IBC24 Direct/RSS (with real news thumbnails) and archive before imageless Google News
+        const withThumbsFirst = [
           ...(r1.status === 'fulfilled' ? r1.value : []),
-          ...(r2.status === 'fulfilled' ? r2.value : []),
           ...(r3.status === 'fulfilled' ? r3.value : [])
         ];
-        if (liveMerged.length > 0) {
-          liveFeed.ibc24_narayanpur = mergeIbcNewsList(liveMerged, liveFeed.ibc24_narayanpur);
-          try { localStorage.setItem('cached_ibc24_news', JSON.stringify(liveFeed.ibc24_narayanpur.slice(0, 80))); } catch (e) {}
+        const archived = liveFeed.ibc24_narayanpur || [];
+        const gNews = r2.status === 'fulfilled' ? r2.value : [];
+        const combinedLive = mergeIbcNewsList(withThumbsFirst, mergeIbcNewsList(archived, gNews));
+        if (combinedLive.length > 0) {
+          liveFeed.ibc24_narayanpur = combinedLive;
+          try { localStorage.setItem('cached_ibc24_news', JSON.stringify(combinedLive.slice(0, 80))); } catch (e) {}
           syncOk = true;
         } else if (!liveFeed.ibc24_narayanpur || liveFeed.ibc24_narayanpur.length === 0) {
           try {
             const cached = JSON.parse(localStorage.getItem('cached_ibc24_news') || '[]');
-            if (Array.isArray(cached) && cached.length) liveFeed.ibc24_narayanpur = cached;
+            if (Array.isArray(cached) && cached.length) {
+              liveFeed.ibc24_narayanpur = cached.map(n => ({ ...n, image: safeImageUrl(n.image) }));
+            }
           } catch (e) {}
         }
         const nowTime = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
