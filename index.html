@@ -1042,6 +1042,46 @@
       #backToTop { bottom: 14px; left: 12px; width: 38px; height: 38px; }
       #toast { left: 12px; right: 12px; bottom: 72px; text-align: center; }
     }
+    /* Explore Abujhmad Featured Showcase */
+    .explore-abujhmad-box {
+      background: linear-gradient(145deg, rgba(6, 26, 20, 0.9) 0%, rgba(12, 16, 24, 0.96) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .explore-quote-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; font-size: 0.7rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .explore-dest-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0;
+    }
+    .explore-dest-card {
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; transition: var(--ease);
+    }
+    .explore-dest-card:hover {
+      border-color: #10b981; transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(16, 185, 129, 0.16);
+    }
+    .explore-dest-thumb { height: 156px; background: #0a1412; overflow: hidden; position: relative; }
+    .explore-dest-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .explore-dest-card:hover .explore-dest-thumb img { transform: scale(1.06); }
+    .explore-dest-body { padding: 11px 12px; }
+    .explore-dest-title { font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .explore-dest-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
+    .explore-foot-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); font-size: 0.74rem;
+    }
+    @media (max-width: 900px) { .explore-dest-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .explore-dest-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1088,6 +1128,7 @@
         <li><a href="#videos">वीडियो रिपोर्ट्स (22)</a></li>
         <li><a href="#analytics">YouTube Analytics</a></li>
         <li><a href="#ibc-portal">IBC24 नारायणपुर न्यूज़</a></li>
+        <li><a href="#explore-abujhmad">🌿 Explore Abujhmad</a></li>
         <li><a href="#social-hub">सोशल मीडिया</a></li>
         <li><a href="#my-details">मेरा विवरण / संपर्क</a></li>
       </ul>
@@ -1442,6 +1483,60 @@
         </div>
       </div>
     </div>
+
+    <!-- FEATURED PROJECT SHOWCASE: EXPLORE ABUJHMAD (exploreabujhmad.in) -->
+    <section class="explore-abujhmad-box fx-reveal" id="explore-abujhmad">
+      <div class="section-head" style="border-color:rgba(16,185,129,0.28)">
+        <h2 class="sec-title">Explore Abujhmad — Discover the Untold Beauty of Bastar</h2>
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="sec-action" style="color:#34d399">exploreabujhmad.in खोलें ↗</a>
+      </div>
+      <div class="explore-quote-pill">🌿 Where Nature Speaks Through Its Beauty</div>
+      <p style="font-size:0.8rem;color:#d1d5db;line-height:1.55;max-width:920px;">
+        <strong>Explore Abujhmad</strong> (अबूझमाड़ व बस्तर पर्यटन पोर्टल) — छत्तीसगढ़ के अबूझमाड़ और बस्तर क्षेत्र के हरे-भरे जंगलों, खूबसूरत झरनों, नदियों, पहाड़ियों और अनछुए प्राकृतिक स्थलों की फोटोग्राफी व यात्रा गाइड को समर्पित प्लेटफ़ॉर्म।
+      </p>
+
+      <div class="explore-dest-grid">
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+          <div class="explore-dest-thumb">
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_0044-edited-768x1021.jpg" alt="Forests &amp; Green Landscapes - Abujhmad" loading="lazy"/>
+          </div>
+          <div class="explore-dest-body">
+            <div class="explore-dest-title">🌲 Forests &amp; Green Landscapes</div>
+            <div class="explore-dest-desc">अबूझमाड़ के घने हरे-भरे जंगल और प्राकृतिक परिदृश्यों की अद्भुत झलक।</div>
+          </div>
+        </a>
+
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+          <div class="explore-dest-thumb">
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC05534-edited-1-768x1021.jpg" alt="Waterfalls &amp; Rivers - Bastar Abujhmad" loading="lazy"/>
+          </div>
+          <div class="explore-dest-body">
+            <div class="explore-dest-title">💧 Waterfalls &amp; Rivers</div>
+            <div class="explore-dest-desc">कल-कल बहती नदियाँ, शांत जलप्रपात और प्रकृति के मनमोहक झरने।</div>
+          </div>
+        </a>
+
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+          <div class="explore-dest-thumb">
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC05527-1-edited-1-768x1021.jpg" alt="Hills &amp; Scenic Views - Abujhmad" loading="lazy"/>
+          </div>
+          <div class="explore-dest-body">
+            <div class="explore-dest-title">⛰️ Hills &amp; Scenic Views</div>
+            <div class="explore-dest-desc">ऊँची पहाड़ियाँ, हरी घाटियाँ और बस्तर की अनदेखी खूबसूरत वादियाँ।</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="explore-foot-bar">
+        <div style="color:var(--text-muted);display:flex;flex-wrap:wrap;gap:12px;">
+          <span>📍 नारायणपुर, छत्तीसगढ़, भारत</span>
+          <a href="mailto:contact@exploreabujhmad.in" style="color:#6ee7b7;text-decoration:none;font-weight:600">✉️ contact@exploreabujhmad.in</a>
+        </div>
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="c-btn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;">
+          🌿 Explore Now (exploreabujhmad.in) ↗
+        </a>
+      </div>
+    </section>
 
     <!-- LIVE GITHUB PROJECTS (AUTO-SYNCED FROM GITHUB API) -->
     <section class="gh-section fx-reveal" id="github-projects">
