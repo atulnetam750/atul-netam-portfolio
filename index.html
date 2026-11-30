@@ -3740,31 +3740,50 @@
           const active = this.activeNodes();
           const purged = getPurgedNodes();
           const chips = active.map(a =>
-            `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}66;color:${a.col};padding:3px 7px;border-radius:8px;font-size:9.5px;font-weight:700;">${esc(a.label)}</span>`
+            `<button type="button" data-ai-unit="${esc(a.id)}" class="stark4-chip-btn" style="background:rgba(255,255,255,0.05);border:1px solid ${a.col}66;color:${a.col};padding:3px 7px;border-radius:8px;font-size:9.5px;font-weight:700;cursor:pointer;font-family:inherit;">${esc(a.label)}</button>`
           ).join("");
           const uc = (typeof liveFeed !== "undefined" && liveFeed && liveFeed.ultron_core) ? liveFeed.ultron_core : null;
           const pyTag = uc ? `v${Number(uc.version || 1).toFixed(1)}` : "Active";
           this.panel.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:7px;margin-bottom:8px;">
-              <strong style="color:#00f0ff;">👑 J.A.R.V.I.S. 4-AI ROOT</strong>
+              <strong style="color:#00f0ff;">⚡ STARK-4 • J.A.R.V.I.S. ROOT</strong>
               <span style="color:#25D366;font-weight:700;">● ${active.length}/4 ACTIVE</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${chips}</div>
             <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#94a3b8;font-size:10px;">
               <span>UltronCore: <strong style="color:#25D366;">${esc(pyTag)}</strong></span>
               <span>Repairs: <strong style="color:#ffaa00;">${this.healedCount}</strong></span>
-              <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">Root Console ↗</a>
+              <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">STARK-4 Console ↗</a>
             </div>
             <div style="max-height:110px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(0,240,255,0.35);">
               ${this.logs.map(l => `<div>${esc(l)}</div>`).join("")}
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <button type="button" id="ultron-force-scan" style="background:rgba(255,42,75,0.18);color:#ff2a4b;border:1px solid #ff2a4b;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">⚡ ${purged.includes("ULTRON") ? "JARVIS REPAIR" : "ULTRON REPAIR"}</button>
-              <button type="button" id="ultron-override-btn" style="background:#00f0ff;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">🔄 FULL REBUILD</button>
+              <button type="button" id="ultron-force-scan" style="background:rgba(255,42,75,0.18);color:#ff2a4b;border:1px solid #ff2a4b;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">⚡ ${purged.includes("ULTRON") ? "JARVIS REPAIR" : "ULTRON MUTATION"}</button>
+              <button type="button" id="ultron-override-btn" style="background:#00f0ff;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">🔄 HOUSE PARTY / REBUILD</button>
               <button type="button" id="ultron-wa-report" style="background:#25D366;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">📲 WA REPORT</button>
               <button type="button" id="ultron-clear-cache" style="background:#1e293b;color:#ffaa00;border:1px solid #ffaa00;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">🧹 CLEAN CACHE</button>
             </div>
           `;
+
+          this.panel.querySelectorAll(".stark4-chip-btn").forEach(chipBtn => {
+            chipBtn.onclick = () => {
+              const uid = chipBtn.dataset.aiUnit;
+              if (uid === "JARVIS") {
+                const subCnt = liveFeed?.jarvis_system?.subsystems ? Object.keys(liveFeed.jarvis_system.subsystems).length : 4;
+                this.log(`House Party Protocol: ${subCnt} GitHub/RSS/WA subsystems synchronized.`, "J.A.R.V.I.S.");
+              } else if (uid === "ULTRON") {
+                this.runFullDiagnostics(true);
+                this.log(`Deep Scan complete — UltronCore ${pyTag} active.`, "ULTRON");
+              } else if (uid === "FRIDAY") {
+                const fc = liveFeed?.friday_combat;
+                this.log(`Threat analyzed -> ${fc?.pattern_analysis?.counter_measure || "ADAPTIVE_NANO_BARRIER_V1"} | Nanotech ${fc?.nanotech_integrity ?? 95.5}%.`, "F.R.I.D.A.Y.");
+              } else if (uid === "EDITH") {
+                const ep = liveFeed?.edith_protocol;
+                this.log(`${ep?.orbital_scan?.satellites_locked || 14} Satellites locked on ${ep?.orbital_scan?.sector || "Narayanpur-Abujhmad"} | Drones: ${ep?.active_drones ?? 400}.`, "E.D.I.T.H.");
+              }
+            };
+          });
 
           const scanBtn = document.getElementById("ultron-force-scan");
           const ovBtn = document.getElementById("ultron-override-btn");

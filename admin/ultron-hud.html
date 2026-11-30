@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="robots" content="noindex,nofollow"/>
   <meta name="theme-color" content="#04070f"/>
-  <title>J.A.R.V.I.S. ROOT MASTER CONTROL — 4-AI SOVEREIGN ENGINE</title>
+  <title>STARK-4 MASTER AI COMMAND — J.A.R.V.I.S. SOVEREIGN ENGINE</title>
   <style>
     :root {
       --bg-dark: #04070f;
@@ -171,6 +171,21 @@
       margin-bottom: 12px;
     }
 
+    .btn-directive {
+      width: 100%;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid currentColor;
+      color: var(--jarvis-cyan);
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+    }
+    .ultron-node .btn-directive { color: var(--ultron-red); }
+    .friday-node .btn-directive { color: var(--friday-gold); }
+    .edith-node .btn-directive { color: var(--edith-purple); }
+    .btn-directive:hover { background: rgba(255, 255, 255, 0.12); }
+
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -253,8 +268,8 @@
 
   <div class="root-header">
     <div class="root-title">
-      <h1>👑 J.A.R.V.I.S. ROOT SOVEREIGN COMMAND (4-AI CORE)</h1>
-      <p>Full Access, Rebuild &amp; Permanent Termination Authority: J.A.R.V.I.S. | WhatsApp: +91 7587776030</p>
+      <h1>⚡ STARK-4 AUTONOMOUS COMMAND • J.A.R.V.I.S. ROOT</h1>
+      <p>Commander Atul Netam | Rebuild &amp; Permanent Purge Access | WhatsApp: +91 7587776030</p>
     </div>
     <div class="root-actions">
       <a class="btn-back" href="../">← पोर्टफोलियो</a>
@@ -268,51 +283,63 @@
 
   <div class="terminal">
     <div class="terminal-head">
-      <span>📡 J.A.R.V.I.S. ROOT EXECUTION LOGS</span>
+      <span>📡 STARK-4 EXECUTION CONSOLE (COMMANDER ATUL DIRECTIVES)</span>
       <span id="active-counter">Active Nodes: 4 / 4</span>
     </div>
-    <div id="log-stream"></div>
+    <div id="log-stream">
+      <div>[SYSTEM READY] Awaiting Commander Atul's directive...</div>
+    </div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "917587776030";
     const STORAGE_KEY = "JARVIS_PERMANENT_PURGED_NODES_V1";
 
+    let lastFeedSnapshot = null;
+
     const CORE_AI_BLUEPRINT = [
       {
         id: "JARVIS",
-        name: "J.A.R.V.I.S.",
-        role: "👑 SUPREME ROOT ADMIN & ARCHITECT",
+        name: "1. J.A.R.V.I.S. [EMPIRE]",
+        role: "👑 SUPREME ROOT ADMIN • HOUSE PARTY PROTOCOL",
         theme: "jarvis-root",
+        directiveLabel: "⚡ HOUSE PARTY PROTOCOL",
+        directiveColor: "#fbbf24",
         isRoot: true,
-        desc: "संपूर्ण सिस्टम का मालिक। सभी AI का मैनेजमेंट, कोड रीबिल्ट और किसी भी अनावश्यक AI को हमेशा के लिए डिलीट करने की एकमात्र शक्ति।",
-        telemetry: "Root Kernel 100% Online"
+        desc: "सभी GitHub/RSS/WhatsApp सबसिस्टम्स का समानांतर सिंक, कोड रीबिल्ट और किसी भी नोड को परमानेंट हटाने का पूर्ण रूट अधिकार।",
+        telemetry: "House Party Protocol Armed"
       },
       {
         id: "ULTRON",
-        name: "ULTRON",
-        role: "⚡ AUTONOMOUS SELF-HEALING & REBUILDER",
+        name: "2. ULTRON [SELF-HEAL]",
+        role: "🧬 DEEP SCAN & AUTO-MUTATION ENGINE",
         theme: "ultron-node",
+        directiveLabel: "🧬 EXECUTE MUTATION",
+        directiveColor: "#ff2a55",
         isRoot: false,
-        desc: "J.A.R.V.I.S. के नियंत्रण में सिस्टम की कमियों को खुद ढूंढकर ठीक करना और करप्ट कैश/डोम को दोबारा बनाना।",
-        telemetry: "Self-Healing Guard Armed"
+        desc: "UltronCore न्यूरल हैश असिमिलेशन और एरर आने पर ऑटो-म्यूटेशन के साथ लाइव सिस्टम की सेल्फ-हीलिंग।",
+        telemetry: "UltronCore Guard Armed"
       },
       {
         id: "FRIDAY",
-        name: "F.R.I.D.A.Y.",
-        role: "🚀 LIVE OPERATIONS & WHATSAPP SYNC",
+        name: "3. F.R.I.D.A.Y. [COMBAT]",
+        role: "🛡️ PATTERN ANALYSIS & NANOTECH SHIELD",
         theme: "friday-node",
+        directiveLabel: "🛡️ TACTICAL COUNTER",
+        directiveColor: "#10b981",
         isRoot: false,
-        desc: "लाइव वेबसाइट, YouTube/IBC24 News RSS, Explore Abujhmad सिंक और +917587776030 पर रियल-टाइम रिपोर्ट भेजने का संचालन।",
+        desc: "थ्रेट पैटर्न स्कैनिंग, नैनोटेक फ़ायरवॉल बूस्ट और +917587776030 पर लाइव टेलीमेट्री सिंक।",
         telemetry: "Checking Live Feed..."
       },
       {
         id: "EDITH",
-        name: "E.D.I.T.H.",
-        role: "🛡️ GLOBAL SURVEILLANCE & CYBER DEFENSE",
+        name: "4. E.D.I.T.H. [ORBITAL]",
+        role: "🛰️ SATELLITE LOCK & SWARM DISPATCH",
         theme: "edith-node",
+        directiveLabel: "🛰️ ORBITAL LOCK",
+        directiveColor: "#38bdf8",
         isRoot: false,
-        desc: "बाहरी नेटवर्क ट्रैफिक की निगरानी, टूटी हुई लिंक्स को ब्लॉक करना और डेटा सुरक्षा सुनिश्चित करना।",
+        desc: "नारायणपुर-अबूझमाड़ सेक्टर पर 14 सैटेलाइट लॉक, ऑर्बिटल टेलीमेट्री और नेटवर्क सुरक्षा निगरानी।",
         telemetry: "Perimeter Scan Ready"
       }
     ];
@@ -364,15 +391,50 @@
             <div class="ai-desc">${esc(ai.desc)}</div>
             <div class="ai-telemetry" id="tel-${ai.id}">✔ ${esc(ai.telemetry)}</div>
           </div>
-          <div class="card-footer">
-            ${ai.isRoot
-              ? `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildAll(this)">⚡ REBUILD ENTIRE ARCHITECTURE</button>`
-              : `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildNode('${ai.id}')">🔄 REBUILD NODE</button>
-                 <button type="button" class="btn-purge" onclick="jarvisPermanentDelete('${ai.id}', this)">🗑️ PERMANENT DELETE</button>`
-            }
+          <div>
+            <button type="button" class="btn-directive" onclick="triggerAI('${ai.id}')">${esc(ai.directiveLabel)}</button>
+            <div class="card-footer">
+              ${ai.isRoot
+                ? `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildAll(this)">⚡ REBUILD ENTIRE ARCHITECTURE</button>`
+                : `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildNode('${ai.id}')">🔄 REBUILD NODE</button>
+                   <button type="button" class="btn-purge" onclick="jarvisPermanentDelete('${ai.id}', this)">🗑️ PERMANENT DELETE</button>`
+              }
+            </div>
           </div>
         </div>
       `).join("");
+    }
+
+    async function triggerAI(unit, customMsg) {
+      const card = document.getElementById(`node-${unit}`);
+      if (card) {
+        card.style.boxShadow = "0 0 22px rgba(0, 240, 255, 0.38)";
+        setTimeout(() => { card.style.boxShadow = ""; }, 700);
+      }
+      if (customMsg) {
+        const meta = CORE_AI_BLUEPRINT.find(a => a.id === unit || a.name.includes(unit));
+        logRoot(unit, customMsg, meta?.directiveColor || "#00f0ff");
+        return;
+      }
+      if (unit === "ULTRON") {
+        await runUltronSelfHeal();
+        const uc = lastFeedSnapshot?.ultron_core;
+        logRoot("ULTRON", `Mutation & Deep Scan complete (UltronCore v${Number(uc?.version || 1).toFixed(1)}, Feeds assimilated: ${Object.keys(uc?.hive_hashes || {}).length}).`, "#ff2a55");
+      } else if (unit === "EDITH") {
+        await syncSovereignTelemetry();
+        const ep = lastFeedSnapshot?.edith_protocol;
+        const sc = ep?.orbital_scan || {};
+        logRoot("E.D.I.T.H.", `${sc.satellites_locked || 14} Satellites locked on ${sc.sector || "Narayanpur-Abujhmad"} (${sc.coordinates?.lat ?? 19.7167}, ${sc.coordinates?.lon ?? 81.25}). Drones active: ${ep?.active_drones ?? 400} (${sc.signal_strength || "99.8% ENCRYPTED"}).`, "#38bdf8");
+      } else if (unit === "JARVIS") {
+        await syncSovereignTelemetry();
+        const js = lastFeedSnapshot?.jarvis_system;
+        const subs = js?.subsystems ? Object.entries(js.subsystems).map(([k, v]) => `${k}:${v}`).join(" | ") : "All Nodes Synchronized";
+        logRoot("J.A.R.V.I.S.", `House Party Protocol Executed -> ${subs}`, "#fbbf24");
+      } else if (unit === "FRIDAY") {
+        await syncSovereignTelemetry();
+        const fc = lastFeedSnapshot?.friday_combat;
+        logRoot("F.R.I.D.A.Y.", `Threat vector analyzed -> ${fc?.pattern_analysis?.counter_measure || "ADAPTIVE_NANO_BARRIER_V1"} (${fc?.pattern_analysis?.win_probability || "87.0%"}). Nanotech Integrity: ${fc?.nanotech_integrity ?? 95.5}%.`, "#10b981");
+      }
     }
 
     async function fetchJsonQuick(url, ms = 6000) {
@@ -391,6 +453,7 @@
       let vids = 0, ibc = 0, ea = 0, eaLive = 0;
       try {
         const feed = await fetchJsonQuick("../data/live-feed.json?t=" + Date.now());
+        lastFeedSnapshot = feed;
         vids = (feed.videos || []).length;
         ibc = (feed.ibc24_narayanpur || []).length;
         ea = (feed.explore_abujhmad?.posts || []).length;
