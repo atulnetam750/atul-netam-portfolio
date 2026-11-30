@@ -3560,28 +3560,27 @@
         }).catch(err => console.warn('Offline mode unavailable:', err));
       }, { once: true });
     }
-    // STARK-ULTRON 12-AI AUTONOMOUS REPAIR & MASTER CONTROL ENGINE (v4.0-OMEGA)
+    // J.A.R.V.I.S. ROOT SOVEREIGN 4-AI SELF-HEALING & CONTROL ENGINE (Synced with admin/ultron-hud.html)
     (function() {
       "use strict";
 
-      const AI_ROSTER = [
-        { id: "JARVIS", label: "JARVIS", st: "ONLINE", col: "#00f0ff" },
-        { id: "ULTRON", label: "ULTRON", st: "GUARDIAN", col: "#ff2a4b" },
-        { id: "FRIDAY", label: "FRIDAY", st: "ONLINE", col: "#00ff88" },
-        { id: "KAREN", label: "KAREN", st: "ONLINE", col: "#00f0ff" },
-        { id: "NATALIE", label: "NATALIE", st: "ONLINE", col: "#00ff88" },
-        { id: "EDITH", label: "EDITH", st: "ONLINE", col: "#00ff88" },
-        { id: "GRIMM", label: "GRIMM", st: "STANDBY", col: "#ffaa00" },
-        { id: "HOMER", label: "HOMER", st: "ONLINE", col: "#00ff88" },
-        { id: "JOCASTA", label: "JOCASTA", st: "ARMED", col: "#00f0ff" },
-        { id: "TADASHI", label: "TADASHI", st: "ONLINE", col: "#00ff88" },
-        { id: "DUME", label: "DUM-E", st: "ONLINE", col: "#00ff88" },
-        { id: "U", label: "U (YOU)", st: "ONLINE", col: "#00ff88" }
+      const PURGED_STORAGE_KEY = "JARVIS_PERMANENT_PURGED_NODES_V1";
+      const CORE_AI_BLUEPRINT = [
+        { id: "JARVIS", label: "👑 J.A.R.V.I.S.", role: "ROOT", col: "#00f0ff", isRoot: true },
+        { id: "ULTRON", label: "⚡ ULTRON", role: "REPAIR", col: "#ff2a4b", isRoot: false },
+        { id: "FRIDAY", label: "🚀 F.R.I.D.A.Y.", role: "SYNC", col: "#ffaa00", isRoot: false },
+        { id: "EDITH", label: "🛡️ E.D.I.T.H.", role: "GUARD", col: "#a855f7", isRoot: false }
       ];
 
-      const ULTRON = {
-        version: "4.0-OMEGA",
-        status: "12/12 ONLINE",
+      function getPurgedNodes() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(PURGED_STORAGE_KEY) || "[]");
+          return Array.isArray(arr) ? arr.filter(id => id !== "JARVIS") : [];
+        } catch (_) { return []; }
+      }
+
+      const JARVIS_CORE = {
+        version: "4-AI SOVEREIGN",
         health: 100,
         healedCount: 0,
         logs: [],
@@ -3590,15 +3589,21 @@
           fallbackAvatar: "https://ui-avatars.com/api/?name=Atul+Netam&background=f59e0b&color=000&size=256&bold=true"
         },
 
+        activeNodes() {
+          const purged = getPurgedNodes();
+          return CORE_AI_BLUEPRINT.filter(n => !purged.includes(n.id));
+        },
+
         init() {
-          this.log("J.A.R.V.I.S.: All 12 Stark-Ultron units ONLINE.");
+          const activeCount = this.activeNodes().length;
+          this.log(`J.A.R.V.I.S. Root Active (${activeCount}/4 Sovereign Nodes).`, "JARVIS");
           this.interceptGlobalErrors();
           this.injectMasterHUD();
           this.runFullDiagnostics(true);
           setInterval(() => this.runFullDiagnostics(false), this.config.scanInterval);
         },
 
-        log(msg, type = "SYS") {
+        log(msg, type = "JARVIS") {
           const time = new Date().toLocaleTimeString('hi-IN');
           this.logs.unshift(`[${time}] [${type}] ${msg}`);
           if (this.logs.length > 25) this.logs.pop();
@@ -3611,13 +3616,13 @@
           window.addEventListener("error", (e) => {
             if (e && e.message) {
               this.healedCount++;
-              this.log(`रनटाइम एरर रोका गया: ${e.message}`, "ULTRON-HEAL");
+              this.log(`रूट स्तर पर एरर ब्लॉक किया गया: ${e.message}`, "JARVIS-SHIELD");
               e.preventDefault();
             }
           });
           window.addEventListener("unhandledrejection", (e) => {
             this.healedCount++;
-            this.log("E.D.I.T.H. / API फ़ेलियर सुरक्षित रूप से संभाला गया।", "ULTRON-HEAL");
+            this.log("नेटवर्क / API फ़ेलियर सुरक्षित रूप से संभाला गया।", "EDITH");
             e.preventDefault();
           });
         },
@@ -3642,7 +3647,8 @@
             img.style.display = "none";
           }
           this.healedCount++;
-          this.log("TADASHI: टूटी हुई इमेज सुरक्षित रूप से रिपेयर की गई।", "FIX");
+          const actor = getPurgedNodes().includes("ULTRON") ? "J.A.R.V.I.S." : "ULTRON";
+          this.log("टूटी हुई इमेज सुरक्षित रूप से रिपेयर की गई।", actor);
         },
 
         repairBrokenImages() {
@@ -3663,7 +3669,7 @@
               this.healedCount++;
               const fallbackId = (typeof safeVideoId === "function" && safeVideoId(currentVideoId)) || "C63jJtONOY4";
               frame.src = `https://www.youtube-nocookie.com/embed/${fallbackId}?rel=0&modestbranding=1&iv_load_policy=3`;
-              this.log("JOCASTA: खाली वीडियो प्लेयर को रीस्टोर किया गया।", "FIX");
+              this.log("खाली वीडियो प्लेयर को रीस्टोर किया गया।", "REPAIR");
             }
           });
         },
@@ -3675,20 +3681,20 @@
               el.style.maxWidth = "100%";
               el.style.overflowX = "auto";
               this.healedCount++;
-              this.log("U-BOT: स्क्रीन ओवरफ़्लो बग ठीक किया गया।", "UI-FIX");
+              this.log("स्क्रीन ओवरफ़्लो बग ठीक किया गया।", "UI-FIX");
             }
           });
         },
 
         verifyStorageIntegrity() {
-          ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(key => {
+          ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects", PURGED_STORAGE_KEY].forEach(key => {
             try {
               const raw = localStorage.getItem(key);
               if (raw) JSON.parse(raw);
             } catch (err) {
               try { localStorage.removeItem(key); } catch (_) {}
               this.healedCount++;
-              this.log(`DUM-E: करप्ट कैश (${key}) साफ़ किया गया।`, "PURGE");
+              this.log(`करप्ट कैश (${key}) साफ़ किया गया।`, "PURGE");
             }
           });
         },
@@ -3698,29 +3704,29 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.id = "ultron-trigger";
-          btn.textContent = "⚡ 12-AI ULTRON";
+          btn.textContent = "👑 J.A.R.V.I.S. 4-AI";
           Object.assign(btn.style, {
             position: "fixed", bottom: "16px", left: "16px", zIndex: "9997",
-            background: "linear-gradient(135deg, #050811, #1e1b4b)",
-            color: "#00f0ff", border: "1px solid #ff2a4b",
+            background: "linear-gradient(135deg, #04070f, #0c1936)",
+            color: "#00f0ff", border: "1.5px solid #00f0ff",
             padding: "7px 12px", borderRadius: "20px", fontSize: "11px",
             fontWeight: "800", fontFamily: "monospace", cursor: "pointer",
-            boxShadow: "0 0 14px rgba(255, 42, 75, 0.4)"
+            boxShadow: "0 0 14px rgba(0, 240, 255, 0.35)"
           });
 
           const panel = document.createElement("div");
           panel.id = "ultron-panel";
           Object.assign(panel.style, {
             display: "none", position: "fixed", bottom: "56px", left: "16px",
-            width: "355px", maxWidth: "calc(100vw - 32px)", background: "rgba(5, 8, 17, 0.97)",
-            color: "#e2e8f0", border: "1px solid rgba(0, 240, 255, 0.45)", borderRadius: "14px",
+            width: "355px", maxWidth: "calc(100vw - 32px)", background: "rgba(4, 7, 15, 0.97)",
+            color: "#f8fafc", border: "1.5px solid #00f0ff", borderRadius: "14px",
             padding: "14px", zIndex: "9998", fontFamily: "monospace",
-            fontSize: "11px", boxShadow: "0 14px 36px rgba(0,0,0,0.88)"
+            fontSize: "11px", boxShadow: "0 14px 36px rgba(0,0,0,0.9)"
           });
 
           btn.onclick = () => {
             panel.style.display = panel.style.display === "none" ? "block" : "none";
-            this.updateHUD();
+            if (panel.style.display !== "none") this.updateHUD();
           };
 
           document.body.appendChild(btn);
@@ -3731,28 +3737,30 @@
         updateHUD() {
           if (!this.panel) return;
           const esc = (typeof escapeHTML === "function") ? escapeHTML : (s => String(s));
-          const chips = AI_ROSTER.map(a =>
-            `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}55;color:${a.col};padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700;">${esc(a.label)} 🔒</span>`
+          const active = this.activeNodes();
+          const purged = getPurgedNodes();
+          const chips = active.map(a =>
+            `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}66;color:${a.col};padding:3px 7px;border-radius:8px;font-size:9.5px;font-weight:700;">${esc(a.label)}</span>`
           ).join("");
           this.panel.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:7px;margin-bottom:8px;">
-              <strong style="color:#00f0ff;">⚡ STARK-ULTRON 12-AI LOCKED</strong>
-              <span style="color:#25D366;font-weight:700;">● ${this.status}</span>
+              <strong style="color:#00f0ff;">👑 J.A.R.V.I.S. 4-AI ROOT</strong>
+              <span style="color:#25D366;font-weight:700;">● ${active.length}/4 ACTIVE</span>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${chips}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${chips}</div>
             <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#94a3b8;font-size:10px;">
-              <span>Integrity: <strong style="color:#00ff88;">${this.health}%</strong></span>
-              <span>Auto-Healed: <strong style="color:#38bdf8;">${this.healedCount}</strong></span>
-              <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">Full HUD ↗</a>
+              <span>Health: <strong style="color:#25D366;">${this.health}%</strong></span>
+              <span>Repairs: <strong style="color:#ffaa00;">${this.healedCount}</strong></span>
+              <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">Root Console ↗</a>
             </div>
-            <div style="max-height:110px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(37,211,102,0.35);">
+            <div style="max-height:110px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(0,240,255,0.35);">
               ${this.logs.map(l => `<div>${esc(l)}</div>`).join("")}
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <button type="button" id="ultron-force-scan" style="background:rgba(0,240,255,0.16);color:#00f0ff;border:1px solid #00f0ff;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">TADASHI SCAN</button>
-              <button type="button" id="ultron-override-btn" style="background:#ff2a4b;color:#fff;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">OVERRIDE</button>
-              <button type="button" id="ultron-wa-report" style="background:#25D366;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">📲 SEND WA REPORT</button>
-              <button type="button" id="ultron-clear-cache" style="background:#1e293b;color:#ffaa00;border:1px solid #ffaa00;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">RESET CACHE</button>
+              <button type="button" id="ultron-force-scan" style="background:rgba(255,42,75,0.18);color:#ff2a4b;border:1px solid #ff2a4b;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">⚡ ${purged.includes("ULTRON") ? "JARVIS REPAIR" : "ULTRON REPAIR"}</button>
+              <button type="button" id="ultron-override-btn" style="background:#00f0ff;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">🔄 FULL REBUILD</button>
+              <button type="button" id="ultron-wa-report" style="background:#25D366;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">📲 WA REPORT</button>
+              <button type="button" id="ultron-clear-cache" style="background:#1e293b;color:#ffaa00;border:1px solid #ffaa00;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">🧹 CLEAN CACHE</button>
             </div>
           `;
 
@@ -3763,11 +3771,13 @@
           if (scanBtn) {
             scanBtn.onclick = () => {
               this.runFullDiagnostics(true);
-              this.log("TADASHI & HOMER: 12-node scan complete — 100% Healthy.", "SCAN");
+              const actor = getPurgedNodes().includes("ULTRON") ? "J.A.R.V.I.S." : "ULTRON";
+              this.log("DOM, लिंक्स व कैश सेल्फ-हीलिंग जांच पूरी हुई।", actor);
             };
           }
           if (ovBtn) {
             ovBtn.onclick = async () => {
+              try { localStorage.removeItem(PURGED_STORAGE_KEY); } catch (_) {}
               this.runFullDiagnostics(true);
               const jobs = [];
               if (typeof syncLiveData === "function") jobs.push(syncLiveData(false));
@@ -3775,8 +3785,8 @@
               if (typeof loadAutoYtVideos === "function") jobs.push(loadAutoYtVideos(false));
               await Promise.allSettled(jobs);
               this.healedCount++;
-              this.log("ULTRON OVERRIDE: सभी लाइव API व DOM सिंक किए गए।", "OVERRIDE");
-              if (typeof showToast === "function") showToast("ULTRON Override: सभी लाइव फीड सिंक हो गईं!");
+              this.log("J.A.R.V.I.S. FULL REBUILD: सभी 4 AI नोड्स और लाइव API रीस्टोर किए गए।", "JARVIS");
+              if (typeof showToast === "function") showToast("J.A.R.V.I.S. Full Rebuild: 4/4 AI और लाइव डेटा सक्रिय!");
             };
           }
           if (waBtn) {
@@ -3784,14 +3794,17 @@
               const vids = typeof getAllTheaterVideos === "function" ? getAllTheaterVideos().length : (liveFeed?.videos || []).length;
               const newsCnt = (liveFeed?.ibc24_narayanpur || []).length;
               const eaCnt = (liveFeed?.explore_abujhmad?.posts || []).length;
-              const hdr = `⚡ *STARK-ULTRON 12-AI MASTER REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n`;
-              const stats = `✅ *System Integrity:* ${this.health}% | *Auto-Healed:* ${this.healedCount}\n📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}\n\n`;
-              const units = AI_ROSTER.map(a => `🔹 *${a.label}:* ${a.st} 🔒`).join("\n");
-              const logsTxt = this.logs.length ? `\n\n📡 *Recent Logs:*\n${this.logs.slice(0, 4).join("\n")}` : "";
-              const waUrl = `https://wa.me/917587776030?text=${encodeURIComponent(hdr + stats + units + logsTxt)}`;
+              const act = this.activeNodes().map(n => n.id).join(", ");
+              const del = getPurgedNodes().join(", ") || "कोई नहीं";
+              const msg = `👑 *J.A.R.V.I.S. ROOT SYSTEM REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n` +
+                          `✅ *सक्रिय AI नोड्स (${this.activeNodes().length}/4):* ${act}\n` +
+                          `🗑️ *परमानेंट डिलीट AI:* ${del}\n` +
+                          `📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}\n` +
+                          `🛡️ *सिस्टम नियंत्रण:* J.A.R.V.I.S. (Root Active, ${this.healedCount} Repairs)`;
+              const waUrl = `https://wa.me/917587776030?text=${encodeURIComponent(msg)}`;
               const win = window.open(waUrl, "_blank", "noopener,noreferrer");
               if (!win) window.location.href = waUrl;
-              this.log("U & KAREN: +91 7587776030 पर WhatsApp रिपोर्ट भेजी गई।", "WHATSAPP");
+              this.log("+91 7587776030 पर WhatsApp सिस्टम रिपोर्ट भेजी गई।", "FRIDAY");
             };
           }
           if (clearBtn) {
@@ -3805,18 +3818,19 @@
                   await Promise.all(keys.map(k => caches.delete(k)));
                 }
               } catch (_) {}
-              this.log("DUM-E: फीड व ऑफलाइन कैश साफ़ — पेज रीलोड हो रहा है...", "RESET");
+              this.log("फीड व ऑफलाइन कैश साफ़ — पेज रीलोड हो रहा है...", "JARVIS");
               setTimeout(() => location.reload(), 650);
             };
           }
         }
       };
 
-      window.ULTRON_CORE = ULTRON;
+      window.ULTRON_CORE = JARVIS_CORE;
+      window.JARVIS_SOVEREIGN = JARVIS_CORE;
       if (document.readyState === "loading") {
-        window.addEventListener("DOMContentLoaded", () => ULTRON.init());
+        window.addEventListener("DOMContentLoaded", () => JARVIS_CORE.init());
       } else {
-        ULTRON.init();
+        JARVIS_CORE.init();
       }
     })();
   </script>

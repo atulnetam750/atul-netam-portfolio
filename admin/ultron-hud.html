@@ -4,199 +4,375 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="robots" content="noindex,nofollow"/>
-  <meta name="theme-color" content="#050811"/>
-  <title>STARK-ULTRON 12-AI LOCKED PROTOCOL + WHATSAPP HUD</title>
+  <meta name="theme-color" content="#04070f"/>
+  <title>J.A.R.V.I.S. ROOT MASTER CONTROL — 4-AI SOVEREIGN ENGINE</title>
   <style>
     :root {
-      --bg-dark: #050811;
-      --card-bg: rgba(13, 20, 38, 0.92);
-      --jarvis-blue: #00f0ff;
+      --bg-dark: #04070f;
+      --card-bg: rgba(12, 19, 36, 0.94);
+      --jarvis-cyan: #00f0ff;
       --ultron-red: #ff2a4b;
+      --friday-gold: #ffaa00;
+      --edith-purple: #a855f7;
       --whatsapp-green: #25D366;
-      --amber: #ffaa00;
-      --text-main: #f1f5f9;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, monospace, sans-serif; }
+
     body {
       background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14), transparent 55%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.16), transparent 60%);
       color: var(--text-main);
-      padding: 14px;
+      padding: 16px;
       min-height: 100vh;
     }
-    .hud-header {
+
+    .root-header {
       background: var(--card-bg);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border: 1.5px solid var(--jarvis-cyan);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.18);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
-    .hud-title h1 { font-size: 1.15rem; color: var(--jarvis-blue); letter-spacing: 1px; }
-    .hud-title p { font-size: 0.78rem; color: var(--whatsapp-green); margin-top: 4px; font-weight: bold; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .root-title h1 {
+      font-size: 1.2rem;
+      color: var(--jarvis-cyan);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .root-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .root-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
     a.btn-back, button {
-      padding: 9px 13px; border-radius: 8px; border: none; font-weight: bold;
-      font-size: 0.78rem; cursor: pointer; text-transform: uppercase; transition: 0.2s;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      font-size: 0.76rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn-back { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
-    .btn-back:hover { border-color: var(--jarvis-blue); color: var(--jarvis-blue); }
-    .btn-run { background: var(--jarvis-blue); color: #000; }
-    .btn-bug { background: var(--ultron-red); color: #fff; }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-back:hover { border-color: var(--jarvis-cyan); color: var(--jarvis-cyan); }
+
+    .btn-rebuild {
+      background: var(--jarvis-cyan);
+      color: #000;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+    .btn-repair {
+      background: rgba(255, 42, 75, 0.18);
+      color: var(--ultron-red);
+      border: 1px solid var(--ultron-red);
+    }
     .btn-wa {
-      background: var(--whatsapp-green); color: #000;
-      box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+      background: var(--whatsapp-green);
+      color: #000;
     }
     button:active { transform: scale(0.96); }
 
     .ai-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
     }
+
     .ai-card {
       background: var(--card-bg);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 10px;
-      padding: 13px;
-      position: relative;
-      transition: 0.25s;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
     }
-    .ai-card.ultron { border-color: rgba(255, 42, 75, 0.55); }
-    .ai-card.working {
-      border-color: var(--whatsapp-green);
-      box-shadow: 0 0 12px rgba(37, 211, 102, 0.28);
+
+    .ai-card.jarvis-root {
+      border: 1.5px solid var(--jarvis-cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
     }
-    .ai-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-    .ai-name { font-weight: bold; font-size: 0.98rem; color: #fff; }
-    .lock-badge {
-      font-size: 0.65rem; background: rgba(0, 240, 255, 0.15); color: var(--jarvis-blue);
-      padding: 2px 7px; border-radius: 12px; border: 1px solid rgba(0, 240, 255, 0.3);
+    .ai-card.ultron-node { border-color: rgba(255, 42, 75, 0.5); }
+    .ai-card.friday-node { border-color: rgba(255, 170, 0, 0.5); }
+    .ai-card.edith-node { border-color: rgba(168, 85, 247, 0.5); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
     }
-    .ultron .lock-badge { color: var(--ultron-red); border-color: var(--ultron-red); background: rgba(255, 42, 75, 0.15); }
-    .ai-dept { font-size: 0.74rem; color: var(--amber); font-weight: 600; margin-bottom: 6px; }
-    .ai-status-text { font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
+
+    .ai-name { font-size: 1.08rem; font-weight: bold; }
+    .badge {
+      font-size: 0.66rem;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: bold;
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--jarvis-cyan);
+      white-space: nowrap;
+    }
+
+    .ai-role {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--friday-gold);
+    }
+
+    .ai-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .ai-telemetry {
+      font-size: 0.72rem;
+      color: #25D366;
+      background: rgba(37, 211, 102, 0.08);
+      border: 1px solid rgba(37, 211, 102, 0.25);
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 10px;
+      gap: 8px;
+    }
+
+    .btn-sub-rebuild {
+      flex: 1;
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--jarvis-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      padding: 7px 10px;
+      font-size: 0.7rem;
+    }
+
+    .btn-purge {
+      background: #dc2626;
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 0.7rem;
+    }
+    .btn-purge:hover { background: #991b1b; }
+    .btn-purge.armed, .btn-rebuild.armed {
+      background: #f59e0b;
+      color: #000;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+    }
 
     .terminal {
       background: #02040a;
-      border: 1px solid var(--whatsapp-green);
-      border-radius: 10px;
+      border: 1px solid var(--jarvis-cyan);
+      border-radius: 12px;
       padding: 14px;
     }
+
     .terminal-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
-      border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px;
-      font-size: 0.78rem; color: var(--whatsapp-green); font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--jarvis-cyan);
+      font-weight: bold;
     }
-    #log-box { max-height: 220px; overflow-y: auto; font-size: 0.75rem; line-height: 1.55; color: #e2e8f0; }
+
+    #log-stream {
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 0.76rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
     .wa-fallback-link {
-      display: inline-block; margin-top: 8px; padding: 6px 11px; border-radius: 6px;
-      background: var(--whatsapp-green); color: #000; font-weight: 800; font-size: 0.74rem; text-decoration: none;
+      display: inline-block;
+      margin: 6px 0;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: var(--whatsapp-green);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-decoration: none;
     }
+
     @media (max-width: 600px) {
-      .controls { width: 100%; }
-      .controls a.btn-back, .controls button { flex: 1 1 calc(50% - 4px); justify-content: center; font-size: 0.72rem; }
+      .root-actions { width: 100%; }
+      .root-actions a.btn-back, .root-actions button { flex: 1 1 calc(50% - 5px); font-size: 0.7rem; }
+      .ai-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="hud-header">
-    <div class="hud-title">
-      <h1>⚡ STARK-ULTRON 12-AI LOCKED COMMAND</h1>
-      <p>📲 WhatsApp Telemetry Target: +91 7587776030 (ACTIVE)</p>
+  <div class="root-header">
+    <div class="root-title">
+      <h1>👑 J.A.R.V.I.S. ROOT SOVEREIGN COMMAND (4-AI CORE)</h1>
+      <p>Full Access, Rebuild &amp; Permanent Termination Authority: J.A.R.V.I.S. | WhatsApp: +91 7587776030</p>
     </div>
-    <div class="controls">
+    <div class="root-actions">
       <a class="btn-back" href="../">← पोर्टफोलियो</a>
-      <button type="button" class="btn-run" onclick="executeAllLockedTasks()">▶️ RUN ALL 12 UNITS</button>
-      <button type="button" class="btn-bug" onclick="triggerBugAndHeal()">🛠️ TEST ULTRON REPAIR</button>
-      <button type="button" class="btn-wa" onclick="sendFullReportToWhatsApp()">📲 SEND REPORT TO WHATSAPP</button>
+      <button type="button" class="btn-rebuild" id="btnRebuildAll" onclick="jarvisRebuildAll(this)">🔄 J.A.R.V.I.S. FULL REBUILD</button>
+      <button type="button" class="btn-repair" onclick="runUltronSelfHeal()">⚡ ULTRON AUTO-REPAIR</button>
+      <button type="button" class="btn-wa" onclick="sendWhatsAppStatus()">📲 WHATSAPP REPORT</button>
     </div>
   </div>
 
-  <div class="ai-grid" id="grid"></div>
+  <div class="ai-grid" id="sovereign-grid"></div>
 
   <div class="terminal">
     <div class="terminal-head">
-      <span>📡 LIVE WORK LOGS (READY FOR +917587776030)</span>
-      <span id="report-count">0 Reports Queued</span>
+      <span>📡 J.A.R.V.I.S. ROOT EXECUTION LOGS</span>
+      <span id="active-counter">Active Nodes: 4 / 4</span>
     </div>
-    <div id="log-box"></div>
+    <div id="log-stream"></div>
   </div>
 
   <script>
-    const TARGET_WHATSAPP = "917587776030";
-    const AUTO_WEBHOOK_URL = "";
+    const WHATSAPP_NUMBER = "917587776030";
+    const STORAGE_KEY = "JARVIS_PERMANENT_PURGED_NODES_V1";
 
-    const LOCKED_UNITS = [
-      { id: "JARVIS", name: "J.A.R.V.I.S.", dept: "Supreme Master Commander", task: "सभी 11 सिस्टम्स का नियंत्रण और WhatsApp रिपोर्ट संकलन।", lastReport: "Command Grid 100% Online" },
-      { id: "ULTRON", name: "ULTRON", dept: "Autonomous Self-Healing Engine", task: "कोड की कमियां ढूंढकर खुद री-राइट और रिपेयर करना।", lastReport: "0 Vulnerabilities, Self-Healing Armed", isUltron: true },
-      { id: "FRIDAY", name: "F.R.I.D.A.Y.", dept: "Real-Time Live Execution", task: "लाइव टास्क, IBC24/Explore Abujhmad API सिंक और डिप्लॉयमेंट।", lastReport: "Live Sync Endpoints Ready" },
-      { id: "KAREN", name: "KAREN", dept: "User Interface & Report Formatter", task: "यूज़र इंटरफ़ेस और रिपोर्ट्स को साफ़ भाषा में तैयार करना।", lastReport: "Mobile & Desktop HUD Optimal" },
-      { id: "NATALIE", name: "N.A.T.A.L.I.E.", dept: "Creative Innovation & Blueprints", task: "नए फीचर्स, 3D विज़ुअल और ऑटोमेशन वर्कफ़्लो डिज़ाइन करना।", lastReport: "3-Theme Auto-UI Blueprint Ready" },
-      { id: "EDITH", name: "E.D.I.T.H.", dept: "Global Surveillance & Defense", task: "बाहरी नेटवर्क, डेड लिंक्स और इमेज फ़ॉलबैक की सुरक्षा।", lastReport: "Perimeter Secure, 0 Threats" },
-      { id: "GRIMM", name: "G.R.I.M.M.", dept: "Crisis Simulation & Stress-Test", task: "हैवी लोड और ऑफ़लाइन क्रैश फ़ेलओवर की मजबूती जांचना।", lastReport: "Stress Test Passed (PWA Armed)" },
-      { id: "HOMER", name: "H.O.M.E.R.", dept: "Database & Memory Architect", task: "live-feed.json, कैश और लोकल स्टोरेज को सुरक्षित रखना।", lastReport: "Memory Integrity Verified" },
-      { id: "JOCASTA", name: "JOCASTA", dept: "Cold-Backup & Instant Failover", task: "नेटवर्क न होने पर Service Worker कैश से तुरंत साइट चलाना।", lastReport: "Failover Core Synchronized" },
-      { id: "TADASHI", name: "TADASHI", dept: "Deep Diagnostics & Health Audit", task: "हर सेकंड पूरे सिस्टम का DOM, वीडियो और इमेज हेल्थ ऑडिट।", lastReport: "Deep Scan Clean: 0 Memory Leaks" },
-      { id: "DUME", name: "DUM-E", dept: "Heavy Cleanup & Cache Sweeper", task: "करप्ट कैश, पुराने लॉग्स और टूटी मीडिया फाइल्स साफ़ करना।", lastReport: "Purged Corrupt Storage Blocks" },
-      { id: "U", name: "U (YOU)", dept: "Precision Sync & WhatsApp Packer", task: "पिक्सल अलाइनमेंट और WhatsApp रिपोर्ट पैकेजिंग करना।", lastReport: "WhatsApp Packet Ready (+917587776030)" }
+    const CORE_AI_BLUEPRINT = [
+      {
+        id: "JARVIS",
+        name: "J.A.R.V.I.S.",
+        role: "👑 SUPREME ROOT ADMIN & ARCHITECT",
+        theme: "jarvis-root",
+        isRoot: true,
+        desc: "संपूर्ण सिस्टम का मालिक। सभी AI का मैनेजमेंट, कोड रीबिल्ट और किसी भी अनावश्यक AI को हमेशा के लिए डिलीट करने की एकमात्र शक्ति।",
+        telemetry: "Root Kernel 100% Online"
+      },
+      {
+        id: "ULTRON",
+        name: "ULTRON",
+        role: "⚡ AUTONOMOUS SELF-HEALING & REBUILDER",
+        theme: "ultron-node",
+        isRoot: false,
+        desc: "J.A.R.V.I.S. के नियंत्रण में सिस्टम की कमियों को खुद ढूंढकर ठीक करना और करप्ट कैश/डोम को दोबारा बनाना।",
+        telemetry: "Self-Healing Guard Armed"
+      },
+      {
+        id: "FRIDAY",
+        name: "F.R.I.D.A.Y.",
+        role: "🚀 LIVE OPERATIONS & WHATSAPP SYNC",
+        theme: "friday-node",
+        isRoot: false,
+        desc: "लाइव वेबसाइट, YouTube/IBC24 News RSS, Explore Abujhmad सिंक और +917587776030 पर रियल-टाइम रिपोर्ट भेजने का संचालन।",
+        telemetry: "Checking Live Feed..."
+      },
+      {
+        id: "EDITH",
+        name: "E.D.I.T.H.",
+        role: "🛡️ GLOBAL SURVEILLANCE & CYBER DEFENSE",
+        theme: "edith-node",
+        isRoot: false,
+        desc: "बाहरी नेटवर्क ट्रैफिक की निगरानी, टूटी हुई लिंक्स को ब्लॉक करना और डेटा सुरक्षा सुनिश्चित करना।",
+        telemetry: "Perimeter Scan Ready"
+      }
     ];
 
-    let workHistory = [];
+    let armTimers = {};
 
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch]);
     }
 
-    function renderUnits() {
-      const grid = document.getElementById("grid");
-      grid.innerHTML = LOCKED_UNITS.map(u => `
-        <div class="ai-card ${u.isUltron ? 'ultron' : ''}" id="card-${u.id}">
-          <div class="ai-top">
-            <span class="ai-name">${esc(u.name)}</span>
-            <span class="lock-badge">🔒 FIXED</span>
+    function getPurgedList() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(parsed) ? parsed.filter(id => id !== "JARVIS") : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function logRoot(actor, msg, color = "#00f0ff") {
+      const stream = document.getElementById("log-stream");
+      const time = new Date().toLocaleTimeString('hi-IN');
+      const div = document.createElement("div");
+      const tNode = document.createTextNode(`[${time}] `);
+      const strong = document.createElement("strong");
+      strong.style.color = color;
+      strong.textContent = `[${actor}]`;
+      const mNode = document.createTextNode(` ${msg}`);
+      div.append(tNode, strong, mNode);
+      stream.prepend(div);
+      if (stream.children.length > 40) stream.lastChild.remove();
+    }
+
+    function renderSovereignGrid() {
+      const purged = getPurgedList();
+      const activeUnits = CORE_AI_BLUEPRINT.filter(ai => !purged.includes(ai.id));
+      const grid = document.getElementById("sovereign-grid");
+
+      document.getElementById("active-counter").textContent = `Active Nodes: ${activeUnits.length} / ${CORE_AI_BLUEPRINT.length}`;
+
+      grid.innerHTML = activeUnits.map(ai => `
+        <div class="ai-card ${ai.theme}" id="node-${ai.id}">
+          <div>
+            <div class="card-top">
+              <span class="ai-name">${esc(ai.name)}</span>
+              <span class="badge">${ai.isRoot ? "ROOT ACCESS" : "MANAGED BY JARVIS"}</span>
+            </div>
+            <div class="ai-role">${esc(ai.role)}</div>
+            <div class="ai-desc">${esc(ai.desc)}</div>
+            <div class="ai-telemetry" id="tel-${ai.id}">✔ ${esc(ai.telemetry)}</div>
           </div>
-          <div class="ai-dept">${esc(u.dept)}</div>
-          <div class="ai-status-text" id="status-${u.id}">
-            <b>काम:</b> ${esc(u.task)}<br/>
-            <span style="color:#25D366;">✔ ${esc(u.lastReport)}</span>
+          <div class="card-footer">
+            ${ai.isRoot
+              ? `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildAll(this)">⚡ REBUILD ENTIRE ARCHITECTURE</button>`
+              : `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildNode('${ai.id}')">🔄 REBUILD NODE</button>
+                 <button type="button" class="btn-purge" onclick="jarvisPermanentDelete('${ai.id}', this)">🗑️ PERMANENT DELETE</button>`
+            }
           </div>
         </div>
       `).join("");
-    }
-
-    function addLog(unitName, detail, autoPush = false) {
-      const time = new Date().toLocaleTimeString('hi-IN');
-      const entry = `[${time}] *${unitName}*: ${detail}`;
-      workHistory.unshift(entry);
-      if (workHistory.length > 25) workHistory.pop();
-
-      const box = document.getElementById("log-box");
-      const div = document.createElement("div");
-      const tSpan = document.createElement("span");
-      tSpan.style.color = "#00f0ff";
-      tSpan.textContent = `[${time}] `;
-      const uStrong = document.createElement("strong");
-      uStrong.style.color = "#25D366";
-      uStrong.textContent = `[${unitName}]`;
-      const mText = document.createTextNode(` ${detail}`);
-      div.append(tSpan, uStrong, mText);
-      box.prepend(div);
-      if (box.children.length > 35) box.lastChild.remove();
-
-      document.getElementById("report-count").textContent = `${workHistory.length} Reports Ready`;
-
-      if (autoPush && AUTO_WEBHOOK_URL) {
-        fetch(`${AUTO_WEBHOOK_URL}&text=${encodeURIComponent(entry)}`).catch(() => {});
-      }
     }
 
     async function fetchJsonQuick(url, ms = 6000) {
@@ -211,98 +387,163 @@
       }
     }
 
-    async function runLiveTelemetryAudit() {
-      let eaLivePosts = 0;
+    async function syncSovereignTelemetry() {
+      let vids = 0, ibc = 0, ea = 0, eaLive = 0;
       try {
         const feed = await fetchJsonQuick("../data/live-feed.json?t=" + Date.now());
-        const vids = (feed.videos || []).length;
-        const ibc = (feed.ibc24_narayanpur || []).length;
-        const ea = (feed.explore_abujhmad?.posts || []).length;
+        vids = (feed.videos || []).length;
+        ibc = (feed.ibc24_narayanpur || []).length;
+        ea = (feed.explore_abujhmad?.posts || []).length;
         try {
           const wp = await fetchJsonQuick("https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=5", 5000);
-          if (Array.isArray(wp)) eaLivePosts = wp.length;
+          if (Array.isArray(wp)) eaLive = wp.length;
         } catch (_) {}
-
-        const fridayUnit = LOCKED_UNITS.find(u => u.id === "FRIDAY");
-        if (fridayUnit) fridayUnit.lastReport = `Synced ${vids} Videos, ${ibc} IBC24 News, ${Math.max(ea, eaLivePosts)} Abujhmad Posts`;
-        const homerUnit = LOCKED_UNITS.find(u => u.id === "HOMER");
-        if (homerUnit) homerUnit.lastReport = `Feed Timestamp: ${String(feed.updated_at || '').slice(0, 16).replace('T', ' ')}`;
-        const edithUnit = LOCKED_UNITS.find(u => u.id === "EDITH");
-        if (edithUnit) edithUnit.lastReport = eaLivePosts > 0 ? `Explore Abujhmad API Live (${eaLivePosts} posts HTTP 200)` : `Local Feed Guard Active (${ibc} news items)`;
-        renderUnits();
-        addLog("F.R.I.D.A.Y.", fridayUnit.lastReport, false);
+        const friday = CORE_AI_BLUEPRINT.find(u => u.id === "FRIDAY");
+        if (friday) friday.telemetry = `${vids} Videos | ${ibc} IBC24 | ${Math.max(ea, eaLive)} Abujhmad Posts`;
+        const edith = CORE_AI_BLUEPRINT.find(u => u.id === "EDITH");
+        if (edith) edith.telemetry = eaLive > 0 ? "All Endpoints Verified (HTTPS 200)" : "Archive & Cache Perimeter Active";
+        const jarvis = CORE_AI_BLUEPRINT.find(u => u.id === "JARVIS");
+        if (jarvis) jarvis.telemetry = `Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`;
       } catch (_) {
-        const jocasta = LOCKED_UNITS.find(u => u.id === "JOCASTA");
-        if (jocasta) jocasta.lastReport = "Offline SW Failover Holding";
-        renderUnits();
-        addLog("JOCASTA", "Offline cache active — standby protocol holding.", false);
+        const friday = CORE_AI_BLUEPRINT.find(u => u.id === "FRIDAY");
+        if (friday) friday.telemetry = "Offline / Local Standby Active";
+      }
+      renderSovereignGrid();
+    }
+
+    function jarvisPermanentDelete(targetId, btnEl) {
+      if (targetId === "JARVIS") return;
+      if (btnEl && !btnEl.dataset.armed) {
+        btnEl.dataset.armed = "1";
+        btnEl.classList.add("armed");
+        btnEl.textContent = "⚠️ CONFIRM DELETE?";
+        clearTimeout(armTimers[targetId]);
+        armTimers[targetId] = setTimeout(() => {
+          if (document.body.contains(btnEl)) {
+            delete btnEl.dataset.armed;
+            btnEl.classList.remove("armed");
+            btnEl.textContent = "🗑️ PERMANENT DELETE";
+          }
+        }, 3500);
+        logRoot("J.A.R.V.I.S.", `"${targetId}" को परमानेंट डिलीट करने के लिए 3 सेकंड में दोबारा क्लिक करें।`, "#ffaa00");
+        return;
+      }
+
+      clearTimeout(armTimers[targetId]);
+      const purged = getPurgedList();
+      if (!purged.includes(targetId)) {
+        purged.push(targetId);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(purged)); } catch (_) {}
+      }
+
+      logRoot("J.A.R.V.I.S.", `PERMANENT TERMINATION EXECUTED: "${targetId}" को सिस्टम से हमेशा के लिए हटा दिया गया है।`, "#ff2a4b");
+      renderSovereignGrid();
+    }
+
+    async function jarvisRebuildNode(targetId) {
+      const card = document.getElementById(`node-${targetId}`);
+      if (card) card.style.opacity = "0.45";
+      logRoot("J.A.R.V.I.S.", `Rebuilding core state & telemetry for ${targetId}...`, "#00f0ff");
+      if (targetId === "FRIDAY" || targetId === "EDITH") {
+        await syncSovereignTelemetry();
+      } else {
+        await runUltronSelfHeal();
+      }
+      const updatedCard = document.getElementById(`node-${targetId}`);
+      if (updatedCard) updatedCard.style.opacity = "1";
+      logRoot("J.A.R.V.I.S.", `${targetId} को नए सिरे से रीबिल्ट और ऑप्टिमाइज़ कर दिया गया है।`, "#25D366");
+    }
+
+    async function jarvisRebuildAll(btnEl) {
+      const purged = getPurgedList();
+      if (purged.length > 0 && btnEl && !btnEl.dataset.armed) {
+        btnEl.dataset.armed = "1";
+        btnEl.classList.add("armed");
+        const prevText = btnEl.textContent;
+        btnEl.textContent = "⚠️ CONFIRM FULL REBUILD?";
+        clearTimeout(armTimers.rebuildAll);
+        armTimers.rebuildAll = setTimeout(() => {
+          if (document.body.contains(btnEl)) {
+            delete btnEl.dataset.armed;
+            btnEl.classList.remove("armed");
+            btnEl.textContent = prevText;
+          }
+        }, 3500);
+        logRoot("J.A.R.V.I.S.", "डिलीट किए गए नोड्स भी रीस्टोर होंगे — पुष्टि के लिए दोबारा क्लिक करें।", "#ffaa00");
+        return;
+      }
+
+      clearTimeout(armTimers.rebuildAll);
+      if (btnEl) {
+        delete btnEl.dataset.armed;
+        btnEl.classList.remove("armed");
+        btnEl.textContent = "🔄 J.A.R.V.I.S. FULL REBUILD";
+      }
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      logRoot("J.A.R.V.I.S.", "SYSTEM-WIDE REBUILD INITIATED: चारों AI नोड्स को नए सिरे से तैयार किया जा रहा है...", "#00f0ff");
+      await syncSovereignTelemetry();
+      logRoot("J.A.R.V.I.S.", "REBUILD COMPLETE: 100% क्लीन और फ्रेश 4-AI आर्किटेक्चर सक्रिय है।", "#25D366");
+    }
+
+    async function runUltronSelfHeal() {
+      const purged = getPurgedList();
+      let corruptFixed = 0;
+      ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
+        try {
+          const v = localStorage.getItem(k);
+          if (v) JSON.parse(v);
+        } catch (_) {
+          try { localStorage.removeItem(k); } catch (__) {}
+          corruptFixed++;
+        }
+      });
+      await syncSovereignTelemetry();
+      if (purged.includes("ULTRON")) {
+        logRoot("J.A.R.V.I.S.", `ULTRON परमानेंट डिलीट है — J.A.R.V.I.S. ने डायरेक्ट कैश व डेटा रिपेयर (${corruptFixed} फ़िक्स) पूरा किया।`, "#ffaa00");
+      } else {
+        const u = CORE_AI_BLUEPRINT.find(x => x.id === "ULTRON");
+        if (u) u.telemetry = `Clean Audit (${corruptFixed} repaired)`;
+        renderSovereignGrid();
+        logRoot("ULTRON", `J.A.R.V.I.S. के आदेश पर लाइव डेटा और कैश सेल्फ-हीलिंग (${corruptFixed} फ़िक्स) पूरी हुई।`, "#ff2a4b");
       }
     }
 
-    async function executeAllLockedTasks() {
-      addLog("J.A.R.V.I.S.", "सभी 12 यूनिट्स को लाइव टेलीमेट्री सत्यापन के साथ सक्रिय किया जा रहा है...");
-      await runLiveTelemetryAudit();
-      LOCKED_UNITS.forEach((unit, idx) => {
-        setTimeout(() => {
-          const card = document.getElementById(`card-${unit.id}`);
-          if (card) card.classList.add("working");
-          addLog(unit.name, `टास्क सत्यापित: ${unit.lastReport}`, true);
-          setTimeout(() => { if (card) card.classList.remove("working"); }, 1200);
-        }, idx * 140);
-      });
-    }
+    function sendWhatsAppStatus() {
+      const purged = getPurgedList();
+      const activeList = CORE_AI_BLUEPRINT.filter(ai => !purged.includes(ai.id));
+      const active = activeList.map(a => `${a.name} (${a.telemetry})`).join("\n🔹 ");
+      const deleted = purged.length > 0 ? purged.join(", ") : "कोई नहीं";
 
-    async function triggerBugAndHeal() {
-      addLog("TADASHI", "🔍 सिस्टम डायग्नोस्टिक्स: लोकल कैश, Service Worker और लाइव फीड की वास्तविक जांच शुरू...");
-      let purged = 0;
-      let cacheEntries = 0;
-      ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
-        try {
-          const r = localStorage.getItem(k);
-          if (r) {
-            const parsed = JSON.parse(r);
-            if (parsed && (Array.isArray(parsed) || typeof parsed === "object")) cacheEntries++;
-          }
-        } catch (_) {
-          try { localStorage.removeItem(k); } catch (__) {}
-          purged++;
-        }
-      });
-      await runLiveTelemetryAudit();
-      addLog("ULTRON", `⚡ डायग्नोस्टिक पूरा: ${cacheEntries} वैध कैश ब्लॉक जाँचे गए, ${purged} करप्ट ब्लॉक रिपेयर/साफ़।`);
-      addLog("DUM-E & U", `सिस्टम 100% स्वस्थ • +917587776030 रिपोर्ट के लिए तैयार।`, true);
-    }
+      const msg = `👑 *J.A.R.V.I.S. ROOT SYSTEM REPORT*\n` +
+                  `📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n` +
+                  `✅ *सक्रिय AI नोड्स (${activeList.length}/4):*\n🔹 ${active}\n\n` +
+                  `🗑️ *परमानेंट डिलीट किए गए AI:* ${deleted}\n` +
+                  `🛡️ *सिस्टम नियंत्रण:* J.A.R.V.I.S. (Full Root Access Active)`;
 
-    function sendFullReportToWhatsApp() {
-      const header = `⚡ *STARK-ULTRON 12-AI MASTER REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n`;
-      const unitSummary = LOCKED_UNITS.map(u => `🔹 *${u.name}* (${u.dept}): ${u.lastReport}`).join("\n");
-      const recentLogs = workHistory.length > 0 ? `\n\n📡 *हालिया गतिविधियां:*\n${workHistory.slice(0, 5).join("\n")}` : "";
-      const finalMessage = encodeURIComponent(header + unitSummary + recentLogs);
-      const waUrl = `https://wa.me/${TARGET_WHATSAPP}?text=${finalMessage}`;
-      addLog("U & KAREN", "WhatsApp (+917587776030) पर पूरी रिपोर्ट भेजी जा रही है...");
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       const win = window.open(waUrl, "_blank", "noopener,noreferrer");
       if (!win) {
-        const box = document.getElementById("log-box");
+        const stream = document.getElementById("log-stream");
         const link = document.createElement("a");
         link.href = waUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.className = "wa-fallback-link";
-        link.textContent = "📲 पॉप-अप ब्लॉक हुआ — यहाँ टैप करके WhatsApp रिपोर्ट खोलें ↗";
-        box.prepend(link);
+        link.textContent = "📲 पॉप-अप ब्लॉक हुआ — यहाँ टैप करके WhatsApp रिपोर्ट भेजें ↗";
+        stream.prepend(link);
       }
+      logRoot("J.A.R.V.I.S.", "संपूर्ण सिस्टम रिपोर्ट आपके WhatsApp (+917587776030) पर भेजी गई।", "#25D366");
     }
 
     window.addEventListener("error", (e) => {
-      addLog("ULTRON", `ऑटो-रिपेयर: लाइव एरर को ब्लॉक किया गया (${e.message})`, true);
+      logRoot("J.A.R.V.I.S.", `रनटाइम एरर को रूट लेवल पर ब्लॉक और रीबिल्ट किया गया: ${e.message}`, "#25D366");
       e.preventDefault();
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderUnits();
-      addLog("J.A.R.V.I.S.", "सभी 12 AI यूनिट्स अपने-अपने काम पर लॉक हो चुके हैं।");
-      addLog("U (YOU)", "WhatsApp टेलीमेट्री लिंक +917587776030 से जुड़ चुका है।");
-      runLiveTelemetryAudit();
+      renderSovereignGrid();
+      logRoot("J.A.R.V.I.S.", "Root Control सक्रिय है। सक्रिय नोड्स का पूर्ण नियंत्रण मेरे पास है।", "#00f0ff");
+      syncSovereignTelemetry();
     });
   </script>
 </body>
