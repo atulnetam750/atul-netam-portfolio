@@ -1115,12 +1115,42 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); font-size: 0.74rem;
     }
+    .ea-live-wrap {
+      margin: 14px 0 12px; padding-top: 14px; border-top: 1px solid rgba(16, 185, 129, 0.22);
+    }
+    .ea-live-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .ea-posts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;
+    }
+    .ea-post-card {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--r-md); padding: 12px; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between; transition: var(--ease);
+    }
+    .ea-post-card:hover { border-color: #10b981; transform: translateY(-2px); background: rgba(16,185,129,0.08); }
+    .ea-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 0.65rem; }
+    .ea-post-tag { background: rgba(16,185,129,0.18); color: #6ee7b7; padding: 2px 7px; border-radius: 10px; font-weight: 700; }
+    .ea-post-title { font-size: 0.84rem; font-weight: 800; color: #fff; line-height: 1.35; margin-bottom: 5px; }
+    .ea-post-exc { font-size: 0.71rem; color: var(--text-muted); line-height: 1.42; margin-bottom: 8px; }
+    .ea-media-strip {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .ea-media-item {
+      aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12);
+      background: #091310; display: block; transition: var(--ease); position: relative;
+    }
+    .ea-media-item:hover { border-color: #34d399; transform: scale(1.03); }
+    .ea-media-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
     @media (max-width: 1024px) {
-      .ea-about-grid, .explore-dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .ea-about-grid, .explore-dest-grid, .ea-posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .ea-media-strip { grid-template-columns: repeat(3, 1fr); }
       .ea-focus-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .ea-about-grid, .explore-dest-grid, .ea-focus-grid { grid-template-columns: 1fr; }
+      .ea-about-grid, .explore-dest-grid, .ea-focus-grid, .ea-posts-grid { grid-template-columns: 1fr; }
+      .ea-media-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -1614,7 +1644,23 @@
         </a>
       </div>
 
-      <!-- 3. What We Explore (Focus Areas) -->
+      <!-- 3. Real-Time Auto-Updated Uploads from exploreabujhmad.in (Posts, Travel Guides & New Photos) -->
+      <div class="ea-live-wrap">
+        <div class="ea-live-head">
+          <div>
+            <span style="font-size:0.86rem;font-weight:800;color:#fff;">📡 exploreabujhmad.in — लाइव नए अपलोड्स (Auto-Synced)</span>
+            <div id="eaSyncStatus" style="font-size:0.71rem;color:#6ee7b7;font-weight:600;margin-top:2px;">🔄 exploreabujhmad.in से नई पोस्ट व फ़ोटो सिंक हो रही हैं...</div>
+          </div>
+          <button type="button" onclick="loadExploreAbujhmadLive(true)" class="add-proj-btn" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">
+            🔄 अभी सिंक करें
+          </button>
+        </div>
+        <div id="eaLivePostsGrid" class="ea-posts-grid"></div>
+        <div style="font-size:0.75rem;font-weight:700;color:#d1d5db;margin-top:4px;">📸 हाल ही में अपलोड की गई नई फ़ोटोज़ (Auto-Gallery):</div>
+        <div id="eaLiveMediaGrid" class="ea-media-strip"></div>
+      </div>
+
+      <!-- 4. What We Explore (Focus Areas) -->
       <div class="ea-focus-grid">
         <div class="ea-focus-item">
           <strong>🌿 Nature &amp; Wildlife</strong>
@@ -2540,6 +2586,7 @@
 
     // Live Auto-Sync Loader: validates remote feed, keeps last-known data, and never reports a false success.
     let syncInProgress = false;
+    let eaLiveLoaded = false;
     async function syncLiveData(manual = false) {
       if (syncInProgress) return;
       syncInProgress = true;
@@ -2707,6 +2754,10 @@
         runAutoFixer();
       } catch (e) {}
 
+      if (liveFeed.explore_abujhmad && !eaLiveLoaded) {
+        renderExploreAbujhmadLive(liveFeed.explore_abujhmad, false);
+      }
+
       const tv = liveFeed.videos.reduce((a, v) => a + (Number(v.views) || 0), 0);
       const tl = liveFeed.videos.reduce((a, v) => a + (typeof v.likes === 'number' ? v.likes : 0), 0);
       animateCounter('topTotalViews', tv);
@@ -2714,6 +2765,120 @@
       animateCounter('abTotalViews', tv);
       animateCounter('abTotalLikes', tl);
       if (manual) showToast(syncOk ? 'डेटा सफलतापूर्वक अपडेट हुआ' : 'कनेक्शन नहीं मिला — पिछला डेटा दिखाया जा रहा है');
+    }
+
+    // 5d. Real-Time Explore Abujhmad Auto-Sync (Posts, Travel Guides & Photos from exploreabujhmad.in WP REST API)
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = String(str || '');
+      return txt.value;
+    }
+    function renderExploreAbujhmadLive(data, isLive = true) {
+      const postsEl = document.getElementById('eaLivePostsGrid');
+      const mediaEl = document.getElementById('eaLiveMediaGrid');
+      const statusEl = document.getElementById('eaSyncStatus');
+      const posts = (data && Array.isArray(data.posts)) ? data.posts : [];
+      const media = (data && Array.isArray(data.media)) ? data.media : [];
+      if (postsEl) {
+        postsEl.innerHTML = posts.slice(0, 6).map(p => {
+          const url = safeNewsUrl(p.url);
+          const dateLabel = escapeHTML((p.date || '').slice(0, 10) || 'नया अपडेट');
+          return `
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="ea-post-card glow-card">
+              <div>
+                <div class="ea-post-meta">
+                  <span class="ea-post-tag">${escapeHTML(p.kind || 'Explore Abujhmad')}</span>
+                  <span style="color:var(--text-muted)">📅 ${dateLabel}</span>
+                </div>
+                <div class="ea-post-title">${escapeHTML(p.title)}</div>
+                <div class="ea-post-exc">${escapeHTML(p.excerpt || 'exploreabujhmad.in पर विस्तृत विवरण और तस्वीरें देखें।')}</div>
+              </div>
+              <div style="font-size:0.7rem;font-weight:700;color:#34d399;">exploreabujhmad.in पर पढ़ें ↗</div>
+            </a>
+          `;
+        }).join('') || `<div style="grid-column:1/-1;font-size:0.76rem;color:var(--text-muted)">exploreabujhmad.in की नई जानकारी लोड हो रही है...</div>`;
+      }
+      if (mediaEl) {
+        mediaEl.innerHTML = media.slice(0, 6).map(m => {
+          const img = safeImageUrl(m.image);
+          if (!img) return '';
+          return `
+            <a href="${safeNewsUrl(m.url)}" target="_blank" rel="noopener noreferrer" class="ea-media-item" title="${escapeHTML(m.title || 'Abujhmad Photo')}">
+              <img src="${img}" alt="${escapeHTML(m.title || 'Abujhmad Photo')}" loading="lazy" referrerpolicy="no-referrer"/>
+            </a>
+          `;
+        }).join('');
+      }
+      if (statusEl) {
+        const nowT = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = `${isLive ? '✔ लाइव कनेक्टेड' : '📦 आर्काइव सिंक'} (${nowT}) • ${posts.length} पोस्ट/गाइड्स + ${media.length} नई फ़ोटो`;
+      }
+    }
+
+    async function loadExploreAbujhmadLive(manual = false) {
+      const skipSlugs = new Set(['contact', 'privacy-policy', 'terms-and-conditions', 'cookie-policy', 'about', 'home', 'sample-page']);
+      try {
+        const [pRes, pgRes, mRes] = await Promise.allSettled([
+          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=15&_embed', {}, 6500),
+          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/pages?per_page=15&_embed', {}, 6500),
+          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=12', {}, 6500)
+        ]);
+        const posts = [];
+        const addWpItems = async (resPromise, kindLabel) => {
+          if (resPromise.status !== 'fulfilled' || !resPromise.value.ok) return;
+          const arr = await resPromise.value.json();
+          if (!Array.isArray(arr)) return;
+          arr.forEach(it => {
+            const slug = String(it.slug || '').toLowerCase();
+            const link = String(it.link || '').trim();
+            if (skipSlugs.has(slug) || link.replace(/\/+$/, '') === 'https://exploreabujhmad.in') return;
+            const title = decodeHtmlEntities(String(it.title?.rendered || '').replace(/<[^>]+>/g, '')).trim();
+            if (!title) return;
+            const rawBody = it.excerpt?.rendered || it.content?.rendered || '';
+            const excerpt = decodeHtmlEntities(rawBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim().slice(0, 140);
+            posts.push({ title, excerpt, url: link, date: String(it.date || '').slice(0, 10), kind: kindLabel });
+          });
+        };
+        await addWpItems(pRes, 'नया पोस्ट');
+        await addWpItems(pgRes, 'गाइड / सफ़र');
+        posts.sort((a, b) => b.date.localeCompare(a.date));
+
+        const media = [];
+        if (mRes.status === 'fulfilled' && mRes.value.ok) {
+          const mArr = await mRes.value.json();
+          if (Array.isArray(mArr)) {
+            mArr.forEach(m => {
+              const sizes = m.media_details?.sizes || {};
+              const img = sizes.medium_large?.source_url || sizes.large?.source_url || m.source_url || '';
+              if (!img || img.includes('file_')) return;
+              media.push({
+                title: decodeHtmlEntities(String(m.title?.rendered || m.alt_text || 'Abujhmad Photo')).replace(/<[^>]+>/g, '').trim(),
+                image: img,
+                url: m.link || 'https://exploreabujhmad.in/',
+                date: String(m.date || '').slice(0, 10)
+              });
+            });
+          }
+        }
+        if (posts.length > 0 || media.length > 0) {
+          const payload = { posts: posts.slice(0, 12), media: media.slice(0, 12) };
+          liveFeed.explore_abujhmad = payload;
+          eaLiveLoaded = true;
+          try { localStorage.setItem('cached_explore_abujhmad', JSON.stringify(payload)); } catch (e) {}
+          renderExploreAbujhmadLive(payload, true);
+          if (manual) showToast(`exploreabujhmad.in से ${posts.length} पोस्ट और ${media.length} फ़ोटो अपडेट हुए!`);
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        const cached = JSON.parse(localStorage.getItem('cached_explore_abujhmad') || 'null');
+        if (cached && (cached.posts?.length || cached.media?.length)) {
+          renderExploreAbujhmadLive(cached, false);
+          return;
+        }
+      } catch (e) {}
+      if (liveFeed.explore_abujhmad) renderExploreAbujhmadLive(liveFeed.explore_abujhmad, false);
     }
 
     // Advanced Visual FX Engine: Theme-Synced Constellation Particles, Lerp Spotlight, Magnetic Glow, 3D Tilt & Click Sparks
@@ -3180,13 +3345,14 @@
 
     // Initial boot, connectivity recovery, and low-impact background refresh.
     syncLiveData(false);
+    loadExploreAbujhmadLive(false);
     loadAutoYtVideos(false);
     loadGitHubProjects();
     loadNarayanpurWeather();
-    window.addEventListener('online', () => { syncLiveData(true); loadAutoYtVideos(true); loadGitHubProjects(); loadNarayanpurWeather(); });
+    window.addEventListener('online', () => { syncLiveData(true); loadExploreAbujhmadLive(true); loadAutoYtVideos(true); loadGitHubProjects(); loadNarayanpurWeather(); });
     window.addEventListener('offline', () => showToast('आप ऑफलाइन हैं — सेव डेटा उपलब्ध है'));
     window.setInterval(() => {
-      if (!document.hidden && navigator.onLine) { syncLiveData(false); loadGitHubProjects(); }
+      if (!document.hidden && navigator.onLine) { syncLiveData(false); loadExploreAbujhmadLive(false); loadGitHubProjects(); }
     }, 300000);
     window.setInterval(() => {
       if (!document.hidden && navigator.onLine) { loadAutoYtVideos(false); }

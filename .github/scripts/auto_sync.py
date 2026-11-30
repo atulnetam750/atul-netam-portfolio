@@ -344,6 +344,80 @@ def fetch_ibc24_narayanpur():
     return cleaned
 
 
+def fetch_explore_abujhmad():
+    """Fetch latest posts, travel guides, and media uploads from exploreabujhmad.in WordPress REST API."""
+    posts_out = []
+    media_out = []
+    skip_slugs = {"contact", "privacy-policy", "terms-and-conditions", "cookie-policy", "about", "home", "sample-page"}
+
+    for kind, endpoint in (
+        ("पोस्ट / गाइड", "https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=15&_embed"),
+        ("एक्सपीडिशन / पेज", "https://exploreabujhmad.in/wp-json/wp/v2/pages?per_page=15&_embed"),
+    ):
+        try:
+            items = json.loads(fetch_url(endpoint, timeout=12))
+            if not isinstance(items, list):
+                continue
+            for it in items:
+                slug = (it.get("slug") or "").lower()
+                link = (it.get("link") or "").strip()
+                if slug in skip_slugs or link.rstrip("/") == "https://exploreabujhmad.in":
+                    continue
+                raw_title = (it.get("title") or {}).get("rendered") or ""
+                title = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_title)).strip()
+                if not title:
+                    continue
+                raw_exc = (it.get("excerpt") or {}).get("rendered") or (it.get("content") or {}).get("rendered") or ""
+                excerpt = html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_exc))).strip()[:140]
+                img_url = ""
+                emb = (it.get("_embedded") or {}).get("wp:featuredmedia") or []
+                if emb and isinstance(emb, list) and isinstance(emb[0], dict):
+                    img_url = emb[0].get("source_url") or ""
+                if not img_url:
+                    content_html = (it.get("content") or {}).get("rendered") or ""
+                    m = re.search(r'https://exploreabujhmad\.in/wp-content/uploads/[^\s"\'<>]+', content_html)
+                    if m:
+                        img_url = m.group(0)
+                date_raw = (it.get("date") or "")[:10]
+                posts_out.append({
+                    "title": title,
+                    "excerpt": excerpt,
+                    "url": link,
+                    "date": date_raw,
+                    "kind": kind,
+                    "image": img_url,
+                })
+        except Exception as exc:
+            print(f"Warning fetching exploreabujhmad {endpoint}: {exc}")
+
+    try:
+        media_items = json.loads(fetch_url("https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=12", timeout=12))
+        if isinstance(media_items, list):
+            for m in media_items:
+                sizes = ((m.get("media_details") or {}).get("sizes") or {})
+                img = (
+                    (sizes.get("medium_large") or {}).get("source_url")
+                    or (sizes.get("large") or {}).get("source_url")
+                    or m.get("source_url")
+                    or ""
+                )
+                if not img or "file_" in img:
+                    continue
+                raw_cap = (m.get("title") or {}).get("rendered") or m.get("alt_text") or "Abujhmad Photo"
+                cap = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_cap)).strip()
+                media_out.append({
+                    "title": cap,
+                    "image": img,
+                    "url": m.get("link") or "https://exploreabujhmad.in/",
+                    "date": (m.get("date") or "")[:10],
+                })
+    except Exception as exc:
+        print(f"Warning fetching exploreabujhmad media: {exc}")
+
+    posts_out.sort(key=lambda x: x.get("date") or "", reverse=True)
+    return {"posts": posts_out[:16], "media": media_out[:12]}
+
+
 def main():
     load_previous_stats()
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -353,6 +427,7 @@ def main():
     if len(video_results) != len(VIDEOS) or len({v["id"] for v in video_results}) != len(VIDEOS):
         raise RuntimeError("Video feed integrity check failed")
     ibc_news = fetch_ibc24_narayanpur()
+    explore_data = fetch_explore_abujhmad()
 
     total_views = sum(v["views"] for v in video_results)
     total_likes = sum(v["likes"] for v in video_results if isinstance(v["likes"], int))
@@ -366,9 +441,11 @@ def main():
             "total_likes": total_likes,
             "likes_tracked_videos": likes_tracked,
             "ibc24_news_count": len(ibc_news),
+            "explore_abujhmad_count": len(explore_data.get("posts", [])),
         },
         "videos": video_results,
         "ibc24_narayanpur": ibc_news,
+        "explore_abujhmad": explore_data,
     }
 
     os.makedirs("data", exist_ok=True)
@@ -376,8 +453,9 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"Synced {len(video_results)} videos (views={total_views}, likes={total_likes}) "
-        f"and {len(ibc_news)} IBC24 Narayanpur news items."
+        f"Synced {len(video_results)} videos (views={total_views}, likes={total_likes}), "
+        f"{len(ibc_news)} IBC24 Narayanpur news items, and "
+        f"{len(explore_data.get('posts', []))} Explore Abujhmad posts / {len(explore_data.get('media', []))} photos."
     )
 
 
