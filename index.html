@@ -1042,12 +1042,12 @@
       #backToTop { bottom: 14px; left: 12px; width: 38px; height: 38px; }
       #toast { left: 12px; right: 12px; bottom: 72px; text-align: center; }
     }
-    /* Explore Abujhmad Featured Showcase */
+    /* Explore Abujhmad Complete Data Module */
     .explore-abujhmad-box {
-      background: linear-gradient(145deg, rgba(6, 26, 20, 0.9) 0%, rgba(12, 16, 24, 0.96) 100%);
-      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: linear-gradient(145deg, rgba(6, 26, 20, 0.92) 0%, rgba(12, 16, 24, 0.97) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.34);
       border-radius: var(--r-lg);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 18px;
       position: relative;
       overflow: hidden;
@@ -1058,30 +1058,59 @@
       color: #6ee7b7; font-size: 0.7rem; font-weight: 700;
       padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
+    .ea-about-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0;
+    }
+    .ea-card {
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--r-md); padding: 12px; transition: var(--ease);
+    }
+    .ea-card:hover { border-color: rgba(16, 185, 129, 0.45); transform: translateY(-2px); }
+    .ea-card h3 { font-size: 0.84rem; font-weight: 800; color: #34d399; margin-bottom: 4px; }
+    .ea-card p { font-size: 0.72rem; color: #d1d5db; line-height: 1.48; }
+    .ea-quote-bar {
+      background: rgba(16, 185, 129, 0.08); border-left: 3px solid #10b981;
+      padding: 10px 14px; border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 0.78rem; font-style: italic; color: #a7f3d0; margin: 12px 0;
+    }
     .explore-dest-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0;
     }
     .explore-dest-card {
       background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: inherit;
-      display: flex; flex-direction: column; transition: var(--ease);
+      display: flex; flex-direction: column; justify-content: space-between; transition: var(--ease);
     }
     .explore-dest-card:hover {
       border-color: #10b981; transform: translateY(-3px);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(16, 185, 129, 0.16);
     }
-    .explore-dest-thumb { height: 156px; background: #0a1412; overflow: hidden; position: relative; }
+    .explore-dest-thumb { height: 146px; background: #0a1412; overflow: hidden; position: relative; }
     .explore-dest-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .explore-dest-card:hover .explore-dest-thumb img { transform: scale(1.06); }
-    .explore-dest-body { padding: 11px 12px; }
-    .explore-dest-title { font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
-    .explore-dest-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
+    .explore-dest-body { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .explore-dest-title { font-size: 0.88rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .explore-dest-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 6px; }
+    .explore-dest-quote { font-size: 0.67rem; font-style: italic; color: #6ee7b7; }
+    .ea-focus-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0;
+    }
+    .ea-focus-item {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--r-sm); padding: 9px 11px; font-size: 0.72rem; color: #d1d5db; line-height: 1.4;
+    }
+    .ea-focus-item strong { color: #34d399; display: block; margin-bottom: 2px; }
     .explore-foot-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); font-size: 0.74rem;
     }
-    @media (max-width: 900px) { .explore-dest-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .explore-dest-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) {
+      .ea-about-grid, .explore-dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .ea-focus-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ea-about-grid, .explore-dest-grid, .ea-focus-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1484,52 +1513,116 @@
       </div>
     </div>
 
-    <!-- FEATURED PROJECT SHOWCASE: EXPLORE ABUJHMAD (exploreabujhmad.in) -->
+    <!-- FEATURED PROJECT SHOWCASE: EXPLORE ABUJHMAD COMPLETE DATA MODULE -->
     <section class="explore-abujhmad-box fx-reveal" id="explore-abujhmad">
       <div class="section-head" style="border-color:rgba(16,185,129,0.28)">
-        <h2 class="sec-title">Explore Abujhmad — Discover the Untold Beauty of Bastar</h2>
+        <h2 class="sec-title">EXPLORE ABUJHMAD — Discover the Untold Beauty of Bastar</h2>
         <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="sec-action" style="color:#34d399">exploreabujhmad.in खोलें ↗</a>
       </div>
-      <div class="explore-quote-pill">🌿 Where Nature Speaks Through Its Beauty</div>
-      <p style="font-size:0.8rem;color:#d1d5db;line-height:1.55;max-width:920px;">
-        <strong>Explore Abujhmad</strong> (अबूझमाड़ व बस्तर पर्यटन पोर्टल) — छत्तीसगढ़ के अबूझमाड़ और बस्तर क्षेत्र के हरे-भरे जंगलों, खूबसूरत झरनों, नदियों, पहाड़ियों और अनछुए प्राकृतिक स्थलों की फोटोग्राफी व यात्रा गाइड को समर्पित प्लेटफ़ॉर्म।
+      <div class="explore-quote-pill">🌿 Nature &amp; Travel Platform • Narayanpur, Bastar</div>
+      <p style="font-size:0.8rem;color:#d1d5db;line-height:1.58;max-width:980px;">
+        Explore Abujhmad is a nature and travel platform dedicated to showcasing the breathtaking landscapes, lush green forests, beautiful waterfalls and hidden natural wonders of Abujhmad and the Bastar region of Chhattisgarh. Through photography, travel experiences and destination guides, we bring you closer to the unexplored beauty of this incredible region.
       </p>
 
+      <!-- 1. Our Story, Vision, Mission & Why -->
+      <div class="ea-about-grid">
+        <div class="ea-card glow-card">
+          <h3>📖 Our Story</h3>
+          <p>Showcasing the natural beauty, hidden destinations, culture and unique identity of Abujhmad and the Bastar region of Chhattisgarh through authentic stories and experiences.</p>
+        </div>
+        <div class="ea-card glow-card">
+          <h3>🔭 Our Vision</h3>
+          <p>To be a trusted platform for discovering the natural beauty, rich heritage and hidden destinations of Abujhmad and Bastar while inspiring nature appreciation.</p>
+        </div>
+        <div class="ea-card glow-card">
+          <h3>🎯 Our Mission</h3>
+          <p>Bringing the beauty of Abujhmad and Bastar closer to the world through meaningful travel information, nature stories and cultural insights.</p>
+        </div>
+        <div class="ea-card glow-card">
+          <h3>✨ Why Explore Abujhmad?</h3>
+          <p>Bringing together useful travel guides and inspiring visual stories of Abujhmad’s lush forests, scenic landscapes and unexplored destinations.</p>
+        </div>
+      </div>
+
+      <blockquote class="ea-quote-bar">
+        “Where Nature Speaks Through Its Beauty.” — “The beauty of Abujhmad is waiting to be discovered.”
+      </blockquote>
+
+      <!-- 2. Featured Destinations & Categories (4 Live Photo Cards) -->
       <div class="explore-dest-grid">
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_4349 / dsc05534">
           <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_0044-edited-768x1021.jpg" alt="Forests &amp; Green Landscapes - Abujhmad" loading="lazy"/>
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-rotated-1-edited-1-768x538.jpg" alt="Waterfalls &amp; Rivers - Bastar Abujhmad" loading="lazy"/>
           </div>
           <div class="explore-dest-body">
-            <div class="explore-dest-title">🌲 Forests &amp; Green Landscapes</div>
-            <div class="explore-dest-desc">अबूझमाड़ के घने हरे-भरे जंगल और प्राकृतिक परिदृश्यों की अद्भुत झलक।</div>
+            <div>
+              <div class="explore-dest-title">💧 Waterfalls &amp; Rivers</div>
+              <div class="explore-dest-desc">Discover beautiful waterfalls, flowing rivers and peaceful natural surroundings of Abujhmad and Bastar.</div>
+            </div>
+            <div class="explore-dest-quote">“Where water flows, nature tells its most beautiful story.”</div>
           </div>
         </a>
 
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_0185 / img_0044">
           <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC05534-edited-1-768x1021.jpg" alt="Waterfalls &amp; Rivers - Bastar Abujhmad" loading="lazy"/>
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_0185-rotated-1-edited-768x538.jpg" alt="Forests &amp; Green Landscapes - Abujhmad" loading="lazy"/>
           </div>
           <div class="explore-dest-body">
-            <div class="explore-dest-title">💧 Waterfalls &amp; Rivers</div>
-            <div class="explore-dest-desc">कल-कल बहती नदियाँ, शांत जलप्रपात और प्रकृति के मनमोहक झरने।</div>
+            <div>
+              <div class="explore-dest-title">🌲 Forests &amp; Green Landscapes</div>
+              <div class="explore-dest-desc">Explore lush green forests, dense woodlands and breathtaking landscapes captured through our lens.</div>
+            </div>
+            <div class="explore-dest-quote">“Into the wild, where every path leads to beauty.”</div>
           </div>
         </a>
 
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_4248 / dsc05527">
           <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC05527-1-edited-1-768x1021.jpg" alt="Hills &amp; Scenic Views - Abujhmad" loading="lazy"/>
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4248-rotated-2-edited-768x538.jpg" alt="Hills &amp; Scenic Views - Abujhmad" loading="lazy"/>
           </div>
           <div class="explore-dest-body">
-            <div class="explore-dest-title">⛰️ Hills &amp; Scenic Views</div>
-            <div class="explore-dest-desc">ऊँची पहाड़ियाँ, हरी घाटियाँ और बस्तर की अनदेखी खूबसूरत वादियाँ।</div>
+            <div>
+              <div class="explore-dest-title">⛰️ Hills &amp; Scenic Views</div>
+              <div class="explore-dest-desc">Discover scenic hills, peaceful valleys and untouched natural views across Abujhmad &amp; Bastar.</div>
+            </div>
+            <div class="explore-dest-quote">“Beyond the hills, a new world of beauty awaits.”</div>
+          </div>
+        </a>
+
+        <a href="https://exploreabujhmad.in/projects/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="screenshot_20261124">
+          <div class="explore-dest-thumb">
+            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/Screenshot_20261124_225114-2-edited-3-768x539.jpeg" alt="Travel Stories &amp; Discoveries - Abujhmad" loading="lazy"/>
+          </div>
+          <div class="explore-dest-body">
+            <div>
+              <div class="explore-dest-title">🧭 Travel Stories &amp; Discoveries</div>
+              <div class="explore-dest-desc">Explore journeys, travel diaries, field photographs and stories from hidden destinations of Bastar.</div>
+            </div>
+            <div class="explore-dest-quote">“Every journey begins with curiosity and ends with a story.”</div>
           </div>
         </a>
       </div>
 
+      <!-- 3. What We Explore (Focus Areas) -->
+      <div class="ea-focus-grid">
+        <div class="ea-focus-item">
+          <strong>🌿 Nature &amp; Wildlife</strong>
+          Untouched biodiversity and dense forest ecosystems of Bastar.
+        </div>
+        <div class="ea-focus-item">
+          <strong>🌊 Waterfalls &amp; Destinations</strong>
+          Hidden cascades, rivers, and scenic valleys across Abujhmad.
+        </div>
+        <div class="ea-focus-item">
+          <strong>📸 Travel &amp; Exploration</strong>
+          Travel Diaries, Destination Guides, and visual storytelling.
+        </div>
+      </div>
+
+      <!-- 4. Official Contact & CTA -->
       <div class="explore-foot-bar">
         <div style="color:var(--text-muted);display:flex;flex-wrap:wrap;gap:12px;">
-          <span>📍 नारायणपुर, छत्तीसगढ़, भारत</span>
+          <span>📍 Narayanpur, Chhattisgarh, India</span>
           <a href="mailto:contact@exploreabujhmad.in" style="color:#6ee7b7;text-decoration:none;font-weight:600">✉️ contact@exploreabujhmad.in</a>
         </div>
         <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="c-btn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;">
