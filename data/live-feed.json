@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-30T07:10:21Z",
+  "updated_at": "2026-11-30T18:02:16Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68102,
+    "total_views": 68166,
     "total_likes": 325,
     "likes_tracked_videos": 11,
-    "ibc24_news_count": 80,
+    "ibc24_news_count": 81,
     "explore_abujhmad_count": 6
   },
   "videos": [
@@ -17,12 +17,12 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 12992,
+      "views": 13008,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur Naxal Encounter : नारायणपुर में जहां मुठभेड़ हुई, वहां से IBC24 की ग्राउंड रिपोर्ट",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/rZQpZJmWoqc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=rZQpZJmWoqc"
     },
@@ -51,7 +51,7 @@
       "channel": "IBC24 BASTAR",
       "cat": "जन-सरोकार",
       "mention": true,
-      "views": 13767,
+      "views": 13769,
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
@@ -90,7 +90,7 @@
       "likes_display": "4",
       "duration_sec": 653,
       "stats_status": "fresh",
-      "yt_title": "नक्सल प्रभावित नारायणपुर में समृद्ध सांस्कृतिक धरोहर उत्सव | Narayanpur News",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/nG_WrINs7Xc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=nG_WrINs7Xc"
     },
@@ -102,12 +102,12 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3568,
+      "views": 3570,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur Conversion News: धर्मांतरण को लेकर जमकर बवाल। छावनी में तब्दील हुआ भरण्डा गांव। देखिए..",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/MgChUJknAlM/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=MgChUJknAlM"
     },
@@ -119,12 +119,12 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1842,
+      "views": 1843,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur News : धर्मांतरन के आरोप म मचिस बवाल | गांव म जबर तनाव, भारी पुलिस बल तैनात | CG News",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/iteSkoeMiW4/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=iteSkoeMiW4"
     },
@@ -175,7 +175,7 @@
       "likes_display": "34",
       "duration_sec": 817,
       "stats_status": "fresh",
-      "yt_title": "अबूझमाड़ के नक्सलियों की राजधानी कुतुल में जवानों ने ग्रामीणों संग मनाई धूमधाम से Holi | Narayanpur",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/2Y4tfLnULdI/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=2Y4tfLnULdI"
     },
@@ -277,7 +277,7 @@
       "likes_display": "6",
       "duration_sec": 945,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur: रामनवमी के अवसर पर हर साल इस गांव में होता है सामूहिक विवाह",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/HIauWkdd1eA/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=HIauWkdd1eA"
     },
@@ -306,12 +306,12 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1785,
+      "views": 1788,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur News: जिला अस्पताल के डॉक्टरों का धरना जारी | Collector से मुलाकात के बाद भी नहीं बनी बात",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/rdm41bY4z3s/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=rdm41bY4z3s"
     },
@@ -323,7 +323,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1153,
+      "views": 1157,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 90,
@@ -340,7 +340,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9404,
+      "views": 9427,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -357,7 +357,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 3261,
+      "views": 3263,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 103,
@@ -374,17 +374,25 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1179,
+      "views": 1190,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur Flood News: बारिस म चिकपाल गांव जलमग्न। बाढ़ म फंसे 16 ग्रामीण के करे गिस रेस्क्यू",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/6KJ_8Xw2AC4/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=6KJ_8Xw2AC4"
     }
   ],
   "ibc24_narayanpur": [
+    {
+      "title": "माइंस ट्रक ने बाइक को मारी जोरदार टक्कर, हादसे में 3 नाबालिग बच्चों की मौत, पिता की हालत गंभीर",
+      "url": "https://www.ibc24.in/narayanpur/mining-truck-struck-a-motorcycle-with-great-force-three-minors-died-in-the-accident-father-is-in-critical-condition-3848864.html",
+      "date": "30 Nov 2026 | 11:12 pm",
+      "image": "https://images.ibc24.in/wp-content/uploads/2026/11/ACCIDENT-1_V_jpg--340x200-4g.webp",
+      "category": "Narayanpur",
+      "source": "IBC24 News RSS"
+    },
     {
       "title": "Chhattisgarh Thana Incharge Arrested: छत्तीसगढ़ के इस जिले में थाना प्रभारी गिरफ्तार.. ज्यूडिशियल कस्टडी में जेल दाखिल , वकील पर भी दर्ज की गई एफआईआर, जानें क्या है आरोप",
       "url": "https://www.ibc24.in/narayanpur/chhattisgarh-thana-incharge-suresh-chandra-yadav-arrested-3681774.html",
@@ -570,7 +578,7 @@
       "source": "IBC24 News Portal"
     },
     {
-      "title": "Narayanpur News : जंगली सूअर के शिकार करने गए थे चार दोस्त… दौड़ते-भागते किया अंधाधुंध फायरिंग, फिर जो हुआ देख  उड़ गए होश, गांव में मचा हड़कंप",
+      "title": "छत्तीसगढ़ के नारायणपुर जिले के बेड़मा गांव में शिकार के दौरान एक युवक गंभीर रूप से घायल हो गया। जंगली सूअरों पर फायरिंग के दौरान साथी की बंदूक की गोली …",
       "url": "https://www.ibc24.in/narayanpur/narayanpur-hunting-accident-beadma-village-3331381.html",
       "date": "09 Nov 2025 | 8:24 pm",
       "image": "https://images.ibc24.in/wp-content/uploads/2025/11/Chhattisgarh-Road-Accident-3_V_jpg--340x200-4g.webp",
@@ -1079,6 +1087,42 @@
     ],
     "media": [
       {
+        "title": "whatsapp image 2026 11 30 at 8.54.44 pm removebg preview",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp_Image_2026-11-30_at_8.54.44_PM-removebg-preview-768x255.png",
+        "url": "https://exploreabujhmad.in/whatsapp_image_2026-11-30_at_8-54-44_pm-removebg-preview/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "whatsapp image 2026 11 30 at 8.54.44 pm",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.54.44-PM-768x256.png",
+        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-54-44-pm-2/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "screenshot",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4790-1-768x1352.jpg",
+        "url": "https://exploreabujhmad.in/screenshot-2/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "1754417746874 (1)",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/1754417746874-1-768x512.jpg",
+        "url": "https://exploreabujhmad.in/1754417746874-1/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "whatsapp image 2026 11 30 at 8.54.44 pm",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.54.44-PM-768x256.jpeg",
+        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-54-44-pm/",
+        "date": "2026-11-30"
+      },
+      {
+        "title": "whatsapp image 2026 11 30 at 8.48.41 pm",
+        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.48.41-PM-768x314.jpeg",
+        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-48-41-pm/",
+        "date": "2026-11-30"
+      },
+      {
         "title": "img 4539",
         "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4539-768x1024.jpg",
         "url": "https://exploreabujhmad.in/img_4539/",
@@ -1112,42 +1156,6 @@
         "title": "screenshot",
         "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4790-768x1352.jpg",
         "url": "https://exploreabujhmad.in/screenshot/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4492",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4492-1-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4492-2/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "dsc00938",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC00938-768x512.jpg",
-        "url": "https://exploreabujhmad.in/dsc00938/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4492",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4492-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4492/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4404",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4404-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4404/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4354",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4354-rotated-1-edited-768x582.jpg",
-        "url": "https://exploreabujhmad.in/aadimpar-waterfall-discover-the-hidden-beauty-of-abujhmad/img-4354/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4354",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4354-432x576.jpg",
-        "url": "https://exploreabujhmad.in/aadimpar-waterfall-discover-the-hidden-beauty-of-abujhmad/img_4354/",
         "date": "2026-11-25"
       }
     ]
