@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <meta name="keywords" content="Atul Netam, Atul Netam IBC24, Narayanpur Journalist, Bastar Sandesh, AVS Bastar, Video Journalist Chhattisgarh"/>
+  <meta name="keywords" content="Atul Netam, Atul Netam IBC24, Narayanpur Journalist, Bastar Sandesh, AVS Bastar, Explore Abujhmad, Video Journalist Chhattisgarh"/>
 
   <!-- Google SEO Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -40,6 +40,7 @@
     },
     "url": "https://atulnetam750.github.io/atul-netam-portfolio/",
     "sameAs": [
+      "https://exploreabujhmad.in/",
       "https://instagram.com/atul.netam",
       "https://x.com/Atulnetam21",
       "https://linkedin.com/in/atul-singh-netam-933ab6211",
@@ -1345,13 +1346,25 @@
       <!-- Key Projects & Investigative Highlights (Autonomous Auto-Sync + Quick Add) -->
       <div class="content-box">
         <div class="section-head" style="flex-wrap:wrap;gap:8px;">
-          <h2 class="sec-title">प्रमुख प्रोजेक्ट्स, शोध व विशेष खुलासे (<span id="keyProjCount">4</span>)</h2>
+          <h2 class="sec-title">प्रमुख प्रोजेक्ट्स, शोध व विशेष खुलासे (<span id="keyProjCount">5</span>)</h2>
           <div style="display:flex;align-items:center;gap:6px;">
             <input type="text" id="proj-search" class="search-input" placeholder="🔍 खोजें..." style="min-width:120px;padding:4px 9px;font-size:0.72rem;"/>
             <button type="button" onclick="toggleQuickAddModal()" class="add-proj-btn"><i class="fas fa-plus"></i> नया जोड़ें</button>
           </div>
         </div>
         <div class="projects-grid" id="keyProjectsGrid">
+          <div class="proj-item" style="border-left:3px solid var(--green)">
+            <div>
+              <span class="p-cat" style="color:var(--green)">वेब पोर्टल • पर्यटन</span>
+              <h4 class="p-name">Explore Abujhmad (exploreabujhmad.in)</h4>
+              <p class="p-summary">बस्तर व अबूझमाड़ के झरनों, प्राकृतिक स्थलों और अनदेखी खूबसूरती को समर्पित डिजिटल पर्यटन पोर्टल।</p>
+            </div>
+            <div class="p-pills">
+              <span class="p-pill">अबूझमाड़</span>
+              <span class="p-pill">बस्तर पर्यटन</span>
+              <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="p-pill" style="color:var(--gold);text-decoration:none">exploreabujhmad.in ↗</a>
+            </div>
+          </div>
           <div class="proj-item" style="border-left:3px solid var(--red)">
             <div>
               <span class="p-cat" style="color:var(--red)">विशेष खुलासा • आरटीआई</span>
@@ -1669,6 +1682,9 @@
               <a href="https://avsbastar.com" target="_blank" rel="noopener noreferrer" data-cat="media" class="cmd-social-pill">
                 <i class="fas fa-globe" style="color:#4ade80"></i> avsbastar.com
               </a>
+              <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" data-cat="media" class="cmd-social-pill">
+                <i class="fas fa-mountain-sun" style="color:#10b981"></i> Explore Abujhmad
+              </a>
               <a href="https://bastarsandesh8.wordpress.com" target="_blank" rel="noopener noreferrer" data-cat="media" class="cmd-social-pill">
                 <i class="fas fa-newspaper" style="color:#fb923c"></i> बस्तर संदेश
               </a>
@@ -1852,7 +1868,7 @@
       if (!value || !String(value).trim()) return 'https://www.ibc24.in/city/narayanpur';
       try {
         const u = new URL(String(value).trim(), location.href);
-        const allowed = ['ibc24.in', 'www.ibc24.in', 'news.google.com', 'github.com', 'www.github.com', 'atulnetam750.github.io'];
+        const allowed = ['ibc24.in', 'www.ibc24.in', 'news.google.com', 'github.com', 'www.github.com', 'atulnetam750.github.io', 'exploreabujhmad.in', 'www.exploreabujhmad.in'];
         return u.protocol === 'https:' && allowed.includes(u.hostname) ? u.href : 'https://www.ibc24.in/city/narayanpur';
       } catch (_) { return 'https://www.ibc24.in/city/narayanpur'; }
     }
@@ -2728,6 +2744,7 @@
     // 5c. Autonomous Key Projects & Content Adder (Verified Core + LocalStorage + Optional Google Sheet CSV)
     const GOOGLE_SHEET_CSV_URL = "";
     const coreKeyProjects = [
+      { title: "Explore Abujhmad (exploreabujhmad.in)", tag: "वेब पोर्टल • पर्यटन", desc: "बस्तर व अबूझमाड़ के झरनों, प्राकृतिक स्थलों और अनदेखी खूबसूरती को समर्पित डिजिटल पर्यटन पोर्टल।", pills: ["अबूझमाड़", "बस्तर पर्यटन"], accent: "var(--green)", url: "https://exploreabujhmad.in/", linkLabel: "exploreabujhmad.in ↗" },
       { title: "स्वास्थ्य विभाग ₹2.27 करोड़ CSR घोटाला", tag: "विशेष खुलासा • आरटीआई", desc: "कोहकामेटा CSR फंड गड़बड़ी व अधिकारी मनोज कुमार राज के निलंबन पर विस्तृत ग्राउंड रिपोर्ट।", pills: ["₹2.27 करोड़", "CSR जांच"], accent: "var(--red)", url: "https://www.ibc24.in/city/narayanpur" },
       { title: "₹25 करोड़ उगाही कांड – रेड लीक", tag: "क्राइम इन्वेस्टिगेशन", desc: "ईडी व प्रेस रेड सूचना लीक मामले में इनोवा क्रिस्टा जब्ती व ACOU कार्रवाई की विशेष कवरेज।", pills: ["क्राइम", "ACOU"], accent: "var(--blue)", url: "https://www.ibc24.in/city/narayanpur" },
       { title: "दैनिक बोर्ड, न्यूज़ बॉट & JARVIS", tag: "AI व ऑटोमेशन", desc: "Python, Google AI Studio, n8n और Google Sheets से बने ऑटोमेटेड न्यूज़ व इवेंट टोकन सिस्टम।", pills: ["Python", "n8n", "JARVIS AI"], accent: "", url: "https://github.com/atulnetam750" },
@@ -2747,9 +2764,11 @@
       grid.innerHTML = list.map(p => {
         const borderStyle = p.accent ? `style="border-left:3px solid ${p.accent}"` : '';
         const catStyle = p.accent ? `style="color:${p.accent}"` : '';
-        const pillsHtml = Array.isArray(p.pills) && p.pills.length
-          ? p.pills.map(t => `<span class="p-pill">${escapeHTML(t)}</span>`).join('')
-          : (p.url && p.url !== '#' ? `<a href="${safeNewsUrl(p.url)}" target="_blank" rel="noopener noreferrer" class="p-pill" style="color:var(--gold);text-decoration:none">खोलें ↗</a>` : '');
+        const tagHtml = Array.isArray(p.pills) ? p.pills.map(t => `<span class="p-pill">${escapeHTML(t)}</span>`).join('') : '';
+        const linkHtml = p.url && p.url !== '#' && (!p.pills?.length || p.linkLabel)
+          ? `<a href="${safeNewsUrl(p.url)}" target="_blank" rel="noopener noreferrer" class="p-pill" style="color:var(--gold);text-decoration:none">${escapeHTML(p.linkLabel || 'खोलें ↗')}</a>`
+          : '';
+        const pillsHtml = tagHtml + linkHtml;
         return `
           <div class="proj-item glow-card" ${borderStyle}>
             <div>
