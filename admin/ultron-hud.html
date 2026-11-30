@@ -404,6 +404,12 @@
         if (edith) edith.telemetry = eaLive > 0 ? "All Endpoints Verified (HTTPS 200)" : "Archive & Cache Perimeter Active";
         const jarvis = CORE_AI_BLUEPRINT.find(u => u.id === "JARVIS");
         if (jarvis) jarvis.telemetry = `Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`;
+        const uc = feed.ultron_core;
+        const ultron = CORE_AI_BLUEPRINT.find(u => u.id === "ULTRON");
+        if (ultron && uc) {
+          const newsHash = uc.hive_hashes?.NARAYANPUR_NEWS_FEED?.hash || "SYNCED";
+          ultron.telemetry = `Python UltronCore v${Number(uc.version || 1).toFixed(1)} | ID: ${newsHash} | Recovered: ${uc.anomalies_recovered ?? 0}`;
+        }
       } catch (_) {
         const friday = CORE_AI_BLUEPRINT.find(u => u.id === "FRIDAY");
         if (friday) friday.telemetry = "Offline / Local Standby Active";

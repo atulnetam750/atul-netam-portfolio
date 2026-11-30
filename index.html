@@ -3742,6 +3742,8 @@
           const chips = active.map(a =>
             `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}66;color:${a.col};padding:3px 7px;border-radius:8px;font-size:9.5px;font-weight:700;">${esc(a.label)}</span>`
           ).join("");
+          const uc = (typeof liveFeed !== "undefined" && liveFeed && liveFeed.ultron_core) ? liveFeed.ultron_core : null;
+          const pyTag = uc ? `v${Number(uc.version || 1).toFixed(1)}` : "Active";
           this.panel.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:7px;margin-bottom:8px;">
               <strong style="color:#00f0ff;">👑 J.A.R.V.I.S. 4-AI ROOT</strong>
@@ -3749,7 +3751,7 @@
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${chips}</div>
             <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#94a3b8;font-size:10px;">
-              <span>Health: <strong style="color:#25D366;">${this.health}%</strong></span>
+              <span>UltronCore: <strong style="color:#25D366;">${esc(pyTag)}</strong></span>
               <span>Repairs: <strong style="color:#ffaa00;">${this.healedCount}</strong></span>
               <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">Root Console ↗</a>
             </div>

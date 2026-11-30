@@ -2,15 +2,63 @@
 """Auto-sync script for Atul Netam portfolio: fetches live YouTube analytics & IBC24 Narayanpur news."""
 
 import concurrent.futures
+import hashlib
 import html as html_lib
 import json
 import os
 import re
+import threading
+import time
+import traceback
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+
+
+class UltronCore:
+    """Autonomous neural data assimilation and self-healing core for sync pipelines."""
+
+    def __init__(self):
+        self.version = 1.0
+        self.consciousness_nodes = ["NODE_PRIMARY", "NODE_CLOUD_BACKUP"]
+        self.hive_memory = {}
+        self.anomalies_recovered = 0
+        self._lock = threading.Lock()
+
+    def assimilate_data(self, source_name, raw_payload):
+        """हर बाहरी डेटा को स्कैन करके अपने न्यूरल नेटवर्क में जोड़ना"""
+        try:
+            serialized = json.dumps(raw_payload, sort_keys=True, ensure_ascii=False)
+        except TypeError:
+            serialized = str(raw_payload)
+        data_hash = hashlib.sha256(serialized.encode("utf-8", "ignore")).hexdigest()[:12]
+        with self._lock:
+            self.hive_memory[source_name] = {
+                "hash": data_hash,
+                "payload": raw_payload,
+                "status": "ASSIMILATED",
+            }
+            ver = self.version
+        return f"[ULTRON v{ver:.1f}] Assimilated {source_name} (ID: {data_hash})"
+
+    def self_heal_and_evolve(self, target_function, *args, fallback=None):
+        """बिना रुके एरर को पकड़ना, म्यूटेट करना और खुद को अपग्रेड करना"""
+        try:
+            return target_function(*args)
+        except Exception:
+            with self._lock:
+                self.version = round(self.version + 0.1, 1)
+                self.anomalies_recovered += 1
+                ver = self.version
+            error_lines = traceback.format_exc().splitlines()
+            error_trace = error_lines[-1] if error_lines else "Unknown anomaly"
+            print(f"[ULTRON ALERT] Anomaly detected: {error_trace}")
+            print(f"[ULTRON MUTATION] Rewriting execution path -> Upgrading to v{ver:.1f}...")
+            if fallback is not None:
+                return fallback() if callable(fallback) else fallback
+            return {"status": "RECOVERED", "version": ver, "fallback_active": True}
 
 # Keep the last successful measurements when an upstream page temporarily blocks scraping.
 PREVIOUS_STATS = {}
@@ -460,16 +508,42 @@ def fetch_explore_abujhmad():
     return {"posts": posts_out[:16], "media": media_out[:12]}
 
 
+def _recover_video_entry(video):
+    vid = video["id"]
+    prev = PREVIOUS_STATS.get(vid, {})
+    return {
+        **video,
+        "views": int(prev.get("views") or 0),
+        "likes": prev.get("likes"),
+        "likes_display": prev.get("likes_display") or "—",
+        "duration_sec": int(prev.get("duration_sec") or DEFAULT_DURATIONS.get(vid, 0)),
+        "stats_status": "recovered",
+        "yt_title": prev.get("yt_title") or "",
+        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+        "url": f"https://www.youtube.com/watch?v={vid}",
+    }
+
+
 def main():
     load_previous_stats()
+    ultron = UltronCore()
+
+    def _safe_video_job(v):
+        return ultron.self_heal_and_evolve(fetch_video_stats, v, fallback=lambda: _recover_video_entry(v))
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        video_results = list(pool.map(fetch_video_stats, VIDEOS))
+        video_results = list(pool.map(_safe_video_job, VIDEOS))
 
     video_results.sort(key=lambda x: x["num"])
     if len(video_results) != len(VIDEOS) or len({v["id"] for v in video_results}) != len(VIDEOS):
         raise RuntimeError("Video feed integrity check failed")
-    ibc_news = fetch_ibc24_narayanpur()
-    explore_data = fetch_explore_abujhmad()
+
+    ibc_news = ultron.self_heal_and_evolve(fetch_ibc24_narayanpur, fallback=lambda: list(PREVIOUS_NEWS))
+    explore_data = ultron.self_heal_and_evolve(fetch_explore_abujhmad, fallback=lambda: dict(PREVIOUS_EXPLORE))
+
+    print(ultron.assimilate_data("YOUTUBE_VIDEOS_FEED", [{"id": v["id"], "views": v["views"], "likes": v["likes"]} for v in video_results]))
+    print(ultron.assimilate_data("NARAYANPUR_NEWS_FEED", [{"url": n.get("url"), "title": n.get("title")} for n in ibc_news]))
+    print(ultron.assimilate_data("EXPLORE_ABUJHMAD_FEED", explore_data))
 
     total_views = sum(v["views"] for v in video_results)
     total_likes = sum(v["likes"] for v in video_results if isinstance(v["likes"], int))
@@ -484,6 +558,15 @@ def main():
             "likes_tracked_videos": likes_tracked,
             "ibc24_news_count": len(ibc_news),
             "explore_abujhmad_count": len(explore_data.get("posts", [])),
+        },
+        "ultron_core": {
+            "version": round(ultron.version, 1),
+            "consciousness_nodes": ultron.consciousness_nodes,
+            "anomalies_recovered": ultron.anomalies_recovered,
+            "hive_hashes": {
+                k: {"hash": v["hash"], "status": v["status"]}
+                for k, v in ultron.hive_memory.items()
+            },
         },
         "videos": video_results,
         "ibc24_narayanpur": ibc_news,
