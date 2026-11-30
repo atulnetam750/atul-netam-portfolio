@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-30T18:40:39Z",
+  "updated_at": "2026-11-30T18:44:11Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68174,
+    "total_views": 68173,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 81,
@@ -340,7 +340,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9429,
+      "views": 9428,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
