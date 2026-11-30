@@ -1565,21 +1565,25 @@
         Explore Abujhmad is a nature and travel platform dedicated to showcasing the breathtaking landscapes, lush green forests, beautiful waterfalls and hidden natural wonders of Abujhmad and the Bastar region of Chhattisgarh. Through photography, travel experiences and destination guides, we bring you closer to the unexplored beauty of this incredible region.
       </p>
 
-      <!-- 1. Our Story, Vision, Mission & Why -->
-      <div class="ea-about-grid">
+      <!-- 1. Our Story, Vision, Mission & Why (Dynamic Control Center Rendered) -->
+      <div class="ea-about-grid" id="eaAboutGrid">
         <div class="ea-card glow-card">
+          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Identity</div>
           <h3>📖 Our Story</h3>
           <p>Showcasing the natural beauty, hidden destinations, culture and unique identity of Abujhmad and the Bastar region of Chhattisgarh through authentic stories and experiences.</p>
         </div>
         <div class="ea-card glow-card">
+          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Future</div>
           <h3>🔭 Our Vision</h3>
           <p>To be a trusted platform for discovering the natural beauty, rich heritage and hidden destinations of Abujhmad and Bastar while inspiring nature appreciation.</p>
         </div>
         <div class="ea-card glow-card">
+          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Purpose</div>
           <h3>🎯 Our Mission</h3>
           <p>Bringing the beauty of Abujhmad and Bastar closer to the world through meaningful travel information, nature stories and cultural insights.</p>
         </div>
         <div class="ea-card glow-card">
+          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Highlights</div>
           <h3>✨ Why Explore Abujhmad?</h3>
           <p>Bringing together useful travel guides and inspiring visual stories of Abujhmad’s lush forests, scenic landscapes and unexplored destinations.</p>
         </div>
@@ -1589,8 +1593,8 @@
         “Where Nature Speaks Through Its Beauty.” — “The beauty of Abujhmad is waiting to be discovered.”
       </blockquote>
 
-      <!-- 2. Featured Destinations & Categories (4 Live Photo Cards) -->
-      <div class="explore-dest-grid">
+      <!-- 2. Featured Destinations & Categories (Dynamic Control Center + Real Photos) -->
+      <div class="explore-dest-grid" id="eaDestGrid">
         <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_4349 / dsc05534">
           <div class="explore-dest-thumb">
             <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-rotated-1-edited-1-768x538.jpg" alt="Waterfalls &amp; Rivers - Bastar Abujhmad" loading="lazy"/>
@@ -2767,7 +2771,83 @@
       if (manual) showToast(syncOk ? 'डेटा सफलतापूर्वक अपडेट हुआ' : 'कनेक्शन नहीं मिला — पिछला डेटा दिखाया जा रहा है');
     }
 
-    // 5d. Real-Time Explore Abujhmad Auto-Sync (Posts, Travel Guides & Photos from exploreabujhmad.in WP REST API)
+    // 5d. Explore Abujhmad Control Center Database + Real-Time WP REST API Auto-Sync
+    const abujhmadDatabase = {
+      aboutSections: [
+        { tag: "Identity", title: "📖 Our Story", text: "Explore Abujhmad is dedicated to showcasing the natural beauty, hidden destinations, culture and unique identity of Abujhmad and the Bastar region of Chhattisgarh." },
+        { tag: "Future", title: "🔭 Our Vision", text: "We envision Explore Abujhmad as a trusted platform for discovering the natural beauty, rich heritage and hidden destinations of Abujhmad and Bastar." },
+        { tag: "Purpose", title: "🎯 Our Mission", text: "Bringing the beauty of Abujhmad and Bastar closer to the world through meaningful travel information, nature stories and cultural insights." },
+        { tag: "Highlights", title: "✨ Why Explore Abujhmad?", text: "Surrounding lush forests, scenic landscapes and unexplored destinations brought together through inspiring guides and authentic visual stories." }
+      ],
+      destinationsAndUpdates: [
+        {
+          category: "Waterfalls & Rivers",
+          title: "💧 Waterfalls & Rivers of Bastar",
+          image: "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-rotated-1-edited-1-768x538.jpg",
+          url: "https://exploreabujhmad.in/",
+          description: "Discover the beautiful waterfalls and flowing rivers of Abujhmad and Bastar. Explore peaceful natural surroundings and hidden destinations.",
+          quote: "“Where water flows, nature tells its most beautiful story.”"
+        },
+        {
+          category: "Forests & Landscapes",
+          title: "🌲 Lush Green Forests",
+          image: "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_0185-rotated-1-edited-768x538.jpg",
+          url: "https://exploreabujhmad.in/",
+          description: "Explore the lush green forests, dense woodlands and breathtaking landscapes of Abujhmad through captivating photographs and stories.",
+          quote: "“Into the wild, where every path leads to beauty.”"
+        },
+        {
+          category: "Hills & Scenic Views",
+          title: "⛰️ Valleys & Scenic Hills",
+          image: "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4248-rotated-2-edited-768x538.jpg",
+          url: "https://exploreabujhmad.in/",
+          description: "Discover the scenic hills, beautiful valleys and breathtaking natural views of Abujhmad. Experience the peaceful atmosphere.",
+          quote: "“Beyond the hills, a new world of beauty awaits.”"
+        },
+        {
+          category: "Travel Diaries",
+          title: "🧭 Travel Stories & Discoveries",
+          image: "https://exploreabujhmad.in/wp-content/uploads/2026/11/Screenshot_20261124_225114-2-edited-3-768x539.jpeg",
+          url: "https://exploreabujhmad.in/projects/",
+          description: "Explore our journeys, travel experiences, photographs and stories from Abujhmad and Bastar. Every destination has a story.",
+          quote: "“Every journey begins with curiosity and ends with a story.”"
+        }
+      ]
+    };
+
+    function renderAbujhmadControlCenter() {
+      const aboutGrid = document.getElementById('eaAboutGrid');
+      const destGrid = document.getElementById('eaDestGrid');
+      if (aboutGrid) {
+        aboutGrid.innerHTML = abujhmadDatabase.aboutSections.map(item => `
+          <div class="ea-card glow-card">
+            <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">${escapeHTML(item.tag)}</div>
+            <h3>${escapeHTML(item.title)}</h3>
+            <p>${escapeHTML(item.text)}</p>
+          </div>
+        `).join('');
+      }
+      if (destGrid) {
+        destGrid.innerHTML = abujhmadDatabase.destinationsAndUpdates.map(dest => {
+          const img = safeImageUrl(dest.image);
+          return `
+            <a href="${safeNewsUrl(dest.url || 'https://exploreabujhmad.in/')}" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card">
+              ${img ? `<div class="explore-dest-thumb"><img src="${img}" alt="${escapeHTML(dest.title)}" loading="lazy" referrerpolicy="no-referrer"/></div>` : ''}
+              <div class="explore-dest-body">
+                <div>
+                  <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">${escapeHTML(dest.category)}</div>
+                  <div class="explore-dest-title">${escapeHTML(dest.title)}</div>
+                  <div class="explore-dest-desc">${escapeHTML(dest.description)}</div>
+                </div>
+                ${dest.quote ? `<div class="explore-dest-quote">${escapeHTML(dest.quote)}</div>` : ''}
+              </div>
+            </a>
+          `;
+        }).join('');
+      }
+    }
+    renderAbujhmadControlCenter();
+
     function decodeHtmlEntities(str) {
       const txt = document.createElement('textarea');
       txt.innerHTML = String(str || '');
