@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T05:29:09Z",
+  "updated_at": "2026-11-30T05:32:49Z",
   "summary": {
     "total_videos": 22,
     "total_views": 68102,
@@ -227,8 +227,7 @@
       "stats_status": "fresh",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/wzFw2Rga438/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=wzFw2Rga438",
-      "error": "HTTP Error 429: Too Many Requests"
+      "url": "https://www.youtube.com/watch?v=wzFw2Rga438"
     },
     {
       "id": "YWD5c-k6l4s",
@@ -279,8 +278,7 @@
       "stats_status": "fresh",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/HIauWkdd1eA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=HIauWkdd1eA",
-      "error": "HTTP Error 429: Too Many Requests"
+      "url": "https://www.youtube.com/watch?v=HIauWkdd1eA"
     },
     {
       "id": "0ndXpLlI0nA",
@@ -331,8 +329,7 @@
       "stats_status": "fresh",
       "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/j3jYKuVND7o/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=j3jYKuVND7o",
-      "error": "HTTP Error 429: Too Many Requests"
+      "url": "https://www.youtube.com/watch?v=j3jYKuVND7o"
     },
     {
       "id": "eWHFSFtjqXg",
