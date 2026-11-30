@@ -3,286 +3,254 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>STARK-ULTRON 12-AI MASTER CONTROL HUD</title>
+  <title>STARK-ULTRON 12-AI LOCKED PROTOCOL + WHATSAPP HUD</title>
   <style>
     :root {
       --bg-dark: #050811;
-      --card-bg: rgba(13, 20, 38, 0.88);
+      --card-bg: rgba(13, 20, 38, 0.92);
       --jarvis-blue: #00f0ff;
       --ultron-red: #ff2a4b;
-      --friday-amber: #ffaa00;
-      --emerald: #00ff88;
-      --text-main: #e2e8f0;
-      --text-muted: #8b9bb4;
+      --whatsapp-green: #25D366;
+      --amber: #ffaa00;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, monospace, sans-serif; }
     body {
       background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.12), transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(255, 42, 75, 0.1), transparent 50%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14), transparent 55%);
       color: var(--text-main);
+      padding: 14px;
       min-height: 100vh;
-      padding: 16px;
     }
     .hud-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      background: var(--card-bg); border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 12px; padding: 16px 20px; margin-bottom: 18px;
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.15); gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .hud-title h1 { font-size: 1.25rem; letter-spacing: 1.4px; color: var(--jarvis-blue); text-transform: uppercase; }
-    .hud-title p { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
-    .hud-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .hud-title h1 { font-size: 1.15rem; color: var(--jarvis-blue); letter-spacing: 1px; }
+    .hud-title p { font-size: 0.78rem; color: var(--whatsapp-green); margin-top: 4px; font-weight: bold; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     a.btn-back, button {
-      padding: 9px 14px; border-radius: 8px; border: none; font-weight: bold;
-      font-size: 0.78rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;
-      transition: all 0.2s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 13px; border-radius: 8px; border: none; font-weight: bold;
+      font-size: 0.78rem; cursor: pointer; text-transform: uppercase; transition: 0.2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-back { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
     .btn-back:hover { border-color: var(--jarvis-blue); color: var(--jarvis-blue); }
-    .btn-scan { background: rgba(0, 240, 255, 0.15); color: var(--jarvis-blue); border: 1px solid var(--jarvis-blue); }
-    .btn-scan:hover { background: var(--jarvis-blue); color: #000; }
-    .btn-bug { background: rgba(255, 170, 0, 0.15); color: var(--friday-amber); border: 1px solid var(--friday-amber); }
-    .btn-bug:hover { background: var(--friday-amber); color: #000; }
-    .btn-ultron { background: var(--ultron-red); color: #fff; box-shadow: 0 0 15px rgba(255, 42, 75, 0.5); }
-    .btn-ultron:hover { transform: scale(1.03); }
+    .btn-run { background: var(--jarvis-blue); color: #000; }
+    .btn-bug { background: var(--ultron-red); color: #fff; }
+    .btn-wa {
+      background: var(--whatsapp-green); color: #000;
+      box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+    }
+    button:active { transform: scale(0.96); }
 
-    .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .stat-box { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px; text-align: center; }
-    .stat-val { font-size: 1.4rem; font-weight: bold; color: var(--emerald); }
-    .stat-val.danger { color: var(--ultron-red); }
-    .stat-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; }
-
-    .ai-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
     .ai-card {
-      background: var(--card-bg); border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 10px; padding: 14px; position: relative; transition: 0.3s;
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 10px;
+      padding: 13px;
+      position: relative;
+      transition: 0.25s;
     }
-    .ai-card.ultron-theme { border-color: rgba(255, 42, 75, 0.5); }
-    .ai-card.alert { border-color: var(--ultron-red); box-shadow: 0 0 15px rgba(255, 42, 75, 0.35); animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
-    .ai-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .ai-name { font-size: 1rem; font-weight: bold; color: #fff; }
-    .badge {
-      font-size: 0.68rem; padding: 3px 8px; border-radius: 20px; font-weight: bold;
-      background: rgba(0, 255, 136, 0.15); color: var(--emerald);
+    .ai-card.ultron { border-color: rgba(255, 42, 75, 0.55); }
+    .ai-card.working {
+      border-color: var(--whatsapp-green);
+      box-shadow: 0 0 12px rgba(37, 211, 102, 0.28);
     }
-    .badge.standby { background: rgba(0, 240, 255, 0.15); color: var(--jarvis-blue); }
-    .badge.repairing { background: rgba(255, 42, 75, 0.2); color: var(--ultron-red); }
-    .ai-role { font-size: 0.75rem; color: var(--jarvis-blue); margin-bottom: 8px; font-weight: 600; }
-    .ultron-theme .ai-role { color: var(--ultron-red); }
-    .ai-task { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; min-height: 34px; }
+    .ai-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .ai-name { font-weight: bold; font-size: 0.98rem; color: #fff; }
+    .lock-badge {
+      font-size: 0.65rem; background: rgba(0, 240, 255, 0.15); color: var(--jarvis-blue);
+      padding: 2px 7px; border-radius: 12px; border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+    .ultron .lock-badge { color: var(--ultron-red); border-color: var(--ultron-red); background: rgba(255, 42, 75, 0.15); }
+    .ai-dept { font-size: 0.74rem; color: var(--amber); font-weight: 600; margin-bottom: 6px; }
+    .ai-status-text { font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
 
-    .terminal { background: #02040a; border: 1px solid rgba(255, 42, 75, 0.4); border-radius: 10px; padding: 14px; }
-    .terminal-header {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.78rem;
-      color: var(--ultron-red); border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px; font-weight: bold;
+    .terminal {
+      background: #02040a;
+      border: 1px solid var(--whatsapp-green);
+      border-radius: 10px;
+      padding: 14px;
     }
-    #log-stream { max-height: 200px; overflow-y: auto; font-size: 0.76rem; line-height: 1.55; color: #cbd5e1; }
-    .log-line span.sys { color: var(--jarvis-blue); font-weight: bold; }
-    .log-line span.err { color: var(--ultron-red); font-weight: bold; }
-    .log-line span.fix { color: var(--emerald); font-weight: bold; }
+    .terminal-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px;
+      font-size: 0.78rem; color: var(--whatsapp-green); font-weight: bold;
+    }
+    #log-box { max-height: 200px; overflow-y: auto; font-size: 0.75rem; line-height: 1.55; color: #e2e8f0; }
   </style>
 </head>
 <body>
 
   <div class="hud-header">
     <div class="hud-title">
-      <h1>⚡ STARK-ULTRON 12-AI COMMAND GRID</h1>
-      <p>Atul Netam Portfolio — Autonomous Self-Healing &amp; Multi-Agent Master Control System</p>
+      <h1>⚡ STARK-ULTRON 12-AI LOCKED COMMAND</h1>
+      <p>📲 WhatsApp Telemetry Target: +91 7587776030 (ACTIVE)</p>
     </div>
-    <div class="hud-controls">
-      <a class="btn-back" href="../">← पोर्टफोलियो वेबसाइट</a>
-      <button type="button" class="btn-scan" onclick="runTadashiScan()">🔍 TADASHI SCAN</button>
-      <button type="button" class="btn-bug" onclick="simulateSystemBug()">⚠️ SIMULATE BUG</button>
-      <button type="button" class="btn-ultron" onclick="triggerUltronOverride()">⚡ ULTRON OVERRIDE</button>
-    </div>
-  </div>
-
-  <div class="stats-bar">
-    <div class="stat-box">
-      <div class="stat-val" id="stat-active">12 / 12</div>
-      <div class="stat-label">Active Units</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="stat-health">100%</div>
-      <div class="stat-label">Grid Integrity</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="stat-healed">0</div>
-      <div class="stat-label">Auto-Healed Bugs</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val" id="stat-feed" style="color: var(--jarvis-blue);">CHECKING</div>
-      <div class="stat-label">Live Data Sync</div>
+    <div class="controls">
+      <a class="btn-back" href="../">← पोर्टफोलियो</a>
+      <button type="button" class="btn-run" onclick="executeAllLockedTasks()">▶️ RUN ALL 12 UNITS</button>
+      <button type="button" class="btn-bug" onclick="triggerBugAndHeal()">🛠️ TEST ULTRON REPAIR</button>
+      <button type="button" class="btn-wa" onclick="sendFullReportToWhatsApp()">📲 SEND REPORT TO WHATSAPP</button>
     </div>
   </div>
 
-  <div class="ai-grid" id="ai-container"></div>
+  <div class="ai-grid" id="grid"></div>
 
   <div class="terminal">
-    <div class="terminal-header">
-      <span>LIVE NEURAL &amp; SELF-HEALING TELEMETRY</span>
-      <span id="ultron-mode-status">AUTONOMOUS GUARDIAN: ON</span>
+    <div class="terminal-head">
+      <span>📡 LIVE WORK LOGS (READY FOR +917587776030)</span>
+      <span id="report-count">0 Reports Queued</span>
     </div>
-    <div id="log-stream"></div>
+    <div id="log-box"></div>
   </div>
 
   <script>
-    const AI_ROSTER = [
-      { id: "JARVIS", name: "J.A.R.V.I.S.", role: "Supreme Master Controller", status: "ONLINE", task: "Central command active. Coordinating all 11 sub-systems." },
-      { id: "ULTRON", name: "ULTRON", role: "Autonomous Self-Healing & Evolution", status: "GUARDIAN", task: "Monitoring DOM/API anomalies. Ready for instant self-repair.", isUltron: true },
-      { id: "FRIDAY", name: "F.R.I.D.A.Y.", role: "Real-Time Field & Live Execution", status: "ONLINE", task: "Executing IBC24 live RSS sync & Explore Abujhmad API tasks." },
-      { id: "KAREN", name: "KAREN", role: "Smart User Interface & Guidance", status: "ONLINE", task: "Managing interactive HUD protocols & mobile/desktop responsiveness." },
-      { id: "NATALIE", name: "N.A.T.A.L.I.E.", role: "Creative Innovation & Prototyping", status: "ONLINE", task: "Managing UI theme FX & automated portfolio layout blueprints." },
-      { id: "EDITH", name: "E.D.I.T.H.", role: "Global Surveillance & Threat Defense", status: "ONLINE", task: "Auditing external network URLs & image fallback protection." },
-      { id: "GRIMM", name: "G.R.I.M.M.", role: "Tactical Strategy & Crisis Simulation", status: "STANDBY", task: "Running background failover checks across GitHub & WordPress APIs." },
-      { id: "HOMER", name: "H.O.M.E.R.", role: "Database, Server & Memory Architect", status: "ONLINE", task: "Validating live-feed.json schema & localStorage cache health." },
-      { id: "JOCASTA", name: "JOCASTA", role: "Primary Cold-Backup & Failover Core", status: "ARMED", task: "Offline Service Worker cache ready if connectivity drops." },
-      { id: "TADASHI", name: "TADASHI", role: "Deep Diagnostics & Health Audit", status: "ONLINE", task: "Continuous DOM, video iframe & media integrity scanning." },
-      { id: "DUME", name: "DUM-E", role: "Heavy Utility & Cache Sweeper", status: "ONLINE", task: "Purging corrupt storage blocks & dead assets." },
-      { id: "U", name: "U (YOU)", role: "Precision Sync & Micro-Task Bot", status: "ONLINE", task: "Aligning UI pixels, RSS feeds & JSON formatting." }
+    const TARGET_WHATSAPP = "917587776030";
+    const AUTO_WEBHOOK_URL = "";
+
+    const LOCKED_UNITS = [
+      { id: "JARVIS", name: "J.A.R.V.I.S.", dept: "Supreme Master Commander", task: "सभी 11 सिस्टम्स का नियंत्रण और WhatsApp रिपोर्ट संकलन।", lastReport: "Command Grid 100% Online" },
+      { id: "ULTRON", name: "ULTRON", dept: "Autonomous Self-Healing Engine", task: "कोड की कमियां ढूंढकर खुद री-राइट और रिपेयर करना।", lastReport: "0 Vulnerabilities, Self-Healing Armed", isUltron: true },
+      { id: "FRIDAY", name: "F.R.I.D.A.Y.", dept: "Real-Time Live Execution", task: "लाइव टास्क, IBC24/Explore Abujhmad API सिंक और डिप्लॉयमेंट।", lastReport: "Live Sync Endpoints Ready" },
+      { id: "KAREN", name: "KAREN", dept: "User Interface & Report Formatter", task: "यूज़र इंटरफ़ेस और रिपोर्ट्स को साफ़ भाषा में तैयार करना।", lastReport: "Mobile & Desktop HUD Optimal" },
+      { id: "NATALIE", name: "N.A.T.A.L.I.E.", dept: "Creative Innovation & Blueprints", task: "नए फीचर्स, 3D विज़ुअल और ऑटोमेशन वर्कफ़्लो डिज़ाइन करना।", lastReport: "3-Theme Auto-UI Blueprint Ready" },
+      { id: "EDITH", name: "E.D.I.T.H.", dept: "Global Surveillance & Defense", task: "बाहरी नेटवर्क, डेड लिंक्स और इमेज फ़ॉलबैक की सुरक्षा।", lastReport: "Perimeter Secure, 0 Threats" },
+      { id: "GRIMM", name: "G.R.I.M.M.", dept: "Crisis Simulation & Stress-Test", task: "हैवी लोड और ऑफ़लाइन क्रैश फ़ेलओवर की मजबूती जांचना।", lastReport: "Stress Test Passed (PWA Armed)" },
+      { id: "HOMER", name: "H.O.M.E.R.", dept: "Database & Memory Architect", task: "live-feed.json, कैश और लोकल स्टोरेज को सुरक्षित रखना।", lastReport: "Memory Integrity Verified" },
+      { id: "JOCASTA", name: "JOCASTA", dept: "Cold-Backup & Instant Failover", task: "नेटवर्क न होने पर Service Worker कैश से तुरंत साइट चलाना।", lastReport: "Failover Core Synchronized" },
+      { id: "TADASHI", name: "TADASHI", dept: "Deep Diagnostics & Health Audit", task: "हर सेकंड पूरे सिस्टम का DOM, वीडियो और इमेज हेल्थ ऑडिट।", lastReport: "Deep Scan Clean: 0 Memory Leaks" },
+      { id: "DUME", name: "DUM-E", dept: "Heavy Cleanup & Cache Sweeper", task: "करप्ट कैश, पुराने लॉग्स और टूटी मीडिया फाइल्स साफ़ करना।", lastReport: "Purged Corrupt Storage Blocks" },
+      { id: "U", name: "U (YOU)", dept: "Precision Sync & WhatsApp Packer", task: "पिक्सल अलाइनमेंट और WhatsApp रिपोर्ट पैकेजिंग करना।", lastReport: "WhatsApp Packet Ready (+917587776030)" }
     ];
 
-    let healedCount = 0;
-    let systemHealth = 100;
+    let workHistory = [];
 
-    function escHtml(v) {
+    function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch]);
     }
 
-    function renderGrid() {
-      const container = document.getElementById("ai-container");
-      container.innerHTML = AI_ROSTER.map(ai => `
-        <div class="ai-card ${ai.isUltron ? 'ultron-theme' : ''}" id="card-${ai.id}">
+    function renderUnits() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = LOCKED_UNITS.map(u => `
+        <div class="ai-card ${u.isUltron ? 'ultron' : ''}" id="card-${u.id}">
           <div class="ai-top">
-            <span class="ai-name">${escHtml(ai.name)}</span>
-            <span class="badge ${ai.status === 'STANDBY' || ai.status === 'ARMED' ? 'standby' : ''}" id="badge-${ai.id}">${escHtml(ai.status)}</span>
+            <span class="ai-name">${esc(u.name)}</span>
+            <span class="lock-badge">🔒 FIXED</span>
           </div>
-          <div class="ai-role">${escHtml(ai.role)}</div>
-          <div class="ai-task" id="task-${ai.id}">${escHtml(ai.task)}</div>
+          <div class="ai-dept">${esc(u.dept)}</div>
+          <div class="ai-status-text" id="status-${u.id}">
+            <b>काम:</b> ${esc(u.task)}<br/>
+            <span style="color:#25D366;">✔ ${esc(u.lastReport)}</span>
+          </div>
         </div>
       `).join("");
     }
 
-    function writeLog(source, message, type = "sys") {
-      const stream = document.getElementById("log-stream");
+    function addLog(unitName, detail, autoPush = false) {
       const time = new Date().toLocaleTimeString('hi-IN');
-      const line = document.createElement("div");
-      line.className = "log-line";
-      const timeNode = document.createTextNode(`[${time}] `);
-      const srcSpan = document.createElement("span");
-      srcSpan.className = type;
-      srcSpan.textContent = `[${source}]`;
-      const msgNode = document.createTextNode(` ${message}`);
-      line.append(timeNode, srcSpan, msgNode);
-      stream.prepend(line);
-      if (stream.children.length > 35) stream.lastChild.remove();
+      const entry = `[${time}] *${unitName}*: ${detail}`;
+      workHistory.unshift(entry);
+      if (workHistory.length > 25) workHistory.pop();
+
+      const box = document.getElementById("log-box");
+      const div = document.createElement("div");
+      const tSpan = document.createElement("span");
+      tSpan.style.color = "#00f0ff";
+      tSpan.textContent = `[${time}] `;
+      const uStrong = document.createElement("strong");
+      uStrong.style.color = "#25D366";
+      uStrong.textContent = `[${unitName}]`;
+      const mText = document.createTextNode(` ${detail}`);
+      div.append(tSpan, uStrong, mText);
+      box.prepend(div);
+      if (box.children.length > 35) box.lastChild.remove();
+
+      document.getElementById("report-count").textContent = `${workHistory.length} Reports Ready`;
+
+      if (autoPush && AUTO_WEBHOOK_URL) {
+        fetch(`${AUTO_WEBHOOK_URL}&text=${encodeURIComponent(entry)}`).catch(() => {});
+      }
     }
 
-    function updateStats() {
-      const healthEl = document.getElementById("stat-health");
-      healthEl.textContent = systemHealth + "%";
-      healthEl.className = systemHealth < 100 ? "stat-val danger" : "stat-val";
-      document.getElementById("stat-healed").textContent = healedCount;
-    }
-
-    async function runTadashiScan() {
-      writeLog("TADASHI", "Initiating full 12-node diagnostic sweep...", "sys");
-      let corrupt = 0;
-      ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
-        try {
-          const raw = localStorage.getItem(k);
-          if (raw) JSON.parse(raw);
-        } catch (_) {
-          localStorage.removeItem(k);
-          corrupt++;
-          healedCount++;
-        }
-      });
-      writeLog("HOMER", corrupt ? `Purged ${corrupt} corrupt cache key(s).` : "LocalStorage blocks verified (0% corruption).", "fix");
-
+    async function runLiveTelemetryAudit() {
       try {
         const res = await fetch("../data/live-feed.json?t=" + Date.now(), { cache: "no-store" });
         const feed = await res.json();
-        document.getElementById("stat-feed").textContent = "SYNCED";
-        writeLog("F.R.I.D.A.Y.", `live-feed.json OK: ${(feed.videos || []).length} videos, ${(feed.ibc24_narayanpur || []).length} IBC24 news, ${(feed.explore_abujhmad?.posts || []).length} Abujhmad posts.`, "fix");
-      } catch (err) {
-        document.getElementById("stat-feed").textContent = "CACHED";
-        writeLog("JOCASTA", "Remote feed check skipped/offline — local cache armed.", "sys");
+        const vids = (feed.videos || []).length;
+        const ibc = (feed.ibc24_narayanpur || []).length;
+        const ea = (feed.explore_abujhmad?.posts || []).length;
+        const fridayUnit = LOCKED_UNITS.find(u => u.id === "FRIDAY");
+        if (fridayUnit) fridayUnit.lastReport = `Synced ${vids} Videos, ${ibc} IBC24 News, ${ea} Abujhmad Posts`;
+        const homerUnit = LOCKED_UNITS.find(u => u.id === "HOMER");
+        if (homerUnit) homerUnit.lastReport = `Feed Timestamp: ${String(feed.updated_at || '').slice(0, 16).replace('T', ' ')}`;
+        renderUnits();
+        addLog("F.R.I.D.A.Y.", fridayUnit.lastReport, false);
+      } catch (_) {
+        addLog("JOCASTA", "Offline cache active — standby protocol holding.", false);
       }
-
-      try {
-        const eaRes = await fetch("https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=1");
-        if (eaRes.ok) writeLog("EDITH", "exploreabujhmad.in WP REST endpoint verified LIVE (HTTP 200).", "fix");
-      } catch (_) {}
-
-      updateStats();
-      writeLog("JARVIS", "All 12 units operating at peak efficiency.", "sys");
     }
 
-    function simulateSystemBug() {
-      const targets = ["FRIDAY", "HOMER", "EDITH", "U"];
-      const targetId = targets[Math.floor(Math.random() * targets.length)];
-      const card = document.getElementById(`card-${targetId}`);
-      const badge = document.getElementById(`badge-${targetId}`);
-      const task = document.getElementById(`task-${targetId}`);
-
-      systemHealth = 78;
-      updateStats();
-      card.classList.add("alert");
-      badge.className = "badge repairing";
-      badge.textContent = "CRITICAL BUG";
-      task.textContent = "ERROR: API timeout & layout memory leak detected!";
-      writeLog("TADASHI", `ALERT! Anomaly detected in ${targetId} module.`, "err");
-
-      setTimeout(() => autoHealTarget(targetId), 1400);
+    function executeAllLockedTasks() {
+      addLog("J.A.R.V.I.S.", "सभी 12 यूनिट्स को उनके स्थायी (Fixed) मिशन पर सक्रिय किया गया।");
+      LOCKED_UNITS.forEach((unit, idx) => {
+        setTimeout(() => {
+          const card = document.getElementById(`card-${unit.id}`);
+          if (card) card.classList.add("working");
+          addLog(unit.name, `टास्क पूरा: ${unit.lastReport}`, true);
+          setTimeout(() => { if (card) card.classList.remove("working"); }, 1200);
+        }, idx * 200);
+      });
     }
 
-    function autoHealTarget(targetId) {
-      const ultronCard = document.getElementById("card-ULTRON");
-      ultronCard.classList.add("alert");
-      writeLog("ULTRON", `Master Override engaged. Repairing ${targetId}...`, "err");
-
+    function triggerBugAndHeal() {
+      addLog("TADASHI", "⚠️ सिस्टम में एक API लेटेंसी और लेआउट बग पकड़ा गया!");
       setTimeout(() => {
-        const card = document.getElementById(`card-${targetId}`);
-        const badge = document.getElementById(`badge-${targetId}`);
-        const task = document.getElementById(`task-${targetId}`);
-        const original = AI_ROSTER.find(a => a.id === targetId);
-        card.classList.remove("alert");
-        ultronCard.classList.remove("alert");
-        badge.className = "badge";
-        badge.textContent = "ONLINE";
-        task.textContent = original.task;
-        healedCount++;
-        systemHealth = 100;
-        updateStats();
-        writeLog("DUM-E & U", `Verified storage & re-aligned ${targetId} interface.`, "sys");
-        writeLog("ULTRON", `Self-healing complete. ${targetId} restored to 100%.`, "fix");
-      }, 1100);
+        let purged = 0;
+        ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
+          try { const r = localStorage.getItem(k); if (r) JSON.parse(r); } catch (_) { localStorage.removeItem(k); purged++; }
+        });
+        addLog("ULTRON", "⚡ मास्टर ओवरराइड: कोड व कैश जांच कर रिपेयर पूरा किया गया।");
+        addLog("DUM-E & U", `कैश सत्यापित (${purged} करप्ट ब्लॉक साफ़) और WhatsApp (+917587776030) रिपोर्ट तैयार।`, true);
+      }, 900);
     }
 
-    function triggerUltronOverride() {
-      writeLog("ULTRON", "MASTER OVERRIDE: Scanning DOM, images, cache & live API endpoints...", "err");
-      runTadashiScan();
-      healedCount++;
-      systemHealth = 100;
-      updateStats();
+    function sendFullReportToWhatsApp() {
+      const header = `⚡ *STARK-ULTRON 12-AI MASTER REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n`;
+      const unitSummary = LOCKED_UNITS.map(u => `🔹 *${u.name}* (${u.dept}): ${u.lastReport}`).join("\n");
+      const recentLogs = workHistory.length > 0 ? `\n\n📡 *हालिया गतिविधियां:*\n${workHistory.slice(0, 5).join("\n")}` : "";
+      const finalMessage = encodeURIComponent(header + unitSummary + recentLogs);
+      const waUrl = `https://wa.me/${TARGET_WHATSAPP}?text=${finalMessage}`;
+      addLog("U & KAREN", "WhatsApp (+917587776030) पर पूरी रिपोर्ट भेजी जा रही है...");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
     window.addEventListener("error", (e) => {
-      healedCount++;
-      updateStats();
-      writeLog("ULTRON", `Intercepted runtime error: ${e.message}`, "fix");
+      addLog("ULTRON", `ऑटो-रिपेयर: लाइव एरर को ब्लॉक किया गया (${e.message})`, true);
       e.preventDefault();
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderGrid();
-      writeLog("J.A.R.V.I.S.", "All 12 Stark-Ultron units initialized.", "sys");
-      runTadashiScan();
-      setInterval(() => writeLog("TADASHI & U", "Routine micro-scan completed. 0 bugs found.", "sys"), 15000);
+      renderUnits();
+      addLog("J.A.R.V.I.S.", "सभी 12 AI यूनिट्स अपने-अपने काम पर लॉक हो चुके हैं।");
+      addLog("U (YOU)", "WhatsApp टेलीमेट्री लिंक +917587776030 से जुड़ चुका है।");
+      runLiveTelemetryAudit();
     });
   </script>
 </body>

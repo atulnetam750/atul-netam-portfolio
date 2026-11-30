@@ -3659,12 +3659,12 @@
           if (!this.panel) return;
           const esc = (typeof escapeHTML === "function") ? escapeHTML : (s => String(s));
           const chips = AI_ROSTER.map(a =>
-            `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}55;color:${a.col};padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700;">${esc(a.label)}</span>`
+            `<span style="background:rgba(255,255,255,0.04);border:1px solid ${a.col}55;color:${a.col};padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700;">${esc(a.label)} 🔒</span>`
           ).join("");
           this.panel.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:7px;margin-bottom:8px;">
-              <strong style="color:#00f0ff;">⚡ STARK-ULTRON 12-AI</strong>
-              <span style="color:#00ff88;font-weight:700;">● ${this.status}</span>
+              <strong style="color:#00f0ff;">⚡ STARK-ULTRON 12-AI LOCKED</strong>
+              <span style="color:#25D366;font-weight:700;">● ${this.status}</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${chips}</div>
             <div style="display:flex;justify-content:space-between;margin-bottom:8px;color:#94a3b8;font-size:10px;">
@@ -3672,18 +3672,20 @@
               <span>Auto-Healed: <strong style="color:#38bdf8;">${this.healedCount}</strong></span>
               <a href="./admin/ultron-hud.html" style="color:#00f0ff;text-decoration:none;font-weight:700;">Full HUD ↗</a>
             </div>
-            <div style="max-height:115px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(255,42,75,0.28);">
+            <div style="max-height:110px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(37,211,102,0.35);">
               ${this.logs.map(l => `<div>${esc(l)}</div>`).join("")}
             </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" id="ultron-force-scan" style="flex:1;background:rgba(0,240,255,0.16);color:#00f0ff;border:1px solid #00f0ff;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">TADASHI SCAN</button>
-              <button type="button" id="ultron-override-btn" style="flex:1;background:#ff2a4b;color:#fff;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">OVERRIDE</button>
-              <button type="button" id="ultron-clear-cache" style="background:#1e293b;color:#ffaa00;border:1px solid #ffaa00;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:10px;">RESET</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button type="button" id="ultron-force-scan" style="background:rgba(0,240,255,0.16);color:#00f0ff;border:1px solid #00f0ff;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">TADASHI SCAN</button>
+              <button type="button" id="ultron-override-btn" style="background:#ff2a4b;color:#fff;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">OVERRIDE</button>
+              <button type="button" id="ultron-wa-report" style="background:#25D366;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">📲 SEND WA REPORT</button>
+              <button type="button" id="ultron-clear-cache" style="background:#1e293b;color:#ffaa00;border:1px solid #ffaa00;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">RESET CACHE</button>
             </div>
           `;
 
           const scanBtn = document.getElementById("ultron-force-scan");
           const ovBtn = document.getElementById("ultron-override-btn");
+          const waBtn = document.getElementById("ultron-wa-report");
           const clearBtn = document.getElementById("ultron-clear-cache");
           if (scanBtn) {
             scanBtn.onclick = () => {
@@ -3699,6 +3701,19 @@
               if (typeof loadAutoYtVideos === "function") loadAutoYtVideos(true);
               this.healedCount++;
               this.log("ULTRON OVERRIDE: सभी लाइव API व DOM सिंक किए गए।", "OVERRIDE");
+            };
+          }
+          if (waBtn) {
+            waBtn.onclick = () => {
+              const vids = (liveFeed?.videos || []).length;
+              const newsCnt = (liveFeed?.ibc24_narayanpur || []).length;
+              const eaCnt = (liveFeed?.explore_abujhmad?.posts || []).length;
+              const hdr = `⚡ *STARK-ULTRON 12-AI MASTER REPORT*\n📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n`;
+              const stats = `✅ *System Integrity:* ${this.health}% | *Auto-Healed:* ${this.healedCount}\n📹 *Videos:* ${vids} | 📰 *IBC24 News:* ${newsCnt} | 🌿 *Explore Abujhmad:* ${eaCnt}\n\n`;
+              const units = AI_ROSTER.map(a => `🔹 *${a.label}:* ${a.st} 🔒`).join("\n");
+              const logsTxt = this.logs.length ? `\n\n📡 *Recent Logs:*\n${this.logs.slice(0, 4).join("\n")}` : "";
+              window.open(`https://wa.me/917587776030?text=${encodeURIComponent(hdr + stats + units + logsTxt)}`, "_blank", "noopener,noreferrer");
+              this.log("U & KAREN: +91 7587776030 पर WhatsApp रिपोर्ट भेजी गई।", "WHATSAPP");
             };
           }
           if (clearBtn) {
