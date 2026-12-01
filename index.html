@@ -981,6 +981,37 @@
     }
     .fx-shake { animation: fxShake 0.36s ease; border-color: var(--red) !important; }
 
+    /* ── BOTTOM UTILITY & CONTROL DOCK (Moved cleanly from top header) ── */
+    .bottom-utility-dock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 14px 18px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .utility-dock-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .utility-tools-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bottom-utility-dock .health-pill {
+      height: auto;
+      padding: 5px 11px;
+      border-radius: 20px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
     /* Toast */
     #toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 9999;
@@ -1185,7 +1216,7 @@
   <div id="toast">लिंक कॉपी हो गया!</div>
   <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ऊपर जाएं">↑</button>
 
-  <!-- 1. LIVE TICKER -->
+  <!-- 1. CLEAN LIVE TICKER -->
   <div class="top-live-bar">
     <div class="live-indicator">
       <span class="pulse-circle"></span> IBC24 LIVE
@@ -1200,9 +1231,6 @@
         <span><b>अतुल नेताम</b> — कैमरामैन एवं वीडियो जर्नलिस्ट (IBC24 News) | अबूझमाड़ व बस्तर कवरेज</span>
       </div>
     </div>
-    <div class="health-pill" id="autoHealthBadge" title="Self-Healing & Auto-UI Engine">
-      <i class="fas fa-shield-halved"></i> Auto-Heal सक्रिय
-    </div>
     <div class="weather-pill" id="liveWeatherClock">
       <span id="live-weather">☁️ नारायणपुर...</span>
       <span style="opacity:0.4">|</span>
@@ -1210,7 +1238,7 @@
     </div>
   </div>
 
-  <!-- 2. COMPACT HEADER -->
+  <!-- 2. CLEAN STICKY HEADER -->
   <header>
     <div class="nav-container">
       <a href="#top" class="brand">
@@ -1218,29 +1246,14 @@
         <span class="brand-title">बस्तर <span>न्यूज़ & वीडियो हब</span></span>
       </a>
       <ul class="nav-menu">
-        <li><a href="#videos">वीडियो रिपोर्ट्स (<span id="navVidCount">23</span>)</a></li>
-        <li><a href="#analytics">YouTube Analytics</a></li>
-        <li><a href="#ibc-portal">IBC24 नारायणपुर न्यूज़</a></li>
-        <li><a href="#explore-abujhmad">🌿 Explore Abujhmad</a></li>
+        <li><a href="#videos">वीडियो (<span id="navVidCount">23</span>)</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#ibc-portal">IBC24 न्यूज़</a></li>
+        <li><a href="#explore-abujhmad">🌿 Abujhmad</a></li>
         <li><a href="#social-hub">सोशल मीडिया</a></li>
-        <li><a href="#my-details">मेरा विवरण / संपर्क</a></li>
+        <li><a href="#my-details">संपर्क</a></li>
       </ul>
       <div class="nav-right">
-        <div class="theme-dots" title="थीम बदलें (Auto-UI / Broadcast Gold / Bastar Emerald / Newsroom Crimson)">
-          <button type="button" class="auto-ui-pill" onclick="cycleAutoUI()" id="uiModeLabel" title="Auto-UI मोड बदलें">🪄 Auto</button>
-          <button type="button" class="theme-dot" style="background:#f5c042" onclick="setTheme('default', true)" aria-label="Broadcast Gold Theme"></button>
-          <button type="button" class="theme-dot" style="background:#10b981" onclick="setTheme('theme-emerald', true)" aria-label="Bastar Emerald Theme"></button>
-          <button type="button" class="theme-dot" style="background:#f43f5e" onclick="setTheme('theme-crimson', true)" aria-label="Newsroom Crimson Theme"></button>
-        </div>
-        <button type="button" id="pwaInstallBtn" class="id-card-btn" onclick="triggerPwaInstall()" title="फ़ोन / डेस्कटॉप पर ऐप के रूप में इंस्टॉल करें">
-          📲 ऐप इंस्टॉल
-        </button>
-        <button class="id-card-btn" onclick="toggleIdModal()" title="डिजिटल प्रेस एवं विजिटिंग कार्ड">
-          🪪 डिजिटल कार्ड
-        </button>
-        <button class="sync-pill" onclick="syncLiveData(true)" title="ताज़ा डेटा सिंक करें">
-          🔄 <span id="navSyncBadge">ऑटो-सिंक चालू</span>
-        </button>
         <a href="#my-details" class="nav-cta">👤 संपर्क करें</a>
       </div>
     </div>
@@ -1249,17 +1262,11 @@
   <!-- 3. MAIN CONTENT -->
   <div class="page-wrapper">
 
-    <!-- TOP HUB SUMMARY STRIP -->
+    <!-- CLEAN TOP HERO INTRO (Utility widgets & extra KPI chips moved cleanly to bottom dock) -->
     <div class="hub-banner">
       <div class="hub-title-area">
         <h1>IBC24 <span>ग्राउंड रिपोर्टिंग आर्काइव</span> एवं नारायणपुर न्यूज़ पोर्टल</h1>
-        <p id="syncMetaLine">कैमरामैन अतुल नेताम की 22+ वीडियो रिपोर्ट्स, लाइव YouTube Likes/Views एनालिटिक्स एवं IBC24 पोर्टल से ऑटो-अपडेटेड खबरें</p>
-      </div>
-      <div class="hub-quick-kpis">
-        <div class="kpi-chip"><strong id="topTotalVideos">22</strong><span>रिपोर्ट्स</span></div>
-        <div class="kpi-chip"><strong id="topTotalViews">68,167</strong><span>कुल Views</span></div>
-        <div class="kpi-chip"><strong id="topTotalLikes">325</strong><span>कुल Likes</span></div>
-        <div class="kpi-chip"><strong id="topIbcCount">81</strong><span>IBC24 खबरें</span></div>
+        <p id="syncMetaLine">कैमरामैन अतुल नेताम की ग्राउंड वीडियो रिपोर्ट्स, लाइव YouTube एनालिटिक्स एवं नारायणपुर की ताज़ा खबरें</p>
       </div>
     </div>
 
@@ -2013,6 +2020,39 @@
       <div class="cmd-bottom-bar">
         <span>© <span id="cmd-auto-year">2026</span> अतुल नेताम (Atul Netam) • कैमरामैन एवं वीडियो जर्नलिस्ट (IBC24 News Network)</span>
         <span style="color:#4ade80"><i class="fas fa-bolt" style="margin-right:4px"></i> ऑटो-सिंक सफल • डेटा स्रोत उपलब्ध</span>
+      </div>
+    </section>
+
+    <!-- BOTTOM UTILITY & CONTROL DOCK (Quick Stats, Theme, App Install, Digital Card & Live Sync) -->
+    <section class="bottom-utility-dock fx-reveal" id="utility-controls">
+      <div class="utility-dock-row">
+        <div class="hub-quick-kpis">
+          <div class="kpi-chip"><strong id="topTotalVideos">22</strong><span>रिपोर्ट्स</span></div>
+          <div class="kpi-chip"><strong id="topTotalViews">68,167</strong><span>कुल Views</span></div>
+          <div class="kpi-chip"><strong id="topTotalLikes">325</strong><span>कुल Likes</span></div>
+          <div class="kpi-chip"><strong id="topIbcCount">81</strong><span>IBC24 खबरें</span></div>
+        </div>
+        <div class="utility-tools-group">
+          <div class="theme-dots" title="थीम बदलें (Auto-UI / Broadcast Gold / Bastar Emerald / Newsroom Crimson)">
+            <button type="button" class="auto-ui-pill" onclick="cycleAutoUI()" id="uiModeLabel" title="Auto-UI मोड बदलें">🪄 Auto</button>
+            <button type="button" class="theme-dot" style="background:#f5c042" onclick="setTheme('default', true)" aria-label="Broadcast Gold Theme"></button>
+            <button type="button" class="theme-dot" style="background:#10b981" onclick="setTheme('theme-emerald', true)" aria-label="Bastar Emerald Theme"></button>
+            <button type="button" class="theme-dot" style="background:#f43f5e" onclick="setTheme('theme-crimson', true)" aria-label="Newsroom Crimson Theme"></button>
+          </div>
+          <button type="button" id="pwaInstallBtn" class="id-card-btn" onclick="triggerPwaInstall()" title="फ़ोन / डेस्कटॉप पर ऐप के रूप में इंस्टॉल करें">
+            📲 ऐप इंस्टॉल
+          </button>
+          <button type="button" class="id-card-btn" onclick="toggleIdModal()" title="डिजिटल प्रेस एवं विजिटिंग कार्ड">
+            🪪 डिजिटल कार्ड
+          </button>
+          <button type="button" class="sync-pill" onclick="syncLiveData(true)" title="ताज़ा डेटा सिंक करें">
+            🔄 <span id="navSyncBadge">ऑटो-सिंक चालू</span>
+          </button>
+          <div class="health-pill" id="autoHealthBadge" title="Self-Healing &amp; Auto-UI Engine">
+            <i class="fas fa-shield-halved"></i> Auto-Heal सक्रिय
+          </div>
+          <a href="./admin/ultron-hud.html" class="id-card-btn" style="text-decoration:none;">⚡ STARK-4 Console ↗</a>
+        </div>
       </div>
     </section>
 
