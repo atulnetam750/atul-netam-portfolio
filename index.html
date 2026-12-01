@@ -127,7 +127,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-      #fx-canvas, #cursor-glow { display: none !important; }
     }
     body {
       background: var(--bg);
@@ -3164,7 +3163,6 @@
         inspectNewNodes(nodes) {
           nodes.forEach(node => {
             if (node.nodeType === 1) {
-              if (node.classList && node.classList.contains("fx-spark")) return;
               if (node.tagName === "IMG") this.healImage(node);
               if (node.tagName === "IFRAME") this.healIframe(node);
               if (node.querySelectorAll) {
