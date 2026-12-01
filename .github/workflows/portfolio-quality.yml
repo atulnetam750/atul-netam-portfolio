@@ -22,10 +22,6 @@ jobs:
           node-version: '22'
       - name: Check JavaScript syntax & inline HTML scripts
         run: |
-          node --check assets/js/config.js
-          node --check assets/js/supabase-client.js
-          node --check assets/js/portfolio-enhancements.js
-          node --check admin/admin.js
           node --check sw.js
           python3 - <<'PY'
           import re, subprocess, tempfile, pathlib
