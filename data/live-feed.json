@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02T07:42:00Z",
+  "updated_at": "2026-12-03T03:35:24Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68366,
+    "total_views": 68435,
     "total_likes": 325,
     "likes_tracked_videos": 11,
-    "ibc24_news_count": 81,
+    "ibc24_news_count": 82,
     "explore_abujhmad_count": 6
   },
   "jarvis_system": {
@@ -43,11 +43,11 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "0b610eba31bf",
+        "hash": "375841a90ceb",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
-        "hash": "ba044e2b190c",
+        "hash": "46d404fbb12c",
         "status": "ASSIMILATED"
       },
       "EXPLORE_ABUJHMAD_FEED": {
@@ -60,7 +60,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-02T07:41:36.499908+00:00",
+      "timestamp": "2026-12-03T03:35:04.155274+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -81,7 +81,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13034,
+      "views": 13043,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
@@ -115,7 +115,7 @@
       "channel": "IBC24 BASTAR",
       "cat": "जन-सरोकार",
       "mention": true,
-      "views": 13776,
+      "views": 13780,
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
@@ -166,7 +166,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3585,
+      "views": 3591,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
@@ -183,7 +183,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1851,
+      "views": 1852,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
@@ -370,7 +370,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1790,
+      "views": 1791,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
@@ -387,7 +387,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1173,
+      "views": 1179,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 90,
@@ -404,7 +404,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9505,
+      "views": 9537,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -421,7 +421,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 3276,
+      "views": 3281,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 103,
@@ -438,7 +438,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1224,
+      "views": 1229,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
@@ -449,6 +449,14 @@
     }
   ],
   "ibc24_narayanpur": [
+    {
+      "title": "बस्तर में नक्सली खत्म, अब जंगल उगल रहा है उनके छिपाए हथियार",
+      "url": "https://www.ibc24.in/ibc24-originals/narayanpur-pangur-forest-naxal-dump-weapons-recovered-search-operation-3850972.html",
+      "date": "02 Dec 2026 | 3:10 pm",
+      "image": "https://images.ibc24.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-2.58.03-PM_V_webp--340x200-4g.webp",
+      "category": "Narayanpur",
+      "source": "IBC24 News RSS"
+    },
     {
       "title": "माइंस ट्रक ने बाइक को मारी जोरदार टक्कर, हादसे में 3 नाबालिग बच्चों की मौत, पिता की हालत गंभीर",
       "url": "https://www.ibc24.in/narayanpur/mining-truck-struck-a-motorcycle-with-great-force-three-minors-died-in-the-accident-father-is-in-critical-condition-3848864.html",
@@ -634,7 +642,7 @@
       "source": "IBC24 News Portal"
     },
     {
-      "title": "Narayanpur News: इस घोर नक्सल क्षेत्र में दिखेगी अब सुरक्षाबलों की धमक, बड़ी कार्रवाई से नक्सलियों के मंसूबो पर फिरा पानी…",
+      "title": "छत्तीसगढ़ के नारायणपुर जिले के अबूझमाड़ क्षेत्र में सुरक्षा और जन सुविधा को और मजबूत करने के लिए नया सुरक्षा कैम्प अब जाटलूर में खुल गया है।",
       "url": "https://www.ibc24.in/narayanpur/narayanpur-news-first-the-memorial-of-naxalites-was-demolished-something-was-made-which-will-burn-the-blood-of-those-who-disturb-the-peace-3339078.html",
       "date": "14 Nov 2025 | 9:49 am",
       "image": "https://images.ibc24.in/wp-content/uploads/2025/11/narayanpur-news_V_jpg--340x200-4g.webp",
@@ -890,7 +898,7 @@
       "source": "IBC24 News RSS"
     },
     {
-      "title": "CG News: छत्तीसगढ़ के अति नक्सल प्रभावित अबूझमाड़ में सीमा सुरक्षा बल ने मनाया रक्षाबंधन पर्व, छात्राओं ने बांधी जवानों की कलाई पर राखी",
+      "title": "BSF celebrated Raksha Bandhan in Abujhmad: बड़ी संख्या में नागरिक, जवानों को राखी बांधने और उनके प्रति स्नेह व कृतज्ञता व्यक्त करने के लिए उपस्थित हुए। इस आत्मीय मिलन ने …",
       "url": "https://www.ibc24.in/narayanpur/border-security-force-celebrated-raksha-bandhan-in-abujhmad-a-highly-naxal-affected-area-of-chhattisgarh-girl-students-tied-rakhi-on-the-wrists-of-the-soldiers-3201087.html",
       "date": "09 Aug 2025 | 9:57 pm",
       "image": "https://media.ibc24.in/wp-content/uploads/2025/08/WhatsApp-Video-2025-08-09-at-9.19.19-PM.mp4",
