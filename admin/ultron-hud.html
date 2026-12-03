@@ -462,6 +462,7 @@
     </div>
     <div class="root-actions">
       <a class="btn-back" href="../">← पोर्टफोलियो</a>
+      <button type="button" class="btn-rebuild" id="btnSpawnAi" onclick="openAiForge()">🧬 + CREATE AI</button>
       <button type="button" class="btn-rebuild" id="btnRebuildAll" onclick="jarvisRebuildAll(this)">🔄 J.A.R.V.I.S. FULL REBUILD</button>
       <button type="button" class="btn-repair" onclick="runUltronSelfHeal()">⚡ ULTRON AUTO-REPAIR</button>
       <button type="button" class="btn-wa" onclick="sendWhatsAppStatus()">📲 WHATSAPP REPORT</button>
@@ -513,12 +514,42 @@
     <div class="prompt-box">
       <div class="ag-row">
         <strong id="prompt-modal-title" style="color:var(--jarvis-cyan)">Agent System Prompt</strong>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="ag-btn" onclick="copyAgentPrompt()">📋 COPY PROMPT</button>
+          <button type="button" class="ag-btn" onclick="downloadAgentPrompt()">⬇️ .MD</button>
           <button type="button" class="btn-purge" onclick="closePromptModal()">✕ CLOSE</button>
         </div>
       </div>
       <pre class="prompt-body" id="prompt-modal-body">Loading...</pre>
+    </div>
+  </div>
+
+  <div class="prompt-modal" id="ai-forge-modal" role="dialog" aria-modal="true" aria-labelledby="forge-modal-title">
+    <div class="prompt-box">
+      <div class="ag-row">
+        <strong id="forge-modal-title" style="color:var(--jarvis-cyan)">🧬 J.A.R.V.I.S. AI FORGE — CREATE NEW AI</strong>
+        <button type="button" class="btn-purge" onclick="closeAiForge()">✕ CLOSE</button>
+      </div>
+      <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.45;">
+        J.A.R.V.I.S. अपनी ज़रूरत या आपके निर्देश के अनुसार तुरंत नया Specialist AI (Live Card + Agency Agent + .MD System Prompt) बना और डिप्लॉय कर सकता है।
+      </p>
+      <input type="text" id="forge-need" class="agency-input" style="flex:none;width:100%;" placeholder="नए AI का काम लिखें (उदा: Narayanpur Fact-Checker AI / Breaking SEO Bot)..." />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <select id="forge-division" class="agency-select">
+          <option value="auto">🤖 Auto-Select Best Division (33 Divisions)</option>
+        </select>
+        <select id="forge-model" class="agency-select">
+          <option value="auto-failover">⚡ Auto-Failover (Gemini -> Groq -> Llama)</option>
+          <option value="gemini-2.0-flash">Google Gemini 2.0 Flash</option>
+          <option value="llama-3.3-70b-versatile">Groq Llama 3.3 70B</option>
+          <option value="claude-sonnet">Claude Sonnet</option>
+          <option value="ollama-llama3.1">Ollama Local (Unlimited)</option>
+        </select>
+      </div>
+      <div class="ag-row" style="gap:8px;">
+        <button type="button" class="btn-rebuild" style="flex:1;" onclick="submitAiForge(false)">🧬 CREATE &amp; DEPLOY AI</button>
+        <button type="button" class="ag-btn" style="flex:1;padding:9px 12px;" onclick="submitAiForge(true)">🤖 J.A.R.V.I.S. AUTO-CREATE BY NEED</button>
+      </div>
     </div>
   </div>
 
@@ -535,6 +566,7 @@
   <script>
     const WHATSAPP_NUMBER = "917587776030";
     const STORAGE_KEY = "JARVIS_PERMANENT_PURGED_NODES_V1";
+    const FORGED_STORAGE_KEY = "JARVIS_FORGED_AI_NODES_V1";
 
     let lastFeedSnapshot = null;
 
@@ -600,6 +632,25 @@
       }
     }
 
+    function getForgedNodes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(FORGED_STORAGE_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveForgedNodes(list) {
+      try {
+        localStorage.setItem(FORGED_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function getAllSovereignNodes() {
+      return [...CORE_AI_BLUEPRINT, ...getForgedNodes()];
+    }
+
     function logRoot(actor, msg, color = "#00f0ff") {
       const stream = document.getElementById("log-stream");
       const time = new Date().toLocaleTimeString('hi-IN');
@@ -616,29 +667,33 @@
 
     function renderSovereignGrid() {
       const purged = getPurgedList();
-      const activeUnits = CORE_AI_BLUEPRINT.filter(ai => !purged.includes(ai.id));
+      const allNodes = getAllSovereignNodes();
+      const activeUnits = allNodes.filter(ai => !purged.includes(ai.id));
       const grid = document.getElementById("sovereign-grid");
 
-      document.getElementById("active-counter").textContent = `Active Nodes: ${activeUnits.length} / ${CORE_AI_BLUEPRINT.length}`;
+      document.getElementById("active-counter").textContent = `Active Nodes: ${activeUnits.length} / ${allNodes.length}`;
 
       grid.innerHTML = activeUnits.map(ai => `
-        <div class="ai-card ${ai.theme}" id="node-${ai.id}">
+        <div class="ai-card ${esc(ai.theme || "jarvis-root")}" id="node-${esc(ai.id)}">
           <div>
             <div class="card-top">
               <span class="ai-name">${esc(ai.name)}</span>
-              <span class="badge">${ai.isRoot ? "ROOT ACCESS" : "MANAGED BY JARVIS"}</span>
+              <span class="badge">${ai.isRoot ? "ROOT ACCESS" : (ai.isForged ? "JARVIS FORGED AI" : "MANAGED BY JARVIS")}</span>
             </div>
             <div class="ai-role">${esc(ai.role)}</div>
             <div class="ai-desc">${esc(ai.desc)}</div>
-            <div class="ai-telemetry" id="tel-${ai.id}">✔ ${esc(ai.telemetry)}</div>
+            <div class="ai-telemetry" id="tel-${esc(ai.id)}">✔ ${esc(ai.telemetry)}</div>
           </div>
           <div>
-            <button type="button" class="btn-directive" onclick="triggerAI('${ai.id}')">${esc(ai.directiveLabel)}</button>
+            <button type="button" class="btn-directive" onclick="triggerAI('${esc(ai.id)}')">${esc(ai.directiveLabel || "⚡ EXECUTE AI")}</button>
             <div class="card-footer">
               ${ai.isRoot
-                ? `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildAll(this)">⚡ REBUILD ENTIRE ARCHITECTURE</button>`
-                : `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildNode('${ai.id}')">🔄 REBUILD NODE</button>
-                   <button type="button" class="btn-purge" onclick="jarvisPermanentDelete('${ai.id}', this)">🗑️ PERMANENT DELETE</button>`
+                ? `<button type="button" class="btn-sub-rebuild" onclick="openAiForge()">🧬 CREATE NEW AI</button>
+                   <button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildAll(this)">⚡ REBUILD ALL</button>`
+                : `${ai.isForged
+                     ? `<button type="button" class="btn-sub-rebuild" onclick="openAgentPrompt('${esc(ai.id)}')">📄 .MD PROMPT</button>`
+                     : `<button type="button" class="btn-sub-rebuild" onclick="jarvisRebuildNode('${esc(ai.id)}')">🔄 REBUILD NODE</button>`}
+                   <button type="button" class="btn-purge" onclick="jarvisPermanentDelete('${esc(ai.id)}', this)">🗑️ PERMANENT DELETE</button>`
               }
             </div>
           </div>
@@ -653,7 +708,7 @@
         setTimeout(() => { card.style.boxShadow = ""; }, 700);
       }
       if (customMsg) {
-        const meta = CORE_AI_BLUEPRINT.find(a => a.id === unit || a.name.includes(unit));
+        const meta = getAllSovereignNodes().find(a => a.id === unit || a.name.includes(unit));
         logRoot(unit, customMsg, meta?.directiveColor || "#00f0ff");
         return;
       }
@@ -670,11 +725,19 @@
         await syncSovereignTelemetry();
         const js = lastFeedSnapshot?.jarvis_system;
         const subs = js?.subsystems ? Object.entries(js.subsystems).map(([k, v]) => `${k}:${v}`).join(" | ") : "All Nodes Synchronized";
-        logRoot("J.A.R.V.I.S.", `House Party Protocol Executed -> ${subs}`, "#fbbf24");
+        logRoot("J.A.R.V.I.S.", `House Party Protocol Executed -> ${subs} (Active Nodes: ${getAllSovereignNodes().length})`, "#fbbf24");
       } else if (unit === "FRIDAY") {
         await syncSovereignTelemetry();
         const fc = lastFeedSnapshot?.friday_combat;
         logRoot("F.R.I.D.A.Y.", `Threat vector analyzed -> ${fc?.pattern_analysis?.counter_measure || "ADAPTIVE_NANO_BARRIER_V1"} (${fc?.pattern_analysis?.win_probability || "87.0%"}). Nanotech Integrity: ${fc?.nanotech_integrity ?? 95.5}%.`, "#10b981");
+      } else {
+        const forged = getForgedNodes().find(f => f.id === unit);
+        if (forged) {
+          await syncSovereignTelemetry();
+          const v = (lastFeedSnapshot?.videos || []).length;
+          const n = (lastFeedSnapshot?.ibc24_narayanpur || []).length;
+          logRoot(forged.name, `Mission Executed [${forged.division || "CUSTOM"} | ${forged.model || "auto-failover"}]: "${forged.desc}" -> Audited ${v} Videos & ${n} News Records cleanly.`, forged.directiveColor || "#00f0ff");
+        }
       }
     }
 
@@ -764,14 +827,20 @@
       }
 
       clearTimeout(armTimers[targetId]);
-      const purged = getPurgedList();
-      if (!purged.includes(targetId)) {
-        purged.push(targetId);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(purged)); } catch (_) {}
+      const forged = getForgedNodes();
+      if (forged.some(f => f.id === targetId)) {
+        saveForgedNodes(forged.filter(f => f.id !== targetId));
+      } else {
+        const purged = getPurgedList();
+        if (!purged.includes(targetId)) {
+          purged.push(targetId);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(purged)); } catch (_) {}
+        }
       }
 
       logRoot("J.A.R.V.I.S.", `PERMANENT TERMINATION EXECUTED: "${targetId}" को सिस्टम से हमेशा के लिए हटा दिया गया है।`, "#ff2a4b");
       renderSovereignGrid();
+      if (typeof AG !== "undefined" && AG.tab === "agents") renderAgencyTab();
     }
 
     async function jarvisRebuildNode(targetId) {
@@ -844,13 +913,14 @@
 
     function sendWhatsAppStatus() {
       const purged = getPurgedList();
-      const activeList = CORE_AI_BLUEPRINT.filter(ai => !purged.includes(ai.id));
+      const allNodes = getAllSovereignNodes();
+      const activeList = allNodes.filter(ai => !purged.includes(ai.id));
       const active = activeList.map(a => `${a.name} (${a.telemetry})`).join("\n🔹 ");
       const deleted = purged.length > 0 ? purged.join(", ") : "कोई नहीं";
 
       const msg = `👑 *J.A.R.V.I.S. ROOT SYSTEM REPORT*\n` +
                   `📅 समय: ${new Date().toLocaleString('hi-IN')}\n\n` +
-                  `✅ *सक्रिय AI नोड्स (${activeList.length}/4):*\n🔹 ${active}\n\n` +
+                  `✅ *सक्रिय AI नोड्स (${activeList.length}/${allNodes.length}):*\n🔹 ${active}\n\n` +
                   `🗑️ *परमानेंट डिलीट किए गए AI:* ${deleted}\n` +
                   `🛡️ *सिस्टम नियंत्रण:* J.A.R.V.I.S. (Full Root Access Active)`;
 
@@ -1016,7 +1086,19 @@
         const org = await fetchAgencyJson("data/org.json");
         const perf = (await fetchAgencyJson("data/performance.json"))?.agents || {};
         const divs = org.divisions || {};
-        const items = (org.agents || []).filter(a => {
+        const forgedAgents = getForgedNodes().map(fn => ({
+          id: fn.id,
+          title: fn.title || fn.name,
+          division: fn.division || "agt",
+          team: fn.team || "J.A.R.V.I.S. Self-Forged Unit",
+          level: 2,
+          model: fn.model || "auto-failover",
+          tools: fn.tools || "Read, Grep, Glob, WebFetch",
+          focus: fn.desc,
+          isForged: true
+        }));
+        const allAgents = [...forgedAgents, ...(org.agents || [])];
+        const items = allAgents.filter(a => {
           if (f && a.division !== f) return false;
           if (!q) return true;
           return `${a.id} ${a.title} ${a.team} ${a.focus} ${a.division}`.toLowerCase().includes(q);
@@ -1219,9 +1301,16 @@
       const titleEl = document.getElementById("prompt-modal-title");
       const bodyEl = document.getElementById("prompt-modal-body");
       if (!modal || !titleEl || !bodyEl) return;
+      AG.currentAgentId = agentId;
       titleEl.textContent = `🤖 Agent System Prompt: ${agentId}.md`;
-      bodyEl.textContent = "Loading markdown definition from agency-core/agents/...";
+      bodyEl.textContent = "Loading markdown definition...";
       modal.classList.add("open");
+      const forged = getForgedNodes().find(f => f.id === agentId);
+      if (forged && forged.promptMd) {
+        AG.rawPrompt = forged.promptMd;
+        bodyEl.textContent = AG.rawPrompt;
+        return;
+      }
       try {
         const res = await fetch(`../agency-core/agents/${encodeURIComponent(agentId)}.md`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1231,6 +1320,20 @@
         AG.rawPrompt = "";
         bodyEl.textContent = `Could not load ${agentId}.md (${e.message})`;
       }
+    }
+
+    function downloadAgentPrompt() {
+      if (!AG.rawPrompt) return;
+      const blob = new Blob([AG.rawPrompt], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${AG.currentAgentId || "jarvis-agent"}.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      logRoot("J.A.R.V.I.S.", `${AG.currentAgentId || "agent"}.md डाउनलोड किया गया।`, "#25D366");
     }
 
     function closePromptModal() {
@@ -1246,6 +1349,132 @@
       } catch (_) {
         logRoot("J.A.R.V.I.S.", "क्लिपबोर्ड पर कॉपी करने के लिए मैनुअली सेलेक्ट करें।", "#ffaa00");
       }
+    }
+
+    function openAiForge() {
+      const modal = document.getElementById("ai-forge-modal");
+      const divSel = document.getElementById("forge-division");
+      const org = AG.loaded["data/org.json"];
+      if (divSel && org?.divisions && divSel.options.length <= 1) {
+        Object.entries(org.divisions).forEach(([k, d]) => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = `${d.label} (${k})`;
+          divSel.appendChild(opt);
+        });
+      }
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeAiForge() {
+      const modal = document.getElementById("ai-forge-modal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function detectMissingAiNeed() {
+      const purged = getPurgedList();
+      const existing = getForgedNodes().map(f => f.id);
+      const candidates = [
+        { need: "Self-Healing Watchdog Sentinel", div: "ops", tools: "Read, Grep, Glob", reason: "ULTRON purged" },
+        { need: "Bastar Fact-Check & Source Verifier AI", div: "aca", tools: "Read, WebFetch, Grep", reason: "Live journalism verification" },
+        { need: "Free-AI Failover & Latency Optimizer AI", div: "dat", tools: "Read, Grep, Glob", reason: "Provider failover stability" },
+        { need: "Zero-Leak Security & XSS Auditor AI", div: "sec", tools: "Read, Grep, Glob", reason: "Continuous static security" },
+        { need: "IBC24 & YouTube Viral SEO Strategist AI", div: "gro", tools: "Read, WebFetch, Write", reason: "Audience & reach growth" }
+      ];
+      if (purged.includes("ULTRON") && !existing.includes("jarvis-forged-watchdog-sentinel")) return candidates[0];
+      return candidates.find(c => !existing.includes(slugifyNeed(c.need))) || {
+        need: `Autonomous Specialist #${existing.length + 1}`,
+        div: "agt",
+        tools: "Read, Grep, Glob",
+        reason: "Adaptive expansion"
+      };
+    }
+
+    function slugifyNeed(text) {
+      return "jarvis-ai-" + String(text || "specialist").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32);
+    }
+
+    function inferDivision(text, selectedDiv) {
+      if (selectedDiv && selectedDiv !== "auto") return selectedDiv;
+      const t = String(text || "").toLowerCase();
+      if (/sec|xss|hack|leak|audit|shield|सुरक्षा/.test(t)) return "sec";
+      if (/news|fact|bastar|narayanpur|ibc24|पत्रकार|समाचार/.test(t)) return "aca";
+      if (/seo|video|youtube|growth|marketing|वायरल/.test(t)) return "gro";
+      if (/ui|design|css|frontend|react|html/.test(t)) return "fe";
+      if (/api|backend|db|server|python/.test(t)) return "be";
+      return "agt";
+    }
+
+    function submitAiForge(autoDetect) {
+      const needInput = document.getElementById("forge-need");
+      const divInput = document.getElementById("forge-division");
+      const modelInput = document.getElementById("forge-model");
+      let rawNeed = (needInput?.value || "").trim();
+      let autoPick = null;
+      if (autoDetect || !rawNeed) {
+        autoPick = detectMissingAiNeed();
+        rawNeed = rawNeed || autoPick.need;
+      }
+      const div = inferDivision(rawNeed, autoPick ? autoPick.div : divInput?.value);
+      const model = modelInput?.value || "auto-failover";
+      const tools = autoPick ? autoPick.tools : "Read, Grep, Glob, WebFetch";
+      const baseSlug = slugifyNeed(rawNeed);
+      const forged = getForgedNodes();
+      let uniqueId = baseSlug;
+      let n = 2;
+      while (forged.some(f => f.id === uniqueId)) {
+        uniqueId = `${baseSlug}-${n++}`;
+      }
+
+      const title = rawNeed.slice(0, 64);
+      const promptMd = [
+        "---",
+        `name: ${uniqueId}`,
+        `description: "Autonomous Specialist created by J.A.R.V.I.S. for: ${title.replace(/"/g, "'")}"`,
+        `tools: ${tools}`,
+        `model: ${model}`,
+        "---",
+        `# ${title}`,
+        "",
+        "## Identity",
+        `You are **${title}**, dynamically forged by **J.A.R.V.I.S. ROOT COMMAND** in division \`${div}\`.`,
+        "",
+        "## Core Mission",
+        rawNeed,
+        "",
+        "## Non-negotiable Safety Rules",
+        "- Never expose, print, or store API keys, tokens, or secrets (`secrets_guard` enforced).",
+        "- Never execute destructive shell commands or touch unauthorized repositories.",
+        "- Verify outputs and produce concrete, structured hand-offs."
+      ].join("\n");
+
+      const newNode = {
+        id: uniqueId,
+        name: `🧬 ${title}`,
+        title,
+        role: `🤖 J.A.R.V.I.S. SELF-FORGED • DIV:${div.toUpperCase()}`,
+        theme: "edith-node",
+        directiveLabel: "⚡ EXECUTE AI MISSION",
+        directiveColor: "#00f0ff",
+        isRoot: false,
+        isForged: true,
+        division: div,
+        team: "J.A.R.V.I.S. Dynamic AI Forge",
+        model,
+        tools,
+        desc: rawNeed,
+        telemetry: `Forged Live (${model})`,
+        createdAt: new Date().toISOString(),
+        promptMd
+      };
+
+      forged.unshift(newNode);
+      saveForgedNodes(forged);
+      if (needInput) needInput.value = "";
+      closeAiForge();
+      renderSovereignGrid();
+      if (typeof AG !== "undefined" && AG.tab === "agents") renderAgencyTab();
+      logRoot("J.A.R.V.I.S. AI FORGE", `नया AI तैयार व सक्रिय किया गया: "${title}" (${uniqueId} • div:${div} • ${model})`, "#25D366");
     }
   </script>
 </body>

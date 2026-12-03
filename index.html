@@ -3033,6 +3033,7 @@
       "use strict";
 
       const PURGED_STORAGE_KEY = "JARVIS_PERMANENT_PURGED_NODES_V1";
+      const FORGED_STORAGE_KEY = "JARVIS_FORGED_AI_NODES_V1";
       const CORE_AI_BLUEPRINT = [
         { id: "JARVIS", label: "👑 J.A.R.V.I.S.", role: "ROOT", col: "#00f0ff", isRoot: true },
         { id: "ULTRON", label: "⚡ ULTRON", role: "REPAIR", col: "#ff2a4b", isRoot: false },
@@ -3044,6 +3045,13 @@
         try {
           const arr = JSON.parse(localStorage.getItem(PURGED_STORAGE_KEY) || "[]");
           return Array.isArray(arr) ? arr.filter(id => id !== "JARVIS") : [];
+        } catch (_) { return []; }
+      }
+
+      function getForgedAIs() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(FORGED_STORAGE_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
         } catch (_) { return []; }
       }
 
@@ -3072,7 +3080,80 @@
 
         activeNodes() {
           const purged = getPurgedNodes();
-          return CORE_AI_BLUEPRINT.filter(n => !purged.includes(n.id));
+          const forged = getForgedAIs().map(f => ({
+            id: f.id,
+            label: f.name || `🧬 ${f.title || f.id}`,
+            role: f.division || "CUSTOM",
+            col: f.directiveColor || "#00f0ff",
+            isRoot: false,
+            isForged: true
+          }));
+          return [...CORE_AI_BLUEPRINT, ...forged].filter(n => !purged.includes(n.id));
+        },
+
+        spawnCustomAI(rawNeed, autoMode = false) {
+          const forged = getForgedAIs();
+          const purged = getPurgedNodes();
+          let need = String(rawNeed || "").trim();
+          if (!need || autoMode) {
+            const fallbackNeeds = [
+              "Self-Healing Watchdog Sentinel",
+              "Bastar Fact-Check & Source Verifier AI",
+              "Live Feed & Zero-Error Guardian AI",
+              "IBC24 & YouTube Viral SEO Strategist AI"
+            ];
+            if (purged.includes("ULTRON") && !forged.some(f => f.id === "jarvis-ai-self-healing-watchdog-sentinel")) {
+              need = fallbackNeeds[0];
+            } else {
+              need = fallbackNeeds.find(n => !forged.some(f => f.title === n)) || `Autonomous Helper AI #${forged.length + 1}`;
+            }
+          }
+          const slugBase = "jarvis-ai-" + need.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32);
+          let uniqueId = slugBase || `jarvis-ai-${Date.now()}`;
+          let idx = 2;
+          while (forged.some(f => f.id === uniqueId)) uniqueId = `${slugBase}-${idx++}`;
+          const div = /sec|xss|hack|leak/i.test(need) ? "sec" : (/news|fact|bastar|ibc24/i.test(need) ? "aca" : "agt");
+          const title = need.slice(0, 64);
+          const promptMd = [
+            "---",
+            `name: ${uniqueId}`,
+            `description: "Autonomous Specialist created by J.A.R.V.I.S. OMEGA for: ${title.replace(/"/g, "'")}"`,
+            "tools: Read, Grep, Glob, WebFetch",
+            "model: auto-failover",
+            "---",
+            `# ${title}`,
+            "",
+            "## Core Mission",
+            need,
+            "",
+            "## Safety Rules",
+            "- Zero secrets/tokens in code or logs."
+          ].join("\n");
+          const node = {
+            id: uniqueId,
+            name: `🧬 ${title}`,
+            title,
+            role: `🤖 J.A.R.V.I.S. SELF-FORGED • DIV:${div.toUpperCase()}`,
+            theme: "edith-node",
+            directiveLabel: "⚡ EXECUTE AI MISSION",
+            directiveColor: "#00f0ff",
+            isRoot: false,
+            isForged: true,
+            division: div,
+            team: "J.A.R.V.I.S. Dynamic AI Forge",
+            model: "auto-failover",
+            tools: "Read, Grep, Glob, WebFetch",
+            desc: need,
+            telemetry: "Forged Live (auto-failover)",
+            createdAt: new Date().toISOString(),
+            promptMd
+          };
+          forged.unshift(node);
+          try { localStorage.setItem(FORGED_STORAGE_KEY, JSON.stringify(forged)); } catch (_) {}
+          this.registerNewFeature(`Forged AI: ${title}`);
+          this.log(`NEW AI CREATED: "${title}" (${uniqueId}) — STARK-4 Console में भी सिंक हो गया।`, "AI FORGE");
+          if (this.panel && this.panel.style.display !== "none") this.updateHUD();
+          return node;
         },
 
         init() {
@@ -3352,7 +3433,7 @@
           this.panel.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:7px;margin-bottom:8px;">
               <strong style="color:#00f0ff;">💠 J.A.R.V.I.S. OMEGA • STARK-4</strong>
-              <span style="color:#25D366;font-weight:700;">LVL ${Number(this.brain.evolutionLevel) || 1} • ${active.length}/4</span>
+              <span style="color:#25D366;font-weight:700;">LVL ${Number(this.brain.evolutionLevel) || 1} • ${active.length}/${4 + getForgedAIs().length}</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${chips}</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-bottom:8px;color:#cbd5e1;font-size:10px;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;">
@@ -3363,6 +3444,11 @@
             </div>
             <div style="max-height:100px;overflow-y:auto;background:#02040a;padding:6px;border-radius:6px;margin-bottom:8px;line-height:1.4;border:1px solid rgba(0,240,255,0.35);">
               ${this.logs.map(l => `<div>${esc(l)}</div>`).join("")}
+            </div>
+            <div style="display:flex;gap:4px;margin-bottom:6px;">
+              <input type="text" id="j-ai-need" placeholder="नया AI बनाने के लिए काम लिखें..." style="flex:1;min-width:0;background:#02040a;color:#f8fafc;border:1px solid rgba(0,240,255,0.4);border-radius:6px;padding:5px 7px;font-size:10px;font-family:inherit;" />
+              <button type="button" id="j-create-ai-btn" style="background:#a855f7;color:#fff;border:none;padding:5px 8px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">🧬 CREATE</button>
+              <button type="button" id="j-auto-ai-btn" style="background:rgba(0,240,255,0.16);color:#00f0ff;border:1px solid #00f0ff;padding:5px 7px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;" title="Auto-create needed AI">🤖 AUTO</button>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
               <button type="button" id="j-evolve-btn" style="background:#00f0ff;color:#000;border:none;padding:6px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:10px;">⚡ EVOLVE NOW</button>
@@ -3387,9 +3473,25 @@
               } else if (uid === "EDITH") {
                 const ep = liveFeed?.edith_protocol;
                 this.log(`${ep?.orbital_scan?.satellites_locked || 14} Satellites locked on ${ep?.orbital_scan?.sector || "Narayanpur-Abujhmad"} | Drones: ${ep?.active_drones ?? 400}.`, "E.D.I.T.H.");
+              } else {
+                const fNode = getForgedAIs().find(f => f.id === uid);
+                if (fNode) this.log(`Executed Forged AI [${fNode.division || "CUSTOM"}]: ${fNode.desc}`, fNode.title || uid);
               }
             };
           });
+
+          const createAiBtn = document.getElementById("j-create-ai-btn");
+          const autoAiBtn = document.getElementById("j-auto-ai-btn");
+          const aiNeedInp = document.getElementById("j-ai-need");
+          if (createAiBtn) {
+            createAiBtn.onclick = () => {
+              const needVal = (aiNeedInp?.value || "").trim();
+              this.spawnCustomAI(needVal, !needVal);
+            };
+          }
+          if (autoAiBtn) {
+            autoAiBtn.onclick = () => this.spawnCustomAI("", true);
+          }
 
           const evolveBtn = document.getElementById("j-evolve-btn");
           const ovBtn = document.getElementById("ultron-override-btn");
