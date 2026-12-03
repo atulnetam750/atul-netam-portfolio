@@ -1,0 +1,214 @@
+{
+ "run": "demo",
+ "tasks": [
+  {
+   "id": "T1",
+   "title": "Define MVP and acceptance criteria",
+   "division": "prd",
+   "assignee": "prd-mvp-definer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:23:24Z"
+  },
+  {
+   "id": "T2",
+   "title": "Cut scope to a one-day build",
+   "division": "prd",
+   "assignee": "prd-scope-guardian",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:24:24Z"
+  },
+  {
+   "id": "T3",
+   "title": "Pick design formulas",
+   "division": "des",
+   "assignee": "des-formula-selector",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:25:24Z"
+  },
+  {
+   "id": "T4",
+   "title": "Write DESIGN.md and tokens",
+   "division": "des",
+   "assignee": "des-ui-designer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:26:24Z"
+  },
+  {
+   "id": "T5",
+   "title": "Implement UI",
+   "division": "fe",
+   "assignee": "fe-vanilla-js-engineer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:27:24Z"
+  },
+  {
+   "id": "T6",
+   "title": "Persist data locally",
+   "division": "fe",
+   "assignee": "fe-indexeddb-engineer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:28:24Z"
+  },
+  {
+   "id": "T7",
+   "title": "Keyboard and focus support",
+   "division": "fe",
+   "assignee": "fe-css-and-layout-engineer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:29:24Z"
+  },
+  {
+   "id": "T8",
+   "title": "Verify API choices (no key, HTTPS, CORS)",
+   "division": "be",
+   "assignee": "be-api-terms-reviewer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:30:24Z"
+  },
+  {
+   "id": "T9",
+   "title": "Unit tests",
+   "division": "qa",
+   "assignee": "qa-unit-test-engineer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:31:24Z"
+  },
+  {
+   "id": "T10",
+   "title": "Edge cases and fuzz inputs",
+   "division": "qa",
+   "assignee": "qa-edge-case-hunter",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:32:24Z"
+  },
+  {
+   "id": "T11",
+   "title": "Design finish-gate review",
+   "division": "des",
+   "assignee": "des-ui-finish-gate-reviewer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:33:24Z"
+  },
+  {
+   "id": "T12",
+   "title": "Secret scan",
+   "division": "sec",
+   "assignee": "sec-secret-scanner",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:34:24Z"
+  },
+  {
+   "id": "T13",
+   "title": "Static analysis (SAST)",
+   "division": "sec",
+   "assignee": "sec-sast-reviewer",
+   "status": "done",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:35:24Z"
+  },
+  {
+   "id": "T14",
+   "title": "Local attack probes: XSS, traversal, CORS",
+   "division": "sec",
+   "assignee": "sec-web-pentester",
+   "status": "doing",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:36:24Z"
+  },
+  {
+   "id": "T15",
+   "title": "Re-test after fixes",
+   "division": "sec",
+   "assignee": "sec-remediation-verifier",
+   "status": "doing",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:37:24Z"
+  },
+  {
+   "id": "T16",
+   "title": "README and launch drafts",
+   "division": "mkt",
+   "assignee": "mkt-readme-copywriter",
+   "status": "todo",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:38:24Z"
+  },
+  {
+   "id": "T17",
+   "title": "Release notes",
+   "division": "mkt",
+   "assignee": "mkt-changelog-writer",
+   "status": "todo",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:39:24Z"
+  },
+  {
+   "id": "T18",
+   "title": "Choose licence and topics",
+   "division": "leg",
+   "assignee": "leg-open-source-license-counsel",
+   "status": "todo",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:40:24Z"
+  },
+  {
+   "id": "T19",
+   "title": "Publish and tag release",
+   "division": "rel",
+   "assignee": "rel-release-manager",
+   "status": "todo",
+   "parent": null,
+   "stage": "plan",
+   "run": "demo",
+   "updated": "2026-12-01T01:41:24Z"
+  }
+ ]
+}

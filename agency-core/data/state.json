@@ -1,0 +1,83 @@
+{
+ "run_id": "demo",
+ "status": "running",
+ "started": "2026-12-01T01:17:24Z",
+ "updated": "2026-12-01T01:42:24Z",
+ "stage": "security",
+ "stages": [
+  {
+   "name": "discover",
+   "owner": "c-cro",
+   "status": "done",
+   "started": "2026-12-01T01:17:24Z",
+   "ended": "2026-12-01T01:19:04Z"
+  },
+  {
+   "name": "rank",
+   "owner": "res-idea-ranking-panel-lead",
+   "status": "done",
+   "started": "2026-12-01T01:19:24Z",
+   "ended": "2026-12-01T01:21:04Z"
+  },
+  {
+   "name": "decide",
+   "owner": "ceo",
+   "status": "done",
+   "started": "2026-12-01T01:21:24Z",
+   "ended": "2026-12-01T01:23:04Z"
+  },
+  {
+   "name": "plan",
+   "owner": "prg-task-dispatch-lead",
+   "status": "done",
+   "started": "2026-12-01T01:23:24Z",
+   "ended": "2026-12-01T01:25:04Z"
+  },
+  {
+   "name": "design",
+   "owner": "des-ui-design-lead",
+   "status": "done",
+   "started": "2026-12-01T01:25:24Z",
+   "ended": "2026-12-01T01:27:04Z"
+  },
+  {
+   "name": "build",
+   "owner": "fe-web-frontend-lead",
+   "status": "done",
+   "started": "2026-12-01T01:27:24Z",
+   "ended": "2026-12-01T01:29:04Z"
+  },
+  {
+   "name": "api-check",
+   "owner": "be-integration-lead",
+   "status": "done",
+   "started": "2026-12-01T01:29:24Z",
+   "ended": "2026-12-01T01:31:04Z"
+  },
+  {
+   "name": "design-review",
+   "owner": "des-ui-finish-gate-reviewer",
+   "status": "done",
+   "started": "2026-12-01T01:31:24Z",
+   "ended": "2026-12-01T01:33:04Z"
+  },
+  {
+   "name": "test",
+   "owner": "qa-test-automation-lead",
+   "status": "done",
+   "started": "2026-12-01T01:33:24Z",
+   "ended": "2026-12-01T01:35:04Z"
+  },
+  {
+   "name": "security",
+   "owner": "c-ciso",
+   "status": "running",
+   "started": "2026-12-01T01:37:24Z"
+  }
+ ],
+ "active_agents": [
+  "c-ciso"
+ ],
+ "cost_usd": 0.0,
+ "demo": true
+}

@@ -1,0 +1,20 @@
+{"t": "2026-12-01T01:17:24Z", "run": "demo", "agent": "orchestrator", "stage": "start", "level": "info", "msg": "daily run started (demo)", "demo": true}
+{"t": "2026-12-01T01:18:34Z", "run": "demo", "agent": "c-cro", "stage": "discover", "level": "info", "msg": "stage started", "demo": true}
+{"t": "2026-12-01T01:19:44Z", "run": "demo", "agent": "res-hacker-news-scout", "stage": "scout", "level": "info", "msg": "found 6 candidate ideas from Show HN", "demo": true}
+{"t": "2026-12-01T01:20:54Z", "run": "demo", "agent": "res-github-trending-scout", "stage": "scout", "level": "info", "msg": "found 5 candidate ideas from new repos", "demo": true}
+{"t": "2026-12-01T01:22:04Z", "run": "demo", "agent": "res-reddit-pain-scout", "stage": "scout", "level": "info", "msg": "found 6 recurring complaints worth solving", "demo": true}
+{"t": "2026-12-01T01:23:14Z", "run": "demo", "agent": "res-idea-ranking-panel-lead", "stage": "rank", "level": "info", "msg": "scored 14 unique ideas; devil's advocate challenged the top 3", "demo": true}
+{"t": "2026-12-01T01:24:24Z", "run": "demo", "agent": "ceo", "stage": "decide", "level": "info", "msg": "GO: Cron Whisperer, highest combined score and clear one-day scope", "demo": true}
+{"t": "2026-12-01T01:25:34Z", "run": "demo", "agent": "prg-task-dispatch-lead", "stage": "plan", "level": "info", "msg": "created 19 tasks across 7 divisions", "demo": true}
+{"t": "2026-12-01T01:26:44Z", "run": "demo", "agent": "des-formula-selector", "stage": "design", "level": "info", "msg": "selected formulas: Speed and Focus + Monochrome Typography", "demo": true}
+{"t": "2026-12-01T01:27:54Z", "run": "demo", "agent": "des-contrast-and-token-verifier", "stage": "design", "level": "info", "msg": "all token pairs pass WCAG AA in light and dark", "demo": true}
+{"t": "2026-12-01T01:29:04Z", "run": "demo", "agent": "fe-web-frontend-lead", "stage": "build", "level": "info", "msg": "scaffolded static app, linked design tokens", "demo": true}
+{"t": "2026-12-01T01:30:14Z", "run": "demo", "agent": "fe-vanilla-js-engineer", "stage": "build", "level": "info", "msg": "implemented parser and next-run preview", "demo": true}
+{"t": "2026-12-01T01:31:24Z", "run": "demo", "agent": "be-api-terms-reviewer", "stage": "api-check", "level": "info", "msg": "no external APIs needed", "demo": true}
+{"t": "2026-12-01T01:32:34Z", "run": "demo", "agent": "des-ui-finish-gate-reviewer", "stage": "design-review", "level": "info", "msg": "0 remaining issues", "demo": true}
+{"t": "2026-12-01T01:33:44Z", "run": "demo", "agent": "qa-unit-test-engineer", "stage": "test", "level": "info", "msg": "34 tests written; all passing", "demo": true}
+{"t": "2026-12-01T01:34:54Z", "run": "demo", "agent": "router", "stage": "llm", "level": "warn", "msg": "Gemini free tier hit its quota; continuing this task on Groq", "demo": true}
+{"t": "2026-12-01T01:36:04Z", "run": "demo", "agent": "qa-edge-case-hunter", "stage": "test", "level": "info", "msg": "fuzzed 300 malformed expressions; no crashes", "demo": true}
+{"t": "2026-12-01T01:37:14Z", "run": "demo", "agent": "sec-secret-scanner", "stage": "security", "level": "info", "msg": "secret scan clean", "demo": true}
+{"t": "2026-12-01T01:38:24Z", "run": "demo", "agent": "sec-sast-reviewer", "stage": "security", "level": "info", "msg": "147 rules run; 0 high or critical", "demo": true}
+{"t": "2026-12-01T01:39:34Z", "run": "demo", "agent": "sec-web-pentester", "stage": "security", "level": "info", "msg": "running local probes on 127.0.0.1", "demo": true}

@@ -1,0 +1,791 @@
+{
+ "demo": true,
+ "agents": {
+  "fe-web-frontend-lead-g2": {
+   "runs": 9,
+   "ok_runs": 9,
+   "bad_runs": 0,
+   "consecutive_bad": 0,
+   "score": 97,
+   "status": "active",
+   "gen": 2,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Web Frontend Lead (Gen 2)",
+   "hired_on": "2026-11-22",
+   "replaces": "fe-web-frontend-lead"
+  },
+  "fe-web-frontend-lead": {
+   "runs": 7,
+   "ok_runs": 3,
+   "bad_runs": 4,
+   "consecutive_bad": 3,
+   "score": 41,
+   "status": "fired",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": false,
+     "sev": "major",
+     "codes": [
+      "failing-tests-unfixed",
+      "security-defect"
+     ],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": false,
+     "sev": "major",
+     "codes": [
+      "failing-tests-unfixed",
+      "security-defect"
+     ],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": false,
+     "sev": "major",
+     "codes": [
+      "failing-tests-unfixed",
+      "security-defect"
+     ],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Web Frontend Lead",
+   "fired_on": "2026-11-21",
+   "replaced_by": "fe-web-frontend-lead-g2"
+  },
+  "qa-test-automation-lead": {
+   "runs": 14,
+   "ok_runs": 13,
+   "bad_runs": 1,
+   "consecutive_bad": 0,
+   "score": 94,
+   "status": "active",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Test Automation Lead"
+  },
+  "sec-secure-code-reviewer": {
+   "runs": 14,
+   "ok_runs": 14,
+   "bad_runs": 0,
+   "consecutive_bad": 0,
+   "score": 99,
+   "status": "active",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Secure Code Reviewer"
+  },
+  "mkt-content-marketing-lead": {
+   "runs": 14,
+   "ok_runs": 12,
+   "bad_runs": 2,
+   "consecutive_bad": 0,
+   "score": 90,
+   "status": "active",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Content Marketing Lead"
+  },
+  "des-ui-design-lead": {
+   "runs": 14,
+   "ok_runs": 13,
+   "bad_runs": 1,
+   "consecutive_bad": 0,
+   "score": 95,
+   "status": "active",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "UI Design Lead"
+  },
+  "be-integration-lead": {
+   "runs": 12,
+   "ok_runs": 10,
+   "bad_runs": 2,
+   "consecutive_bad": 2,
+   "score": 66,
+   "status": "probation",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": false,
+     "sev": "major",
+     "codes": [
+      "api-misuse"
+     ],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": false,
+     "sev": "major",
+     "codes": [
+      "api-misuse"
+     ],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Integration Lead"
+  },
+  "prg-task-dispatch-lead": {
+   "runs": 14,
+   "ok_runs": 14,
+   "bad_runs": 0,
+   "consecutive_bad": 0,
+   "score": 98,
+   "status": "active",
+   "gen": 1,
+   "recent": [
+    {
+     "date": "2026-11-24",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-29",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-11-30",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "run": "demo",
+     "ok": true,
+     "sev": "ok",
+     "codes": [],
+     "stages": [
+      "build"
+     ]
+    }
+   ],
+   "title": "Task Dispatch Lead"
+  }
+ },
+ "history": [
+  {
+   "type": "probation",
+   "agent": "fe-web-frontend-lead",
+   "title": "Web Frontend Lead",
+   "reason": "2 bad runs in a row",
+   "codes": [
+    "failing-tests-unfixed"
+   ],
+   "date": "2026-11-19",
+   "run": "demo"
+  },
+  {
+   "type": "fired",
+   "agent": "fe-web-frontend-lead",
+   "title": "Web Frontend Lead",
+   "reason": "failing-tests-unfixed, security-defect",
+   "replacement": "fe-web-frontend-lead-g2",
+   "date": "2026-11-21",
+   "run": "demo"
+  },
+  {
+   "type": "hired",
+   "agent": "fe-web-frontend-lead-g2",
+   "title": "Web Frontend Lead (Gen 2)",
+   "replaces": "fe-web-frontend-lead",
+   "reason": "same role, with lessons from the predecessor",
+   "lessons": 2,
+   "date": "2026-11-21",
+   "run": "demo"
+  },
+  {
+   "type": "probation",
+   "agent": "be-integration-lead",
+   "title": "Integration Lead",
+   "reason": "2 bad runs in a row",
+   "codes": [
+    "api-misuse"
+   ],
+   "date": "2026-11-30",
+   "run": "demo"
+  }
+ ]
+}

@@ -48,4 +48,24 @@ jobs:
           assert all(isinstance(v.get("title"), str) and v.get("id") for v in data["videos"]), "invalid video item"
           assert isinstance(data.get("ibc24_narayanpur", []), list), "news must be a list"
           print("Feed JSON OK:", len(ids), "videos")
+
+          for ap in (
+            "agency-core/divisions.json",
+            "agency-core/data/org.json",
+            "agency-core/data/performance.json",
+            "agency-core/data/providers.json",
+            "agency-core/data/state.json",
+            "agency-core/data/tasks.json",
+            "agency-core/data/projects.json",
+            "agency-core/data/public-apis.json",
+            "agency-core/data/security-rules.json",
+            "agency-core/data/orchestrator-meta.json",
+            "agency-core/skills/index.json",
+          ):
+            json.loads(Path(ap).read_text(encoding="utf-8"))
+          agents_md = list(Path("agency-core/agents").glob("*.md"))
+          assert len(agents_md) == 749, f"Expected 749 agent markdown files, got {len(agents_md)}"
+          print("Agency Data OK:", len(agents_md), "agents")
           PY
+      - name: Compile agency Python modules
+        run: python3 -m py_compile agency-core/skills/*.py agency-core/orchestrator/*.py agency-core/agency/*.py

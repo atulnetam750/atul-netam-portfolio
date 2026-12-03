@@ -1,0 +1,169 @@
+{
+  "divisions": {
+    "exe": {
+      "label": "Executive Office",
+      "color": "#0F172A",
+      "agents": 12
+    },
+    "res": {
+      "label": "Research & Discovery",
+      "color": "#7C3AED",
+      "agents": 29
+    },
+    "prd": {
+      "label": "Product Management",
+      "color": "#D946EF",
+      "agents": 20
+    },
+    "std": {
+      "label": "Vertical Studios",
+      "color": "#A855F7",
+      "agents": 41
+    },
+    "des": {
+      "label": "Design & Experience",
+      "color": "#EC4899",
+      "agents": 44
+    },
+    "fe": {
+      "label": "Frontend Engineering",
+      "color": "#3B82F6",
+      "agents": 20
+    },
+    "be": {
+      "label": "Backend Engineering",
+      "color": "#2563EB",
+      "agents": 27
+    },
+    "mob": {
+      "label": "Mobile Engineering",
+      "color": "#0EA5E9",
+      "agents": 19
+    },
+    "ops": {
+      "label": "Platform and DevOps",
+      "color": "#0891B2",
+      "agents": 24
+    },
+    "dat": {
+      "label": "Data and AI",
+      "color": "#6366F1",
+      "agents": 24
+    },
+    "qa": {
+      "label": "Testing and Quality",
+      "color": "#F59E0B",
+      "agents": 34
+    },
+    "sec": {
+      "label": "Security",
+      "color": "#EF4444",
+      "agents": 40
+    },
+    "mkt": {
+      "label": "Marketing",
+      "color": "#F97316",
+      "agents": 45
+    },
+    "paid": {
+      "label": "Paid Media",
+      "color": "#EAB308",
+      "agents": 20
+    },
+    "sal": {
+      "label": "Sales and Partnerships",
+      "color": "#10B981",
+      "agents": 22
+    },
+    "gro": {
+      "label": "Growth and GitHub Authority",
+      "color": "#14B8A6",
+      "agents": 29
+    },
+    "osp": {
+      "label": "Open Source Program Office",
+      "color": "#22C55E",
+      "agents": 17
+    },
+    "rel": {
+      "label": "Release and Store Operations",
+      "color": "#8B5CF6",
+      "agents": 27
+    },
+    "doc": {
+      "label": "Documentation",
+      "color": "#64748B",
+      "agents": 14
+    },
+    "leg": {
+      "label": "Legal and Trust",
+      "color": "#475569",
+      "agents": 23
+    },
+    "prg": {
+      "label": "Program Operations",
+      "color": "#0EA5E9",
+      "agents": 22
+    },
+    "fin": {
+      "label": "Finance and Cost Control",
+      "color": "#16A34A",
+      "agents": 16
+    },
+    "trn": {
+      "label": "Transparency and Dashboard",
+      "color": "#06B6D4",
+      "agents": 11
+    },
+    "agt": {
+      "label": "Agent Operations",
+      "color": "#7C3AED",
+      "agents": 18
+    },
+    "loc": {
+      "label": "Localisation",
+      "color": "#F43F5E",
+      "agents": 17
+    },
+    "gam": {
+      "label": "Game Development",
+      "color": "#A855F7",
+      "agents": 23
+    },
+    "spa": {
+      "label": "Spatial Computing",
+      "color": "#06B6D4",
+      "agents": 11
+    },
+    "hlt": {
+      "label": "Healthcare and Wellness Information",
+      "color": "#0D9488",
+      "agents": 11
+    },
+    "aca": {
+      "label": "Academic and Learning Science",
+      "color": "#8B5CF6",
+      "agents": 15
+    },
+    "gis": {
+      "label": "Geospatial",
+      "color": "#14B8A6",
+      "agents": 10
+    },
+    "sup": {
+      "label": "Support and Customer Success",
+      "color": "#84CC16",
+      "agents": 12
+    },
+    "spc": {
+      "label": "Specialized Engineering",
+      "color": "#6366F1",
+      "agents": 36
+    },
+    "str": {
+      "label": "Strategy and Coordination",
+      "color": "#0F172A",
+      "agents": 16
+    }
+  }
+}

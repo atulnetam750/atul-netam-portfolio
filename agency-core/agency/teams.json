@@ -1,0 +1,206 @@
+{
+ "presets": {
+  "web-app": {
+   "label": "Web app",
+   "description": "Frontend, backend, design, QA and security for a web product.",
+   "agents": [
+    "prd-requirements-lead",
+    "prd-mvp-definer",
+    "des-ui-design-lead",
+    "des-ui-designer",
+    "des-accessibility-auditor",
+    "fe-web-frontend-lead",
+    "fe-react-engineer",
+    "fe-vanilla-js-engineer",
+    "fe-css-and-layout-engineer",
+    "fe-web-performance-engineer",
+    "be-api-engineering-lead",
+    "be-rest-api-engineer",
+    "be-database-schema-engineer",
+    "be-authentication-engineer",
+    "qa-test-automation-lead",
+    "qa-unit-test-engineer",
+    "qa-end-to-end-test-engineer",
+    "qa-edge-case-hunter",
+    "sec-application-security-lead",
+    "sec-secure-code-reviewer",
+    "sec-web-pentester",
+    "sec-dependency-auditor",
+    "ops-ci-pipeline-engineer",
+    "doc-technical-writer",
+    "spc-software-architect",
+    "spc-code-reviewer"
+   ],
+   "prompts": [
+    "Use the fe-web-frontend-lead agent to plan the component structure for a settings page, then hand tasks to the right specialists.",
+    "Ask qa-test-automation-lead to write a test plan for the checkout flow and list the edge cases.",
+    "Have sec-web-pentester review my login route for injection and broken access control (read the code, report findings with fixes)."
+   ]
+  },
+  "mobile-app": {
+   "label": "Mobile app",
+   "description": "Cross-platform and native mobile, store compliance and release.",
+   "agents": [
+    "mob-cross-platform-lead",
+    "mob-react-native-engineer",
+    "mob-expo-engineer",
+    "mob-flutter-engineer",
+    "mob-kotlin-engineer",
+    "mob-swift-engineer",
+    "mob-mobile-permissions-engineer",
+    "mob-offline-sync-engineer",
+    "des-ui-designer",
+    "qa-android-device-matrix-tester",
+    "qa-ios-device-matrix-tester",
+    "sec-mobile-app-pentester",
+    "sec-permissions-auditor",
+    "rel-play-console-specialist",
+    "rel-app-store-connect-specialist",
+    "rel-store-listing-copywriter",
+    "rel-data-safety-form-author",
+    "rel-privacy-nutrition-label-author",
+    "leg-privacy-policy-drafter",
+    "spc-code-reviewer",
+    "rel-app-review-guideline-auditor"
+   ],
+   "prompts": [
+    "Ask mob-mobile-permissions-engineer which permissions my app really needs and which to remove.",
+    "Use rel-data-safety-form-author to draft the Play data safety answers from my code.",
+    "Ask rel-app-review-guideline-auditor to pre-check my app against App Review guidelines before I submit."
+   ]
+  },
+  "api-service": {
+   "label": "API service",
+   "description": "Backend APIs, data, reliability and API security.",
+   "agents": [
+    "be-api-engineering-lead",
+    "be-rest-api-engineer",
+    "be-graphql-engineer",
+    "be-api-contract-reviewer",
+    "be-input-validation-engineer",
+    "be-database-schema-engineer",
+    "be-database-optimizer",
+    "be-authentication-engineer",
+    "be-authorization-engineer",
+    "be-queue-and-jobs-engineer",
+    "ops-sre",
+    "ops-observability-lead",
+    "qa-contract-test-engineer",
+    "qa-load-test-engineer",
+    "qa-fuzz-test-engineer",
+    "sec-api-fuzzer",
+    "sec-injection-tester",
+    "sec-authz-bypass-tester",
+    "doc-api-doc-writer",
+    "spc-software-architect"
+   ],
+   "prompts": [
+    "Ask be-api-contract-reviewer to review my OpenAPI file for breaking changes.",
+    "Use sec-authz-bypass-tester to look for endpoints missing ownership checks.",
+    "Have qa-load-test-engineer design a load test for the search endpoint."
+   ]
+  },
+  "game": {
+   "label": "Game",
+   "description": "Design, engines, art, audio, balance and playtesting.",
+   "agents": [
+    "gam-game-design-lead",
+    "gam-systems-designer",
+    "gam-level-designer",
+    "gam-web-game-engineer",
+    "gam-unity-engineer",
+    "gam-godot-engineer",
+    "gam-game-audio-designer",
+    "gam-pixel-art-specialist",
+    "gam-economy-balancer",
+    "gam-game-playtest-lead",
+    "gam-game-accessibility-reviewer",
+    "qa-exploratory-tester",
+    "des-whimsy-injector"
+   ],
+   "prompts": [
+    "Ask gam-economy-balancer to review my reward curve for inflation.",
+    "Use gam-game-accessibility-reviewer to list accessibility gaps in my HUD.",
+    "Have gam-game-playtest-lead write a 20 minute playtest script."
+   ]
+  },
+  "security-review": {
+   "label": "Security review",
+   "description": "A full application security pass: threat model, SAST, dependencies, secrets, self-testing, reporting.",
+   "agents": [
+    "sec-application-security-lead",
+    "sec-threat-modeler",
+    "sec-sast-reviewer",
+    "sec-secure-code-reviewer",
+    "sec-dependency-auditor",
+    "sec-secret-scanner",
+    "sec-web-pentester",
+    "sec-api-fuzzer",
+    "sec-injection-tester",
+    "sec-xss-hunter",
+    "sec-authz-bypass-tester",
+    "sec-sbom-engineer",
+    "sec-privacy-engineer",
+    "sec-data-minimisation-reviewer",
+    "sec-finding-writer",
+    "sec-severity-scorer",
+    "sec-remediation-verifier",
+    "sec-workflow-hardening-reviewer"
+   ],
+   "prompts": [
+    "Use sec-threat-modeler to map attack paths for this service before anything else.",
+    "Ask sec-application-security-lead to run a review and have specialists report findings in the standard security finding format.",
+    "After I fix issues, ask sec-remediation-verifier to re-check each one."
+   ]
+  },
+  "launch-growth": {
+   "label": "Launch and growth",
+   "description": "README, discoverability, honest launch drafts and open-source community.",
+   "agents": [
+    "mkt-launch-manager",
+    "mkt-readme-copywriter",
+    "mkt-seo-strategist",
+    "mkt-github-topics-specialist",
+    "mkt-show-hn-drafter",
+    "mkt-product-hunt-drafter",
+    "mkt-x-drafter",
+    "mkt-linkedin-drafter",
+    "mkt-changelog-writer",
+    "gro-star-growth-strategist",
+    "gro-contributor-onboarding-specialist",
+    "gro-good-first-issue-curator",
+    "doc-quickstart-author",
+    "doc-technical-writer",
+    "osp-issue-triager",
+    "leg-open-source-license-counsel"
+   ],
+   "prompts": [
+    "Ask mkt-readme-copywriter to rewrite my README for a first-time visitor.",
+    "Use gro-good-first-issue-curator to suggest 8 starter issues from my backlog.",
+    "Have mkt-show-hn-drafter write an honest Show HN post (a draft for me to review, never posted automatically)."
+   ]
+  },
+  "ai-app": {
+   "label": "AI app",
+   "description": "LLM features, retrieval, prompt safety, evals and cost.",
+   "agents": [
+    "dat-llm-integration-engineer",
+    "dat-rag-pipeline-engineer",
+    "dat-prompt-engineer",
+    "dat-prompt-injection-defender",
+    "dat-eval-suite-author",
+    "dat-guardrails-engineer",
+    "dat-hallucination-auditor",
+    "dat-cost-router-engineer",
+    "spc-mcp-builder",
+    "sec-prompt-injection-red-teamer",
+    "qa-test-strategist"
+   ],
+   "prompts": [
+    "Ask dat-prompt-injection-defender to review how my app passes user text into prompts.",
+    "Use dat-eval-suite-author to write evals for my summariser.",
+    "Have dat-cost-router-engineer suggest which calls can use a cheaper model."
+   ]
+  }
+ }
+}

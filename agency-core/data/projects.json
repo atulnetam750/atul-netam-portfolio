@@ -1,0 +1,251 @@
+{
+ "projects": [
+  {
+   "date": "2026-11-30",
+   "name": "Cron Whisperer",
+   "slug": "cron-whisperer",
+   "pitch": "Explains any cron expression in plain English and previews the next 10 runs, offline.",
+   "category": "developer-tools",
+   "platform": "web",
+   "score": 8.3,
+   "tasks": 20,
+   "design": [
+    "speed-keyboard",
+    "monochrome-type"
+   ],
+   "design_audit": {
+    "remaining": 0,
+    "notes": []
+   },
+   "apis": [],
+   "api_issues": [],
+   "tests": {
+    "passed": true,
+    "ran": "npm test"
+   },
+   "security": {
+    "passed": true,
+    "counts": {
+     "low": 1,
+     "info": 1
+    }
+   },
+   "status": "published",
+   "cost_usd": 0.0,
+   "demo": true,
+   "finished": "2026-11-30T01:42:24Z",
+   "repo_url": null,
+   "path": "projects/2026-11-30-cron-whisperer",
+   "providers": [
+    {
+     "name": "gemini",
+     "status": "exhausted",
+     "calls": 11
+    },
+    {
+     "name": "groq",
+     "status": "active",
+     "calls": 9
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "name": "Palette Lab",
+   "slug": "palette-lab",
+   "pitch": "Generate accessible colour palettes and see WCAG contrast for every pair before you ship.",
+   "category": "creator",
+   "platform": "web",
+   "score": 8.0,
+   "tasks": 27,
+   "design": [
+    "clarity-depth",
+    "calm-canvas"
+   ],
+   "design_audit": {
+    "remaining": 0,
+    "notes": []
+   },
+   "apis": [],
+   "api_issues": [],
+   "tests": {
+    "passed": true,
+    "ran": "npm test"
+   },
+   "security": {
+    "passed": true,
+    "counts": {
+     "low": 2,
+     "info": 1
+    }
+   },
+   "status": "published",
+   "cost_usd": 0.0,
+   "demo": true,
+   "finished": "2026-11-29T01:42:24Z",
+   "repo_url": null,
+   "path": "projects/2026-11-29-palette-lab",
+   "providers": [
+    {
+     "name": "gemini",
+     "status": "exhausted",
+     "calls": 11
+    },
+    {
+     "name": "groq",
+     "status": "active",
+     "calls": 9
+    }
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "name": "Sky Window",
+   "slug": "sky-window",
+   "pitch": "A calm, glanceable weather view with a 7-day outlook, no account and no tracking.",
+   "category": "lifestyle",
+   "platform": "web",
+   "score": 7.8,
+   "tasks": 23,
+   "design": [
+    "calm-breathing",
+    "clarity-depth"
+   ],
+   "design_audit": {
+    "remaining": 0,
+    "notes": []
+   },
+   "apis": [
+    "Pirate Weather"
+   ],
+   "api_issues": [],
+   "tests": {
+    "passed": true,
+    "ran": "npm test"
+   },
+   "security": {
+    "passed": true,
+    "counts": {
+     "low": 1,
+     "info": 1
+    }
+   },
+   "status": "published",
+   "cost_usd": 0.0,
+   "demo": true,
+   "finished": "2026-11-28T01:42:24Z",
+   "repo_url": null,
+   "path": "projects/2026-11-28-sky-window",
+   "providers": [
+    {
+     "name": "gemini",
+     "status": "exhausted",
+     "calls": 11
+    },
+    {
+     "name": "groq",
+     "status": "active",
+     "calls": 9
+    }
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "name": "Streak Orchard",
+   "slug": "streak-orchard",
+   "pitch": "A habit tracker that grows a tiny orchard as you keep streaks. Everything stays on your device.",
+   "category": "health",
+   "platform": "web",
+   "score": 7.6,
+   "tasks": 25,
+   "design": [
+    "playful-progress",
+    "calm-breathing"
+   ],
+   "design_audit": {
+    "remaining": 0,
+    "notes": []
+   },
+   "apis": [],
+   "api_issues": [],
+   "tests": {
+    "passed": true,
+    "ran": "npm test"
+   },
+   "security": {
+    "passed": true,
+    "counts": {
+     "low": 2,
+     "info": 1
+    }
+   },
+   "status": "published",
+   "cost_usd": 0.0,
+   "demo": true,
+   "finished": "2026-11-27T01:42:24Z",
+   "repo_url": null,
+   "path": "projects/2026-11-27-streak-orchard",
+   "providers": [
+    {
+     "name": "gemini",
+     "status": "exhausted",
+     "calls": 11
+    },
+    {
+     "name": "groq",
+     "status": "active",
+     "calls": 9
+    }
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "name": "Regex Dojo",
+   "slug": "regex-dojo",
+   "pitch": "Bite-size regex puzzles with instant feedback, fully offline.",
+   "category": "developer-tools",
+   "platform": "web",
+   "score": 7.4,
+   "tasks": 18,
+   "design": [
+    "speed-keyboard",
+    "precision-dense"
+   ],
+   "design_audit": {
+    "remaining": 0,
+    "notes": []
+   },
+   "apis": [],
+   "api_issues": [],
+   "tests": {
+    "passed": true,
+    "ran": "npm test"
+   },
+   "security": {
+    "passed": true,
+    "counts": {
+     "low": 1,
+     "info": 1
+    }
+   },
+   "status": "published",
+   "cost_usd": 0.0,
+   "demo": true,
+   "finished": "2026-11-26T01:42:24Z",
+   "repo_url": null,
+   "path": "projects/2026-11-26-regex-dojo",
+   "providers": [
+    {
+     "name": "gemini",
+     "status": "exhausted",
+     "calls": 11
+    },
+    {
+     "name": "groq",
+     "status": "active",
+     "calls": 9
+    }
+   ]
+  }
+ ]
+}

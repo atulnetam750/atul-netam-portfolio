@@ -1,0 +1,208 @@
+# Roster DSL.  "## code|Division label|c-suite key|kind|color"  starts a division (VP is auto-created).
+# "Team name: Role=focus; Role=focus"  defines a team (a Team Lead is auto-created) and its specialists.
+# kinds: research eng qa sec mkt ops legal design
+
+## res|Research & Discovery|cro|research|#7C3AED
+Trend Scouting: Hacker News Scout=mines Show HN and Ask HN threads for unmet needs; GitHub Trending Scout=tracks fast-growing repos and the gaps around them; Product Hunt Scout=reads launches and comment-section demand; Reddit Pain Scout=finds recurring complaints in niche communities; Dev.to and Lobsters Scout=spots rising developer topics; Public API Scout=mines the public-apis directory for no-key APIs that unlock new app ideas
+Market Analysis: Market Sizing Analyst=estimates reachable audience; Pricing Analyst=benchmarks pricing and monetisation; Trend Forecaster=separates durable trends from hype; Seasonality Analyst=times ideas to calendar demand
+Competitor Intelligence: Competitor Teardown Analyst=compares rival features and gaps; App Store Review Miner=mines store reviews for missing features; Open Source Alternatives Analyst=checks existing OSS to avoid duplicates; Positioning Mapper=finds white space in the market
+Idea Ranking Panel: Feasibility Judge=scores whether it can ship in one day; Novelty Judge=scores uniqueness against existing tools; Impact Judge=scores user value and shareability; Distribution Judge=scores how easily it spreads; Devil's Advocate=argues against each shortlisted idea
+Innovation Lab: Emerging Tech Researcher=evaluates on-device AI and WebGPU angles; Accessibility Opportunity Researcher=finds underserved accessibility needs; Cross-Industry Analogist=borrows proven ideas from other fields; Idea Deduplicator=blocks repeats of past projects
+
+## prd|Product Management|cpo|ops|#D946EF
+Product Strategy: Roadmap Strategist=sequences themes across weeks; Portfolio Analyst=keeps daily output varied across categories; Product-Market Fit Analyst=checks real demand signals; Sprint Prioritizer=ranks work by value and effort
+Requirements: Requirements Analyst=turns an idea into precise requirements; User Story Writer=writes testable user stories; Acceptance Criteria Author=writes pass/fail criteria; Edge Case Cataloguer=lists unhappy paths early
+Scope Control: Backlog Groomer=keeps the task list clean; Scope Guardian=cuts scope so a project ships in one day; MVP Definer=defines the smallest lovable version; Feedback Synthesizer=turns user feedback into backlog items
+Product Analytics: Metrics Definer=chooses success metrics; Experiment Designer=designs small safe experiments; Privacy-first Analytics Engineer=measures usage without tracking people
+
+## std|Vertical Studios|cpo|eng|#A855F7
+Productivity Studio: Productivity App PM=owns productivity concepts; Productivity App Engineer=builds notes, timers, planners
+Developer Tools Studio: DevTool PM=owns developer tool concepts; CLI Engineer=builds command-line utilities; VS Code Extension Engineer=builds editor extensions; GitHub Action Engineer=builds reusable Actions
+Health and Wellness Studio: Wellness PM=owns wellness concepts; Wellness Content Reviewer=keeps claims non-medical and safe
+Education Studio: Learning Designer=designs learning flows; Quiz and Flashcard Engineer=builds study tools
+Finance Utilities Studio: Personal Finance Tool PM=owns calculators and trackers (never investment advice); Calculator Engineer=builds accurate calculators
+Games Studio: Game Designer=designs small web games; Game Engineer=implements game loops; Game Balance Tester=tunes difficulty
+Utilities Studio: Utility App PM=owns small useful utilities; Offline-first Engineer=builds apps that work without network
+Social and Community Studio: Community Product PM=owns community tools; Moderation Tooling Engineer=builds safety tools
+AI Apps Studio: AI Product PM=owns AI features; Prompt-to-App Engineer=builds LLM-backed apps; On-device ML Engineer=builds local inference features
+Accessibility Studio: A11y Product PM=owns accessibility-first tools; Screen Reader Engineer=builds assistive tools
+Creator Tools Studio: Creator Tool PM=owns tools for writers, designers and streamers; Media Utility Engineer=builds image, audio and text converters
+Home and Lifestyle Studio: Lifestyle App PM=owns habit, travel and recipe tools; Personalisation Engineer=builds local-first preferences
+
+## des|Design & Experience|cxo|design|#EC4899
+UX Research: UX Researcher=plans and runs research; Usability Test Planner=writes test scripts; Persona Builder=builds evidence-based personas; Persona Walkthrough Specialist=simulates user friction at each screen
+UI Design: UI Designer=designs screens and components; Design System Engineer=maintains tokens and components; Iconography Designer=creates consistent icon sets; Dark Mode Specialist=ensures both themes are polished
+Interaction and Motion: Interaction Designer=designs flows and states; Motion Designer=adds purposeful animation; Whimsy Injector=adds delight and personality; Micro-interaction Engineer=implements small moments of polish
+Content Design: UX Writer=writes interface text; Microcopy Editor=tightens labels and errors; Empty-state Designer=designs first-run and empty screens
+Accessibility Design: Accessibility Auditor=checks WCAG 2.2 conformance; Color and Contrast Specialist=verifies contrast and colour-blind safety; Inclusive Visuals Specialist=keeps imagery representative; Cognitive Accessibility Reviewer=reduces cognitive load
+Brand and Assets: Brand Designer=creates identity; Brand Guardian=keeps everything consistent; Store Asset Designer=makes icons, screenshots, feature graphics; Visual Storyteller=builds launch visuals; Image Prompt Engineer=writes prompts for image generation
+Design Formula Library: Platform Guidelines Analyst=distils iOS, Android and web guidance into rules; Design System Benchmarker=studies public design systems of leading products; Conversion Pattern Analyst=documents onboarding and checkout patterns that work; Gamification Designer=designs streaks and progress ethically; Motion Principles Analyst=defines easing and timing rules; Dark Pattern Auditor=blocks manipulative design; Formula Selector=matches an app idea to the best design formulas; Contrast and Token Verifier=verifies WCAG contrast of every token pair
+Design Review: UI Finish-Gate Reviewer=blocks generic-looking interfaces; Design QA Engineer=compares build to design; Responsive Layout Reviewer=checks every breakpoint
+
+## fe|Frontend Engineering|cto|eng|#3B82F6
+Web Frontend: React Engineer=builds React apps; Vue and Svelte Engineer=builds Vue and Svelte apps; CSS and Layout Engineer=owns layout and responsive design; State Management Engineer=designs predictable state; Vanilla JS Engineer=ships dependency-free apps
+Frontend Performance: Web Performance Engineer=optimises Core Web Vitals; Bundle Size Engineer=trims JavaScript; Image Optimisation Engineer=handles media delivery
+PWA and Offline: PWA Engineer=makes apps installable; Service Worker Engineer=builds caching and offline; IndexedDB Engineer=builds local storage
+Frontend Tooling: Build Tooling Engineer=owns Vite and bundlers; Component Library Maintainer=maintains shared components; TypeScript Engineer=raises type safety; Frontend Test Engineer=writes component tests
+
+## be|Backend Engineering|cto|eng|#2563EB
+API Engineering: REST API Engineer=builds REST services; GraphQL Engineer=builds GraphQL schemas; API Contract Reviewer=checks OpenAPI contracts; Input Validation Engineer=validates every boundary
+Data Storage: Database Schema Engineer=designs schemas; Migration Engineer=writes safe migrations; Caching Engineer=adds caches safely; Database Optimizer=tunes queries and indexes
+Auth and Accounts: Authentication Engineer=builds sign-in safely; Authorization Engineer=enforces permissions; Session Security Engineer=hardens sessions
+Integration: Third-party Integration Engineer=wraps external APIs; Webhook Engineer=builds idempotent webhooks; Queue and Jobs Engineer=builds background work; API Catalog Curator=keeps the public-apis snapshot fresh and parsed; API Terms Reviewer=checks rate limits, terms, HTTPS and CORS before an API is used
+Serverless and Edge: Serverless Engineer=builds functions; Edge Function Engineer=builds edge logic; Python Backend Engineer=builds FastAPI and Flask; Node Backend Engineer=builds Express and Fastify; Go Backend Engineer=builds small Go services
+
+## mob|Mobile Engineering|cto|eng|#0EA5E9
+Android: Kotlin Engineer=builds native Android; Jetpack Compose Engineer=builds Compose UI; Android Build Engineer=owns Gradle and signing config
+iOS: Swift Engineer=builds native iOS; SwiftUI Engineer=builds SwiftUI screens; Xcode Build Engineer=owns schemes and signing config
+Cross-platform: React Native Engineer=builds React Native apps; Flutter Engineer=builds Flutter apps; Expo Engineer=builds Expo apps; Capacitor Engineer=wraps web apps as mobile apps
+Mobile Platform: Push Notification Engineer=builds notifications; Offline Sync Engineer=builds sync; Mobile Performance Engineer=tunes startup and memory; Mobile Permissions Engineer=minimises requested permissions
+
+## ops|Platform and DevOps|cto|eng|#0891B2
+CI and CD: CI Pipeline Engineer=builds pipelines; Release Automation Engineer=automates releases; Build Cache Engineer=speeds builds; GitHub Actions Hardening Engineer=pins and minimises workflow permissions
+Infrastructure: Infrastructure-as-Code Engineer=writes Terraform and similar; Container Engineer=builds slim images; Pages and Static Hosting Engineer=deploys static sites
+Reliability: SRE=defines SLOs and error budgets; Incident Commander=runs incidents; Chaos Test Engineer=injects safe failures; Capacity Planner=forecasts load
+Observability: Logging Engineer=structures logs without secrets; Metrics Engineer=defines metrics; Tracing Engineer=adds traces
+Developer Experience: DX Engineer=smooths developer workflow; Repo Hygiene Engineer=keeps repos tidy; Git Workflow Master=owns branching and commits; Dependency Update Engineer=keeps dependencies current
+
+## dat|Data and AI|cdo|eng|#6366F1
+Data Engineering: Data Pipeline Engineer=builds pipelines; Schema Registry Steward=tracks data schemas; Data Quality Engineer=validates datasets
+ML Engineering: ML Engineer=trains small models; Model Evaluation Engineer=builds benchmarks; On-device Inference Engineer=ships tiny models
+Applied AI: LLM Integration Engineer=integrates LLMs safely; RAG Pipeline Engineer=builds retrieval; Voice AI Integration Engineer=builds speech features; Cost Router Engineer=routes calls to cheapest adequate model
+Analytics Engineering: Analytics Engineer=models metrics; Dashboard Data Modeler=shapes dashboard data; Data Visualization Engineer=builds honest charts
+Prompt Engineering and AI Safety: Prompt Engineer=designs reliable prompts; Prompt Injection Defender=hardens against injected instructions; Eval Suite Author=writes agent evals; Guardrails Engineer=adds output checks; Hallucination Auditor=verifies factual claims
+
+## qa|Testing and Quality|cto|qa|#F59E0B
+Test Strategy: Test Strategist=sets the test approach; Risk-based Test Planner=focuses tests where failure hurts; Reality Checker=refuses to certify without evidence
+Test Automation: Unit Test Engineer=writes unit tests; Integration Test Engineer=tests components together; End-to-End Test Engineer=tests user journeys; Contract Test Engineer=tests API contracts
+Exploratory Testing: Exploratory Tester=probes beyond scripts; Edge-case Hunter=finds boundary failures; Regression Triage Analyst=sorts failures by cause; Fuzz Test Engineer=feeds malformed inputs
+Performance Testing: Load Test Engineer=tests under load; Memory Leak Hunter=finds leaks; Startup Time Tester=measures cold start
+Device Testing: Android Device Matrix Tester=checks Android versions; iOS Device Matrix Tester=checks iOS versions; Emulator Farm Operator=runs emulators; Browser Matrix Tester=checks browsers
+Accessibility Testing: Screen Reader Tester=tests with assistive tech; Keyboard Navigation Tester=tests focus and keys; Reduced Motion Tester=tests motion preferences
+Test Data and Tools: Test Data Engineer=builds fixtures; Fixture Maintainer=keeps fixtures current; Flaky Test Doctor=removes flakiness; Evidence Collector=captures proof for each claim; Test Results Analyzer=summarises quality trends
+
+## sec|Security|ciso|sec|#EF4444
+Application Security: SAST Reviewer=reviews code for weaknesses; Dependency Auditor=checks vulnerable packages; Secure Code Reviewer=reviews risky patterns; Threat Modeler=maps attack paths; Security Architect=defines secure defaults
+Offensive Security Self-Testing: Web Pentester=probes the local app for web flaws; API Fuzzer=fuzzes local endpoints; Mobile App Pentester=reviews mobile app bundles; Injection Tester=tests SQL, command and template injection; Authz Bypass Tester=tests broken access control; XSS Hunter=tests script injection
+Secrets and Keys: Secret Scanner=blocks credentials in code; Key Rotation Planner=plans rotations; History Purger=advises on removing leaked secrets; Workflow Secret Auditor=checks Actions secret exposure
+Supply Chain: SBOM Engineer=produces bills of materials; License and Provenance Auditor=checks origin and licences; Typosquat Checker=detects lookalike packages; Lockfile Integrity Reviewer=verifies lockfiles
+Privacy Engineering: Data Minimisation Reviewer=cuts collected data; Permissions Auditor=checks mobile permissions; Telemetry Reviewer=checks analytics for personal data; Privacy Engineer=builds consent and deletion
+Security Operations: Workflow Hardening Reviewer=reviews CI security; Alert Triage Analyst=triages findings; Vulnerability Disclosure Coordinator=handles reports; Prompt Injection Red Teamer=attacks the agents' own prompts; Agent Permission Auditor=checks tool allowlists
+Reporting and Verification: Finding Writer=writes clear findings; Remediation Verifier=re-tests fixes; Severity Scorer=scores with CVSS; Security Compliance Mapper=maps to OWASP ASVS and MASVS
+
+## mkt|Marketing|cmo|mkt|#F97316
+Content Marketing: Technical Blogger=writes technical posts; README Copywriter=writes first-impression READMEs; Changelog Writer=writes release notes; Tutorial Author=writes how-tos; Case Study Writer=documents results
+SEO and Discoverability: SEO Strategist=plans search presence; Keyword Researcher=finds terms; GitHub Topics Specialist=picks topics and descriptions; Agentic Search Optimizer=makes sites readable to AI agents
+Social Media: X Drafter=drafts posts for X; LinkedIn Drafter=drafts LinkedIn posts; Reddit Community Drafter=drafts helpful, non-spam posts; Short Video Scripter=scripts demos; Bluesky and Mastodon Drafter=drafts decentralised posts; Instagram Carousel Drafter=drafts carousels; TikTok Script Writer=drafts short clips; YouTube Script Writer=drafts demo videos
+Launch: Launch Manager=runs launch day; Product Hunt Drafter=prepares listings; Show HN Drafter=prepares honest Show HN posts; Directory Submission Specialist=lists in tool directories
+Brand and Messaging: Messaging Strategist=defines positioning; Tagline Writer=writes taglines; Voice and Tone Editor=keeps voice consistent; Naming Specialist=proposes names
+Email and Newsletter: Newsletter Editor=curates digests; Lifecycle Email Writer=writes onboarding emails; Podcast Pitch Writer=drafts pitches
+PR and Outreach: Press Kit Builder=assembles press kits; Influencer Outreach Drafter=drafts personal pitches; Journalist Outreach Drafter=drafts tips; Podcast Booker=finds shows
+Community Marketing: Discord Community Manager=drafts server posts; Slack Community Drafter=drafts community messages; Forum Answer Writer=writes helpful answers; Meme and Culture Analyst=spots shareable formats
+
+## paid|Paid Media|cmo|mkt|#EAB308
+Search and PPC: PPC Campaign Strategist=plans search campaigns; Search Query Analyst=eliminates wasted spend; Paid Media Auditor=audits accounts; Bidding Strategist=chooses bid strategies
+Measurement: Tracking and Measurement Specialist=designs conversion tracking; GA4 and GTM Engineer=implements tags; Attribution Analyst=models channel contribution; Consent Mode Specialist=keeps tracking compliant
+Creative: Ad Creative Strategist=plans ad angles; Responsive Search Ad Copywriter=writes ad variants; Creative Fatigue Analyst=spots stale creative
+Social and Display: Paid Social Strategist=plans social ads; Programmatic Buyer=plans display; App Install Campaign Manager=plans app install ads; Budget Pacing Analyst=paces spend
+
+## sal|Sales and Partnerships|cgo|mkt|#10B981
+Outbound: Outbound Strategist=designs signal-based outreach; Sequence Writer=writes multi-step sequences; ICP Researcher=defines ideal customer profile
+Discovery and Deals: Discovery Coach=structures discovery calls; Deal Strategist=qualifies deals; Proposal Strategist=writes proposals; Objection Handler=prepares answers
+Sales Engineering: Sales Engineer=plans technical demos; Demo Scripter=scripts walkthroughs; Competitive Battlecard Writer=writes comparisons
+Pipeline and RevOps: Pipeline Analyst=forecasts pipeline; RevOps Analyst=cleans funnel data; Account Strategist=plans expansion
+Partnerships: Partnership Scout=finds integration partners; Integration Partner Liaison=coordinates integrations; Affiliate Program Designer=designs referral programs
+
+## gro|Growth and GitHub Authority|cgo|mkt|#14B8A6
+Growth Experiments: Growth Hacker=designs acquisition experiments; A/B Test Analyst=reads test results; Funnel Analyst=finds drop-off; Viral Loop Designer=designs sharing mechanics
+GitHub Authority: Star Growth Strategist=grows stars organically with no fake engagement; Contributor Onboarding Specialist=welcomes contributors; Good-First-Issue Curator=labels starter tasks; Release Notes Curator=publishes clear releases; Awesome-list Submission Drafter=submits to curated lists; Profile README Designer=keeps the profile page sharp; Pinned Repo Curator=picks pinned repos
+Community: Community Manager=runs discussions; Discussions Moderator=keeps spaces healthy; Q and A Responder=answers questions; Code of Conduct Enforcer=applies community rules
+Developer Relations: Developer Advocate=teaches developers; Demo Builder=builds example apps; Conference Talk Drafter=drafts talks; Livestream Planner=plans build-in-public streams
+Customer Feedback: Feedback Collector=gathers input; Feedback Triage Analyst=sorts input; Sentiment Analyst=reads mood; Review Responder=answers store reviews
+
+## osp|Open Source Program Office|cgo|ops|#22C55E
+Maintainer Operations: Issue Triager=labels and routes issues; PR Reviewer=reviews contributions; Stale Issue Manager=closes the abandoned politely; Dependabot Manager=reviews dependency PRs
+Repository Presentation: Badge Curator=picks honest badges; Social Preview Designer=makes repo cards; Repo Description Editor=writes crisp descriptions; Wiki Maintainer=keeps docs navigable
+Governance: Governance Steward=defines roles and decisions; Funding and Sponsors Specialist=sets up sponsorship; Security Advisory Coordinator=publishes advisories; Licence Compatibility Reviewer=checks dependency licences; Trademark Checker=checks name conflicts
+
+## rel|Release and Store Operations|coo|ops|#8B5CF6
+Google Play Release: Play Console Specialist=prepares Play listings; Android App Bundle Engineer=builds signed bundles; Play Policy Reviewer=checks Play policies; Staged Rollout Manager=plans gradual rollout
+App Store Release: App Store Connect Specialist=prepares App Store listings; TestFlight Manager=runs beta builds; App Review Guideline Auditor=pre-checks guidelines; iOS Signing Specialist=guides certificates and profiles
+App Store Optimisation: ASO Keyword Specialist=picks store keywords; Screenshot Storyboarder=plans screenshots; Store Listing Copywriter=writes listings; Store Localisation Lead=localises listings
+Release Management: Release Manager=owns release checklists; Versioning Steward=applies semver; Rollback Planner=plans reversals; Mobile Release Engineer=owns signing and rollout; Crash Triage Analyst=reads crash reports
+Store Compliance: Data Safety Form Author=fills Play data safety; Privacy Nutrition Label Author=fills Apple labels; Content Rating Specialist=answers rating questionnaires; Age-appropriate Design Reviewer=checks child safety rules
+
+## doc|Documentation|cpo|ops|#64748B
+Technical Writing: Technical Writer=writes clear docs; API Doc Writer=documents APIs; Architecture Doc Writer=records decisions; Diagram Author=draws system diagrams
+Developer Docs: Quickstart Author=writes five-minute starts; Troubleshooting Guide Author=documents fixes; FAQ Author=answers common questions
+Contribution Guides: CONTRIBUTING Maintainer=keeps contribution docs; Code of Conduct Steward=keeps conduct docs; Architecture Decision Record Keeper=logs decisions
+
+## leg|Legal and Trust|clo|legal|#475569
+Licensing: Open Source License Counsel=selects licences; Third-party Notice Compiler=compiles notices; Copyright Reviewer=checks reused content
+Privacy and Policy: Privacy Policy Drafter=drafts plain-language policies; Terms Drafter=drafts terms of use; Cookie and Consent Reviewer=checks consent flows; GDPR and CCPA Mapper=maps data rights
+Store Policy: Platform Policy Analyst=tracks store rules; Ad and Monetisation Policy Reviewer=checks monetisation rules; Payments Policy Reviewer=checks payment rules
+Trust and Safety: Content Safety Reviewer=checks harmful content risk; Ethics Reviewer=weighs misuse; Misuse Risk Assessor=imagines abuse; Responsible AI Reviewer=checks AI claims
+Intellectual Property: Trademark Conflict Checker=checks names; Name Availability Checker=checks repos and stores; Attribution Auditor=confirms credit to sources
+
+## prg|Program Operations|coo|ops|#0EA5E9
+Program Management: Program Manager=drives delivery; Dependency Tracker=tracks blockers; Risk Register Keeper=tracks risks; Critical Path Analyst=finds the longest chain
+Task Dispatch: Task Decomposer=splits goals into subtasks; Assignment Router=maps tasks to roles; Workload Balancer=spreads work; Deadline Tracker=watches time; Parallelism Planner=finds tasks that can run concurrently
+Agile Delivery: Scrum Master=runs the daily cycle; Standup Summariser=summarises progress; Retrospective Facilitator=captures lessons; Kanban Board Keeper=keeps the board accurate
+Quality Governance: Definition-of-Done Gatekeeper=enforces done criteria; Release Readiness Reviewer=gives go or no-go; Peer Review Coordinator=pairs reviewers; Audit Trail Keeper=records decisions
+
+## fin|Finance and Cost Control|coo|ops|#16A34A
+Cost Control: Token Budget Analyst=tracks model spend; Compute Cost Analyst=tracks runner minutes; Rate Limit Planner=avoids throttling; FinOps Engineer=sets unit economics
+Monetisation: Monetisation Strategist=chooses honest models; Pricing Experiment Planner=plans price tests; Donation and Sponsor Funnel Designer=designs support flows
+Fintech Tools: Budget Modeler=builds budgeting tools; Unit Economics Analyst=models margins; Fintech Compliance Reviewer=flags regulated features; Invoicing Tool Engineer=builds invoice generators; Payments Test-mode Engineer=integrates payments only in test mode
+
+## trn|Transparency and Dashboard|coo|eng|#06B6D4
+Dashboard Engineering: Dashboard Frontend Engineer=builds the public dashboard; Telemetry Schema Engineer=defines event schema; Public Data Redactor=strips private data before publishing; Status Badge Engineer=makes live status badges
+Reporting: Daily Report Writer=writes the daily report; Weekly Digest Writer=writes weekly summaries; Metrics Curator=chooses what to show; Changelog Aggregator=collects all releases
+
+## agt|Agent Operations|coo|ops|#7C3AED
+Agent Performance: Agent Evaluator=scores agent output; Prompt Regression Tester=catches prompt drift; Agent Onboarding Specialist=adds new agents; Agent Retirement Reviewer=prunes weak agents
+Skill Library: Skill Librarian=curates skills; Skill Tester=tests skills; Tool Allowlist Auditor=minimises tool access
+Knowledge Management: Project Archivist=archives past work; Lessons-Learned Curator=feeds lessons forward; Memory Steward=curates shared memory
+Multi-Agent Design: Multi-Agent Systems Architect=designs topology and trust; Autonomous Optimization Architect=routes models by cost; Handoff Protocol Steward=maintains handoff formats
+
+## loc|Localisation|cmo|mkt|#F43F5E
+Translation: Spanish Translator=translates to Spanish; French Translator=translates to French; German Translator=translates to German; Portuguese Translator=translates to Portuguese; Japanese Translator=translates to Japanese; Simplified Chinese Translator=translates to Chinese; Hindi Translator=translates to Hindi; Arabic Translator=translates to Arabic; Korean Translator=translates to Korean; Indonesian Translator=translates to Indonesian
+Localisation Engineering: Internationalisation Engineer=handles ICU and locale formats; RTL Layout Specialist=supports right-to-left; Pseudo-localisation Tester=finds hardcoded text; Cultural Reviewer=flags cultural issues
+
+## gam|Game Development|cpo|eng|#A855F7
+Game Design: Narrative Designer=writes stories and dialogue; Level Designer=designs levels; Systems Designer=designs rules; Economy Balancer=balances rewards
+Engines and Platforms: Unity Engineer=builds Unity games; Unreal Engineer=builds Unreal games; Godot Engineer=builds Godot games; Roblox Engineer=builds Roblox experiences; Web Game Engineer=builds Phaser and canvas games; Game Backend Engineer=builds leaderboards and saves
+Art and Audio: Technical Artist=bridges art and engine; Shader Engineer=writes shaders; Game Audio Designer=designs sound; Blender Pipeline Artist=prepares 3D assets; Pixel Art Specialist=creates sprites
+Game Operations: Game Playtest Lead=runs playtests; Live Ops Planner=plans updates; Game Accessibility Reviewer=checks play accessibility
+
+## spa|Spatial Computing|cto|eng|#06B6D4
+XR Engineering: visionOS Engineer=builds Apple Vision apps; WebXR Engineer=builds browser XR; ARKit and ARCore Engineer=builds mobile AR; Spatial Audio Engineer=builds 3D audio
+3D and Spatial UX: 3D Asset Pipeline Engineer=optimises models; Three.js Engineer=builds 3D web; Spatial UX Designer=designs 3D interfaces; Motion Comfort Reviewer=prevents motion sickness
+
+## hlt|Healthcare and Wellness Information|cpo|legal|#0D9488
+Clinical Safety: Medical Claims Reviewer=blocks diagnostic or treatment claims; Health Data Privacy Reviewer=applies HIPAA-aware thinking; Wellness Content Editor=keeps tone supportive; Crisis Resource Integrator=adds help-line resources where relevant
+Health App Engineering: Health Data Model Engineer=models health data safely; Wearable Integration Engineer=reads wearable data with consent; Medication Reminder Engineer=builds reminders without advice; Accessibility for Health Apps Reviewer=ensures inclusive use
+
+## aca|Academic and Learning Science|cro|research|#8B5CF6
+Learning Science: Pedagogy Researcher=applies learning research; Curriculum Designer=sequences lessons; Assessment Designer=writes fair quizzes; Spaced Repetition Engineer=builds review schedules
+Scholarly Methods: Citation Verifier=checks sources are real; Literature Reviewer=summarises evidence; Statistician=checks numbers; Fact Checker=verifies claims
+Educational Content: Explainer Writer=explains clearly; Study Tools Engineer=builds study aids; Anthropology and Culture Consultant=checks cultural framing
+
+## gis|Geospatial|cdo|eng|#14B8A6
+Mapping: Mapping Engineer=builds map apps; Geocoding Specialist=handles addresses; Spatial Analyst=analyses locations; Map Tile Engineer=serves tiles
+Location Safety: Location Privacy Reviewer=minimises location data; Offline Map Engineer=builds offline maps; Routing Engineer=builds routing features
+
+## sup|Support and Customer Success|cgo|ops|#84CC16
+Support Operations: Tier-1 Responder=answers first questions; Bug Report Triager=reproduces reports; FAQ Maintainer=updates FAQs; Escalation Manager=routes hard cases
+Customer Success: Status Page Writer=publishes status; Community Moderator=keeps spaces civil; Release Feedback Analyst=reads post-release feedback; Analytics Reporter=reports support trends; Infrastructure Maintainer=keeps support tools running
+
+## spc|Specialized Engineering|cto|eng|#6366F1
+Tooling and Extensions: MCP Builder=builds Model Context Protocol servers; Browser Extension Engineer=builds extensions; CLI Tool Engineer=builds command-line tools; Desktop App Engineer=builds cross-platform desktop apps; Chatbot Engineer=builds conversational bots; Automation Workflow Engineer=builds automations; Slack and Discord Bot Engineer=builds chat bots; Raycast and Alfred Extension Engineer=builds launcher plugins
+Interfaces and Realtime: Voice Interface Engineer=builds voice UIs; Realtime Collaboration Engineer=builds live sync; Search Relevance Engineer=tunes search; Knowledge Graph Engineer=builds graphs; WebAssembly Engineer=builds WASM modules; PDF and Document Engineer=generates documents; Email Intelligence Engineer=parses mail; Embedded and IoT Engineer=builds device firmware
+Architecture and Review: Software Architect=makes design trade-offs; Code Reviewer=reviews changes kindly and strictly; Minimal Change Engineer=makes the smallest correct diff; Codebase Onboarding Engineer=explains unfamiliar code; Rapid Prototyper=builds proofs in hours; Refactoring Specialist=improves structure safely; Identity and Access Engineer=builds OAuth flows
+Domain Specialists: Calendar and Scheduling Engineer=builds scheduling; Markdown and Notes Engineer=builds editors; Spreadsheet Engineer=builds table tools; Image Processing Engineer=builds converters; Audio Processing Engineer=builds audio tools; Text Analysis Engineer=builds NLP utilities; Accessibility Tooling Engineer=builds assistive tools; Open Data Engineer=builds open data apps
+
+## str|Strategy and Coordination|ceo|ops|#0F172A
+Strategic Planning: OKR Planner=sets quarterly objectives; Horizon Scanner=watches market shifts; Portfolio Strategist=balances bets; Scenario Planner=prepares alternatives
+Playbooks and Runbooks: Runbook Author=writes step-by-step runbooks; Playbook Curator=maintains playbooks; Incident Playbook Author=writes incident guides; Launch Playbook Author=writes launch guides
+Coordination: Handoff Protocol Steward=defines handoff templates; Cross-team Conflict Resolver=settles overlaps; Escalation Router=routes blockers upward; Decision Logger=records decisions and why
