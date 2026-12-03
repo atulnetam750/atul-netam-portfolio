@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-03T03:37:18Z",
+  "updated_at": "2026-12-03T04:22:05Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68436,
+    "total_views": 68437,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 82,
@@ -43,7 +43,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "b21d669b97f4",
+        "hash": "97ebb893b7eb",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -60,7 +60,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-03T03:37:05.344750+00:00",
+      "timestamp": "2026-12-03T04:21:43.647847+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -81,7 +81,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13043,
+      "views": 13044,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
