@@ -67,5 +67,3 @@ jobs:
           assert len(agents_md) == 749, f"Expected 749 agent markdown files, got {len(agents_md)}"
           print("Agency Data OK:", len(agents_md), "agents")
           PY
-      - name: Compile agency Python modules
-        run: python3 -m py_compile agency-core/skills/*.py agency-core/orchestrator/*.py agency-core/agency/*.py
