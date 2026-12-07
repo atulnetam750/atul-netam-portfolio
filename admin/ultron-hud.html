@@ -478,6 +478,7 @@
         <p id="agency-sync-meta">Loading 749 Agents, 2,071 Skills, 132 Security Rules, 2,425 Public APIs &amp; Failover Orchestrator...</p>
       </div>
       <div class="root-actions">
+        <button type="button" class="ag-btn" onclick="exportForgedAIsJson()">📦 EXPORT FORGED AIs</button>
         <button type="button" class="ag-btn" onclick="reloadAgencyMatrix()">🔄 REFRESH AGENCY DATA</button>
       </div>
     </div>
@@ -956,7 +957,9 @@
       tab: "agents",
       limit: 48,
       loaded: {},
-      rawPrompt: ""
+      rawPrompt: "",
+      debounceTimer: null,
+      forceReload: false
     };
 
     function safeUrl(raw) {
@@ -969,8 +972,9 @@
     }
 
     async function fetchAgencyJson(relPath) {
-      if (AG.loaded[relPath]) return AG.loaded[relPath];
-      const data = await fetchJsonQuick(`../agency-core/${relPath}?t=${Date.now()}`, 12000);
+      if (AG.loaded[relPath] && !AG.forceReload) return AG.loaded[relPath];
+      const bust = AG.forceReload ? `t=${Date.now()}` : "v=11";
+      const data = await fetchJsonQuick(`../agency-core/${relPath}?${bust}`, 12000);
       AG.loaded[relPath] = data;
       return data;
     }
@@ -987,6 +991,7 @@
           fetchAgencyJson("data/orchestrator-meta.json"),
           fetchAgencyJson("data/security-rules.json")
         ]);
+        AG.forceReload = false;
         const activeProv = providers?.active ? providers.active.toUpperCase() : "AUTO";
         const elProv = document.getElementById("kpi-provider-active");
         if (elProv) elProv.textContent = activeProv;
@@ -994,18 +999,56 @@
         if (metaEl) {
           metaEl.textContent = `Source: ArjunKheni/autonomous-software-agency | ${org.total_agents} Agents • ${Object.keys(org.divisions || {}).length} Divisions • ${sec.total_rules} Security Rules • Active Provider: ${activeProv} (${state.stage || "ready"})`;
         }
+        bindAgencyDelegation();
         populateAgencyFilter();
         renderAgencyTab();
         logRoot("AGENCY MATRIX", `${org.total_agents} Agents, ${sec.total_rules} Security Rules और Failover Orchestrator डेटा लोड हो गया।`, "#00f0ff");
       } catch (err) {
+        AG.forceReload = false;
         const metaEl = document.getElementById("agency-sync-meta");
         if (metaEl) metaEl.textContent = "Agency Data Load Error: " + (err?.message || "Offline");
       }
     }
 
+    function bindAgencyDelegation() {
+      const listEl = document.getElementById("agency-list");
+      if (!listEl || listEl.dataset.delegated) return;
+      listEl.dataset.delegated = "1";
+      listEl.addEventListener("click", (e) => {
+        const promptBtn = e.target.closest("[data-open-prompt]");
+        if (promptBtn) {
+          openAgentPrompt(promptBtn.dataset.openPrompt);
+          return;
+        }
+        const assignBtn = e.target.closest("[data-assign-agent]");
+        if (assignBtn) {
+          triggerAI("JARVIS", `Dispatched task to ${assignBtn.dataset.assignAgent} (${assignBtn.dataset.assignTeam || "Agency"})`);
+        }
+      });
+    }
+
     async function reloadAgencyMatrix() {
       AG.loaded = {};
+      AG.forceReload = true;
       await initAgencyMatrix();
+    }
+
+    function exportForgedAIsJson() {
+      const forged = getForgedNodes();
+      if (!forged.length) {
+        logRoot("J.A.R.V.I.S.", "अभी कोई नया Self-Forged AI सेव नहीं है। पहले '🧬 + CREATE AI' से बनाएं।", "#ffaa00");
+        return;
+      }
+      const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), count: forged.length, agents: forged }, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "jarvis-forged-ais.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      logRoot("J.A.R.V.I.S.", `${forged.length} Self-Forged AI कॉन्फ़िगरेशन JSON के रूप में एक्सपोर्ट किए गए।`, "#25D366");
     }
 
     function switchAgencyTab(tab, btn) {
@@ -1019,8 +1062,11 @@
     }
 
     function onAgencyFilterChange() {
-      AG.limit = 48;
-      renderAgencyTab();
+      clearTimeout(AG.debounceTimer);
+      AG.debounceTimer = setTimeout(() => {
+        AG.limit = 48;
+        renderAgencyTab();
+      }, 150);
     }
 
     function showMoreAgency() {
@@ -1121,8 +1167,8 @@
                 <div class="ag-desc" style="margin-top:4px;color:#38bdf8;">Tools: ${esc(a.tools || "Read")}</div>
               </div>
               <div class="ag-row" style="margin-top:6px;">
-                <button type="button" class="ag-btn" onclick="openAgentPrompt('${esc(a.id)}')">📄 VIEW .MD PROMPT</button>
-                <button type="button" class="ag-btn" onclick="triggerAI('JARVIS', 'Dispatched task to ${esc(a.id)} (${esc(a.team)})')">⚡ ASSIGN</button>
+                <button type="button" class="ag-btn" data-open-prompt="${esc(a.id)}">📄 VIEW .MD PROMPT</button>
+                <button type="button" class="ag-btn" data-assign-agent="${esc(a.id)}" data-assign-team="${esc(a.team)}">⚡ ASSIGN</button>
               </div>
             </div>`;
         }).join("") || '<div class="ag-item"><div class="ag-desc">No matching agents found.</div></div>';

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atul-portfolio-v10';
+const CACHE_NAME = 'atul-portfolio-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
