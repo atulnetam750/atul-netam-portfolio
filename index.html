@@ -927,112 +927,9 @@
       #backToTop { bottom: 16px; left: 12px; width: 38px; height: 38px; }
       #toast { left: 12px; right: 12px; bottom: 20px; text-align: center; }
     }
-    /* Explore Abujhmad Complete Data Module */
-    .explore-abujhmad-box {
-      background: linear-gradient(145deg, rgba(6, 26, 20, 0.92) 0%, rgba(12, 16, 24, 0.97) 100%);
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      border-radius: var(--r-lg);
-      padding: 20px;
-      margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
-    }
-    .explore-quote-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7; font-size: 0.7rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .ea-about-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0;
-    }
-    .ea-card {
-      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--r-md); padding: 12px; transition: var(--ease);
-    }
-    .ea-card:hover { border-color: rgba(16, 185, 129, 0.45); transform: translateY(-2px); }
-    .ea-card h3 { font-size: 0.84rem; font-weight: 800; color: #34d399; margin-bottom: 4px; }
-    .ea-card p { font-size: 0.72rem; color: #d1d5db; line-height: 1.48; }
-    .ea-quote-bar {
-      background: rgba(16, 185, 129, 0.08); border-left: 3px solid #10b981;
-      padding: 10px 14px; border-radius: 0 var(--r-sm) var(--r-sm) 0;
-      font-size: 0.78rem; font-style: italic; color: #a7f3d0; margin: 12px 0;
-    }
-    .explore-dest-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0;
-    }
-    .explore-dest-card {
-      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: inherit;
-      display: flex; flex-direction: column; justify-content: space-between; transition: var(--ease);
-    }
-    .explore-dest-card:hover {
-      border-color: #10b981; transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(16, 185, 129, 0.16);
-    }
-    .explore-dest-thumb { height: 146px; background: #0a1412; overflow: hidden; position: relative; }
-    .explore-dest-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .explore-dest-card:hover .explore-dest-thumb img { transform: scale(1.06); }
-    .explore-dest-body { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .explore-dest-title { font-size: 0.88rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .explore-dest-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 6px; }
-    .explore-dest-quote { font-size: 0.67rem; font-style: italic; color: #6ee7b7; }
-    .ea-focus-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0;
-    }
-    .ea-focus-item {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--r-sm); padding: 9px 11px; font-size: 0.72rem; color: #d1d5db; line-height: 1.4;
-    }
-    .ea-focus-item strong { color: #34d399; display: block; margin-bottom: 2px; }
-    .explore-foot-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.09); font-size: 0.74rem;
-    }
-    .ea-live-wrap {
-      margin: 14px 0 12px; padding-top: 14px; border-top: 1px solid rgba(16, 185, 129, 0.22);
-    }
-    .ea-live-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
-    }
-    .ea-posts-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;
-    }
-    .ea-post-card {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: var(--r-md); padding: 12px; text-decoration: none; color: inherit;
-      display: flex; flex-direction: column; justify-content: space-between; transition: var(--ease);
-    }
-    .ea-post-card:hover { border-color: #10b981; transform: translateY(-2px); background: rgba(16,185,129,0.08); }
-    .ea-post-thumb {
-      width: 100%; height: 120px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #0a1412;
-    }
-    .ea-post-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     @media (max-width: 640px) {
       .bottom-utility-dock { padding: 12px; }
       footer { padding-bottom: 58px; }
-    }
-    .ea-post-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; font-size: 0.65rem; }
-    .ea-post-tag { background: rgba(16,185,129,0.18); color: #6ee7b7; padding: 2px 7px; border-radius: 10px; font-weight: 700; }
-    .ea-post-title { font-size: 0.84rem; font-weight: 800; color: #fff; line-height: 1.35; margin-bottom: 5px; }
-    .ea-post-exc { font-size: 0.71rem; color: var(--text-muted); line-height: 1.42; margin-bottom: 8px; }
-    .ea-media-strip {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px;
-    }
-    .ea-media-item {
-      aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12);
-      background: #091310; display: block; transition: var(--ease); position: relative;
-    }
-    .ea-media-item:hover { border-color: #34d399; transform: scale(1.03); }
-    .ea-media-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    @media (max-width: 1024px) {
-      .ea-about-grid, .explore-dest-grid, .ea-posts-grid { grid-template-columns: repeat(2, 1fr); }
-      .ea-media-strip { grid-template-columns: repeat(3, 1fr); }
-      .ea-focus-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .ea-about-grid, .explore-dest-grid, .ea-focus-grid, .ea-posts-grid { grid-template-columns: 1fr; }
-      .ea-media-strip { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -1074,7 +971,6 @@
       <ul class="nav-menu">
         <li><a href="#videos">वीडियो (<span id="navVidCount">23</span>)</a></li>
         <li><a href="#ibc-portal">IBC24 न्यूज़</a></li>
-        <li><a href="#explore-abujhmad">🌿 Abujhmad</a></li>
         <li><a href="#cmd-social-box">सोशल मीडिया</a></li>
         <li><a href="#my-details">संपर्क</a></li>
       </ul>
@@ -1220,144 +1116,6 @@
       </div>
       <div class="ibc-news-grid" id="ibcNewsGrid"></div>
       <div class="news-more-wrap" id="ibcNewsMoreWrap"></div>
-    </section>
-
-    <!-- FEATURED REGIONAL PORTAL: EXPLORE ABUJHMAD -->
-    <section class="explore-abujhmad-box fx-reveal" id="explore-abujhmad">
-      <div class="section-head" style="border-color:rgba(16,185,129,0.28)">
-        <h2 class="sec-title">EXPLORE ABUJHMAD — Discover the Untold Beauty of Bastar</h2>
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="sec-action" style="color:#34d399">exploreabujhmad.in खोलें ↗</a>
-      </div>
-      <div class="explore-quote-pill">🌿 Nature &amp; Travel Platform • Narayanpur, Bastar</div>
-      <p style="font-size:0.8rem;color:#d1d5db;line-height:1.58;max-width:980px;">
-        Explore Abujhmad is a nature and travel platform dedicated to showcasing the breathtaking landscapes, lush green forests, beautiful waterfalls and hidden natural wonders of Abujhmad and the Bastar region of Chhattisgarh. Through photography, travel experiences and destination guides, we bring you closer to the unexplored beauty of this incredible region.
-      </p>
-
-      <!-- 1. Our Story, Vision, Mission & Why (Dynamic Control Center Rendered) -->
-      <div class="ea-about-grid" id="eaAboutGrid">
-        <div class="ea-card glow-card">
-          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Identity</div>
-          <h3>📖 Our Story</h3>
-          <p>Showcasing the natural beauty, hidden destinations, culture and unique identity of Abujhmad and the Bastar region of Chhattisgarh through authentic stories and experiences.</p>
-        </div>
-        <div class="ea-card glow-card">
-          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Future</div>
-          <h3>🔭 Our Vision</h3>
-          <p>To be a trusted platform for discovering the natural beauty, rich heritage and hidden destinations of Abujhmad and Bastar while inspiring nature appreciation.</p>
-        </div>
-        <div class="ea-card glow-card">
-          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Purpose</div>
-          <h3>🎯 Our Mission</h3>
-          <p>Bringing the beauty of Abujhmad and Bastar closer to the world through meaningful travel information, nature stories and cultural insights.</p>
-        </div>
-        <div class="ea-card glow-card">
-          <div style="font-size:0.64rem;font-weight:800;text-transform:uppercase;color:#6ee7b7;margin-bottom:3px;">Highlights</div>
-          <h3>✨ Why Explore Abujhmad?</h3>
-          <p>Bringing together useful travel guides and inspiring visual stories of Abujhmad’s lush forests, scenic landscapes and unexplored destinations.</p>
-        </div>
-      </div>
-
-      <blockquote class="ea-quote-bar">
-        “Where Nature Speaks Through Its Beauty.” — “The beauty of Abujhmad is waiting to be discovered.”
-      </blockquote>
-
-      <!-- 2. Featured Destinations & Categories (Dynamic Control Center + Real Photos) -->
-      <div class="explore-dest-grid" id="eaDestGrid">
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_4349 / dsc05534">
-          <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-rotated-1-edited-1-768x538.jpg" alt="Waterfalls &amp; Rivers - Bastar Abujhmad" loading="lazy"/>
-          </div>
-          <div class="explore-dest-body">
-            <div>
-              <div class="explore-dest-title">💧 Waterfalls &amp; Rivers</div>
-              <div class="explore-dest-desc">Discover beautiful waterfalls, flowing rivers and peaceful natural surroundings of Abujhmad and Bastar.</div>
-            </div>
-            <div class="explore-dest-quote">“Where water flows, nature tells its most beautiful story.”</div>
-          </div>
-        </a>
-
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_0185 / img_0044">
-          <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_0185-rotated-1-edited-768x538.jpg" alt="Forests &amp; Green Landscapes - Abujhmad" loading="lazy"/>
-          </div>
-          <div class="explore-dest-body">
-            <div>
-              <div class="explore-dest-title">🌲 Forests &amp; Green Landscapes</div>
-              <div class="explore-dest-desc">Explore lush green forests, dense woodlands and breathtaking landscapes captured through our lens.</div>
-            </div>
-            <div class="explore-dest-quote">“Into the wild, where every path leads to beauty.”</div>
-          </div>
-        </a>
-
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="img_4248 / dsc05527">
-          <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4248-rotated-2-edited-768x538.jpg" alt="Hills &amp; Scenic Views - Abujhmad" loading="lazy"/>
-          </div>
-          <div class="explore-dest-body">
-            <div>
-              <div class="explore-dest-title">⛰️ Hills &amp; Scenic Views</div>
-              <div class="explore-dest-desc">Discover scenic hills, peaceful valleys and untouched natural views across Abujhmad &amp; Bastar.</div>
-            </div>
-            <div class="explore-dest-quote">“Beyond the hills, a new world of beauty awaits.”</div>
-          </div>
-        </a>
-
-        <a href="https://exploreabujhmad.in/projects/" target="_blank" rel="noopener noreferrer" class="explore-dest-card glow-card" data-image-ref="screenshot_20261124">
-          <div class="explore-dest-thumb">
-            <img src="https://exploreabujhmad.in/wp-content/uploads/2026/11/Screenshot_20261124_225114-2-edited-3-768x539.jpeg" alt="Travel Stories &amp; Discoveries - Abujhmad" loading="lazy"/>
-          </div>
-          <div class="explore-dest-body">
-            <div>
-              <div class="explore-dest-title">🧭 Travel Stories &amp; Discoveries</div>
-              <div class="explore-dest-desc">Explore journeys, travel diaries, field photographs and stories from hidden destinations of Bastar.</div>
-            </div>
-            <div class="explore-dest-quote">“Every journey begins with curiosity and ends with a story.”</div>
-          </div>
-        </a>
-      </div>
-
-      <!-- 3. Real-Time Auto-Updated Uploads from exploreabujhmad.in (Posts, Travel Guides & New Photos) -->
-      <div class="ea-live-wrap">
-        <div class="ea-live-head">
-          <div>
-            <span style="font-size:0.86rem;font-weight:800;color:#fff;">📡 exploreabujhmad.in — लाइव नए अपलोड्स (Auto-Synced)</span>
-            <div id="eaSyncStatus" style="font-size:0.71rem;color:#6ee7b7;font-weight:600;margin-top:2px;">🔄 exploreabujhmad.in से नई पोस्ट व फ़ोटो सिंक हो रही हैं...</div>
-          </div>
-          <button type="button" onclick="loadExploreAbujhmadLive(true)" class="add-proj-btn" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">
-            🔄 अभी सिंक करें
-          </button>
-        </div>
-        <div id="eaLivePostsGrid" class="ea-posts-grid"></div>
-        <div style="font-size:0.75rem;font-weight:700;color:#d1d5db;margin-top:4px;">📸 हाल ही में अपलोड की गई नई फ़ोटोज़ (Auto-Gallery):</div>
-        <div id="eaLiveMediaGrid" class="ea-media-strip"></div>
-      </div>
-
-      <!-- 4. What We Explore (Focus Areas) -->
-      <div class="ea-focus-grid">
-        <div class="ea-focus-item">
-          <strong>🌿 Nature &amp; Wildlife</strong>
-          Untouched biodiversity and dense forest ecosystems of Bastar.
-        </div>
-        <div class="ea-focus-item">
-          <strong>🌊 Waterfalls &amp; Destinations</strong>
-          Hidden cascades, rivers, and scenic valleys across Abujhmad.
-        </div>
-        <div class="ea-focus-item">
-          <strong>📸 Travel &amp; Exploration</strong>
-          Travel Diaries, Destination Guides, and visual storytelling.
-        </div>
-      </div>
-
-      <!-- 4. Official Contact & CTA -->
-      <div class="explore-foot-bar">
-        <div style="color:var(--text-muted);display:flex;flex-wrap:wrap;gap:12px;">
-          <span>📍 Narayanpur, Chhattisgarh, India</span>
-          <a href="mailto:contact@exploreabujhmad.in" style="color:#6ee7b7;text-decoration:none;font-weight:600">✉️ contact@exploreabujhmad.in</a>
-        </div>
-        <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer" class="c-btn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;">
-          🌿 Explore Now (exploreabujhmad.in) ↗
-        </a>
-      </div>
     </section>
 
     <!-- PERSONAL & CONTACT COMMAND CENTER -->
@@ -1585,14 +1343,13 @@
       <div class="site-footer-grid">
         <div class="site-footer-col">
           <h4>IBC24 बस्तर न्यूज़ नेटवर्क &amp; मीडिया पोर्टल</h4>
-          <p>नारायणपुर और अबूझमाड़ क्षेत्र से विश्वसनीय ग्राउंड रिपोर्टिंग, डिजिटल पर्यटन (Explore Abujhmad) और स्वचालित न्यूज़ ब्रॉडकास्ट वेबसाइट — अतुल नेताम द्वारा संचालित।</p>
+          <p>नारायणपुर और अबूझमाड़ क्षेत्र से विश्वसनीय ग्राउंड रिपोर्टिंग और स्वचालित न्यूज़ ब्रॉडकास्ट वेबसाइट — अतुल नेताम द्वारा संचालित।</p>
         </div>
         <div class="site-footer-col">
           <h4>वेबसाइट सेक्शन</h4>
           <div class="site-footer-links">
             <a href="#videos">वीडियो थियेटर</a>
             <a href="#ibc-portal">IBC24 ताज़ा खबरें</a>
-            <a href="#explore-abujhmad">Explore Abujhmad</a>
             <a href="#my-details">संपर्क डेस्क</a>
           </div>
         </div>
@@ -2113,7 +1870,6 @@
 
     // Live Auto-Sync Loader: validates remote feed, keeps last-known data, and never reports a false success.
     let syncInProgress = false;
-    let eaLiveLoaded = false;
     async function syncLiveData(manual = false) {
       if (syncInProgress) return;
       syncInProgress = true;
@@ -2276,145 +2032,7 @@
         runAutoFixer();
       } catch (e) {}
 
-      if (liveFeed.explore_abujhmad && !eaLiveLoaded) {
-        renderExploreAbujhmadLive(liveFeed.explore_abujhmad, false);
-      }
-
       if (manual) showToast(syncOk ? 'डेटा सफलतापूर्वक अपडेट हुआ' : 'कनेक्शन नहीं मिला — पिछला डेटा दिखाया जा रहा है');
-    }
-
-    // 5d. Explore Abujhmad Real-Time WP REST API Auto-Sync
-
-    function decodeHtmlEntities(str) {
-      const txt = document.createElement('textarea');
-      txt.innerHTML = String(str || '');
-      return txt.value;
-    }
-    function mediaStem(url) {
-      return String(url || '').split('?')[0].split('/').pop().toLowerCase()
-        .replace(/\.[a-z0-9]+$/, '')
-        .replace(/-(scaled|edited|rotated|removebg-preview|\d+x\d+|\d+)$/g, '')
-        .replace(/_/g, '-');
-    }
-    function renderExploreAbujhmadLive(data, isLive = true) {
-      const postsEl = document.getElementById('eaLivePostsGrid');
-      const mediaEl = document.getElementById('eaLiveMediaGrid');
-      const statusEl = document.getElementById('eaSyncStatus');
-      const posts = (data && Array.isArray(data.posts)) ? data.posts : [];
-      const media = (data && Array.isArray(data.media)) ? data.media : [];
-      if (postsEl) {
-        postsEl.innerHTML = posts.slice(0, 6).map(p => {
-          const url = safeNewsUrl(p.url);
-          const dateLabel = escapeHTML((p.date || '').slice(0, 10) || 'नया अपडेट');
-          const postImg = safeImageUrl(p.image);
-          return `
-            <a href="${url}" target="_blank" rel="noopener noreferrer" class="ea-post-card glow-card">
-              <div>
-                ${postImg ? `<div class="ea-post-thumb"><img src="${postImg}" alt="${escapeHTML(p.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.style.display='none'"/></div>` : ''}
-                <div class="ea-post-meta">
-                  <span class="ea-post-tag">${escapeHTML(p.kind || 'Explore Abujhmad')}</span>
-                  <span style="color:var(--text-muted)">📅 ${dateLabel}</span>
-                </div>
-                <div class="ea-post-title">${escapeHTML(p.title)}</div>
-                <div class="ea-post-exc">${escapeHTML(p.excerpt || 'exploreabujhmad.in पर विस्तृत विवरण और तस्वीरें देखें।')}</div>
-              </div>
-              <div style="font-size:0.7rem;font-weight:700;color:#34d399;">exploreabujhmad.in पर पढ़ें ↗</div>
-            </a>
-          `;
-        }).join('') || `<div style="grid-column:1/-1;font-size:0.76rem;color:var(--text-muted)">exploreabujhmad.in की नई जानकारी लोड हो रही है...</div>`;
-      }
-      if (mediaEl) {
-        mediaEl.innerHTML = media.slice(0, 6).map(m => {
-          const img = safeImageUrl(m.image);
-          if (!img) return '';
-          return `
-            <a href="${safeNewsUrl(m.url)}" target="_blank" rel="noopener noreferrer" class="ea-media-item" title="${escapeHTML(m.title || 'Abujhmad Photo')}">
-              <img src="${img}" alt="${escapeHTML(m.title || 'Abujhmad Photo')}" loading="lazy" referrerpolicy="no-referrer"/>
-            </a>
-          `;
-        }).join('');
-      }
-      if (statusEl) {
-        const nowT = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-        statusEl.textContent = `${isLive ? '✔ लाइव कनेक्टेड' : '📦 आर्काइव सिंक'} (${nowT}) • ${posts.length} पोस्ट/गाइड्स + ${media.length} नई फ़ोटो`;
-      }
-    }
-
-    async function loadExploreAbujhmadLive(manual = false) {
-      const skipSlugs = new Set(['contact', 'privacy-policy', 'terms-and-conditions', 'cookie-policy', 'about', 'home', 'sample-page']);
-      try {
-        const [pRes, pgRes, mRes] = await Promise.allSettled([
-          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=15&_embed', {}, 6500),
-          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/pages?per_page=15&_embed', {}, 6500),
-          fetchWithTimeout('https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=24', {}, 6500)
-        ]);
-        const posts = [];
-        const seenPostUrls = new Set();
-        const addWpItems = async (resPromise, kindLabel) => {
-          if (resPromise.status !== 'fulfilled' || !resPromise.value.ok) return;
-          const arr = await resPromise.value.json();
-          if (!Array.isArray(arr)) return;
-          arr.forEach(it => {
-            const slug = String(it.slug || '').toLowerCase();
-            const link = String(it.link || '').trim();
-            const normLink = link.replace(/\/+$/, '');
-            if (skipSlugs.has(slug) || normLink === 'https://exploreabujhmad.in' || seenPostUrls.has(normLink)) return;
-            seenPostUrls.add(normLink);
-            const title = decodeHtmlEntities(String(it.title?.rendered || '').replace(/<[^>]+>/g, '')).trim();
-            if (!title) return;
-            const rawBody = it.excerpt?.rendered || it.content?.rendered || '';
-            const excerpt = decodeHtmlEntities(rawBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim().slice(0, 140);
-            const embMedia = it._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
-            const bodyImgMatch = String(it.content?.rendered || '').match(/https:\/\/exploreabujhmad\.in\/wp-content\/uploads\/[^\s"'<>]+/i);
-            const image = safeImageUrl(embMedia || (bodyImgMatch ? bodyImgMatch[0] : ''));
-            posts.push({ title, excerpt, url: link, date: String(it.date || '').slice(0, 10), kind: kindLabel, image });
-          });
-        };
-        await addWpItems(pRes, 'नया पोस्ट');
-        await addWpItems(pgRes, 'गाइड / सफ़र');
-        posts.sort((a, b) => b.date.localeCompare(a.date));
-
-        const media = [];
-        const seenStems = new Set();
-        if (mRes.status === 'fulfilled' && mRes.value.ok) {
-          const mArr = await mRes.value.json();
-          if (Array.isArray(mArr)) {
-            mArr.forEach(m => {
-              const sizes = m.media_details?.sizes || {};
-              const img = sizes.medium_large?.source_url || sizes.large?.source_url || m.source_url || '';
-              const lowImg = img.toLowerCase();
-              if (!img || lowImg.includes('file_') || lowImg.includes('removebg-preview')) return;
-              const stem = mediaStem(m.source_url || img);
-              if (stem && seenStems.has(stem)) return;
-              if (stem) seenStems.add(stem);
-              media.push({
-                title: decodeHtmlEntities(String(m.title?.rendered || m.alt_text || 'Abujhmad Photo')).replace(/<[^>]+>/g, '').trim(),
-                image: img,
-                url: m.link || 'https://exploreabujhmad.in/',
-                date: String(m.date || '').slice(0, 10)
-              });
-            });
-          }
-        }
-        if (posts.length > 0 || media.length > 0) {
-          const payload = { posts: posts.slice(0, 12), media: media.slice(0, 12) };
-          liveFeed.explore_abujhmad = payload;
-          eaLiveLoaded = true;
-          try { localStorage.setItem('cached_explore_abujhmad', JSON.stringify(payload)); } catch (e) {}
-          renderExploreAbujhmadLive(payload, true);
-          if (manual) showToast(`exploreabujhmad.in से ${posts.length} पोस्ट और ${media.length} फ़ोटो अपडेट हुए!`);
-          return;
-        }
-      } catch (e) {}
-
-      try {
-        const cached = JSON.parse(localStorage.getItem('cached_explore_abujhmad') || 'null');
-        if (cached && (cached.posts?.length || cached.media?.length)) {
-          renderExploreAbujhmadLive(cached, false);
-          return;
-        }
-      } catch (e) {}
-      if (liveFeed.explore_abujhmad) renderExploreAbujhmadLive(liveFeed.explore_abujhmad, false);
     }
 
     // Clean Scroll Reveal + Back-to-Top Toggle (Lightweight & Battery-Friendly)
@@ -2596,13 +2214,12 @@
 
     // Initial boot, connectivity recovery, and low-impact background refresh.
     syncLiveData(false);
-    loadExploreAbujhmadLive(false);
     loadAutoYtVideos(false);
     loadNarayanpurWeather();
-    window.addEventListener('online', () => { syncLiveData(true); loadExploreAbujhmadLive(true); loadAutoYtVideos(true); loadNarayanpurWeather(); });
+    window.addEventListener('online', () => { syncLiveData(true); loadAutoYtVideos(true); loadNarayanpurWeather(); });
     window.addEventListener('offline', () => showToast('आप ऑफलाइन हैं — सेव डेटा उपलब्ध है'));
     window.setInterval(() => {
-      if (!document.hidden && navigator.onLine) { syncLiveData(false); loadExploreAbujhmadLive(false); }
+      if (!document.hidden && navigator.onLine) { syncLiveData(false); }
     }, 300000);
     window.setInterval(() => {
       if (!document.hidden && navigator.onLine) { loadAutoYtVideos(false); }
