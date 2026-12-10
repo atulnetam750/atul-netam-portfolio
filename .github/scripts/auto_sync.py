@@ -153,11 +153,10 @@ class FRIDAYCombatEngine:
 # Keep the last successful measurements when an upstream page temporarily blocks scraping.
 PREVIOUS_STATS = {}
 PREVIOUS_NEWS = []
-PREVIOUS_EXPLORE = {"posts": [], "media": []}
 
 
 def load_previous_stats():
-    global PREVIOUS_NEWS, PREVIOUS_EXPLORE
+    global PREVIOUS_NEWS
     try:
         with open("data/live-feed.json", "r", encoding="utf-8") as f:
             previous = json.load(f)
@@ -166,12 +165,6 @@ def load_previous_stats():
                 PREVIOUS_STATS[item["id"]] = item
         if isinstance(previous.get("ibc24_narayanpur"), list):
             PREVIOUS_NEWS = previous["ibc24_narayanpur"]
-        prev_ea = previous.get("explore_abujhmad")
-        if isinstance(prev_ea, dict):
-            PREVIOUS_EXPLORE = {
-                "posts": prev_ea.get("posts", []) if isinstance(prev_ea.get("posts"), list) else [],
-                "media": prev_ea.get("media", []) if isinstance(prev_ea.get("media"), list) else [],
-            }
     except (OSError, ValueError, TypeError):
         pass
 
@@ -502,102 +495,6 @@ def fetch_ibc24_narayanpur():
     return cleaned
 
 
-def _media_stem(url):
-    """Normalize uploaded WordPress media filenames so cropped/cutout duplicates collapse cleanly."""
-    name = (url or "").split("?")[0].rsplit("/", 1)[-1].lower()
-    name = re.sub(r"\.[a-z0-9]+$", "", name)
-    name = re.sub(r"-(scaled|edited|rotated|removebg-preview|\d+x\d+|\d+)$", "", name)
-    return name.replace("_", "-")
-
-
-def fetch_explore_abujhmad():
-    """Fetch latest posts, travel guides, and media uploads from exploreabujhmad.in WordPress REST API."""
-    posts_out = []
-    media_out = []
-    seen_post_urls = set()
-    seen_media_stems = set()
-    skip_slugs = {"contact", "privacy-policy", "terms-and-conditions", "cookie-policy", "about", "home", "sample-page"}
-
-    for kind, endpoint in (
-        ("पोस्ट / गाइड", "https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=15&_embed"),
-        ("एक्सपीडिशन / पेज", "https://exploreabujhmad.in/wp-json/wp/v2/pages?per_page=15&_embed"),
-    ):
-        try:
-            items = json.loads(fetch_url(endpoint, timeout=12))
-            if not isinstance(items, list):
-                continue
-            for it in items:
-                slug = (it.get("slug") or "").lower()
-                link = (it.get("link") or "").strip()
-                norm_link = link.rstrip("/")
-                if slug in skip_slugs or norm_link == "https://exploreabujhmad.in" or norm_link in seen_post_urls:
-                    continue
-                seen_post_urls.add(norm_link)
-                raw_title = (it.get("title") or {}).get("rendered") or ""
-                title = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_title)).strip()
-                if not title:
-                    continue
-                raw_exc = (it.get("excerpt") or {}).get("rendered") or (it.get("content") or {}).get("rendered") or ""
-                excerpt = html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_exc))).strip()[:140]
-                img_url = ""
-                emb = (it.get("_embedded") or {}).get("wp:featuredmedia") or []
-                if emb and isinstance(emb, list) and isinstance(emb[0], dict):
-                    img_url = emb[0].get("source_url") or ""
-                if not img_url:
-                    content_html = (it.get("content") or {}).get("rendered") or ""
-                    m = re.search(r'https://exploreabujhmad\.in/wp-content/uploads/[^\s"\'<>]+', content_html)
-                    if m:
-                        img_url = m.group(0)
-                date_raw = (it.get("date") or "")[:10]
-                posts_out.append({
-                    "title": title,
-                    "excerpt": excerpt,
-                    "url": link,
-                    "date": date_raw,
-                    "kind": kind,
-                    "image": img_url,
-                })
-        except Exception as exc:
-            print(f"Warning fetching exploreabujhmad {endpoint}: {exc}")
-
-    try:
-        media_items = json.loads(fetch_url("https://exploreabujhmad.in/wp-json/wp/v2/media?per_page=24", timeout=12))
-        if isinstance(media_items, list):
-            for m in media_items:
-                sizes = ((m.get("media_details") or {}).get("sizes") or {})
-                img = (
-                    (sizes.get("medium_large") or {}).get("source_url")
-                    or (sizes.get("large") or {}).get("source_url")
-                    or m.get("source_url")
-                    or ""
-                )
-                low_img = img.lower()
-                if not img or "file_" in low_img or "removebg-preview" in low_img:
-                    continue
-                stem = _media_stem(m.get("source_url") or img)
-                if stem and stem in seen_media_stems:
-                    continue
-                seen_media_stems.add(stem)
-                raw_cap = (m.get("title") or {}).get("rendered") or m.get("alt_text") or "Abujhmad Photo"
-                cap = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_cap)).strip()
-                media_out.append({
-                    "title": cap,
-                    "image": img,
-                    "url": m.get("link") or "https://exploreabujhmad.in/",
-                    "date": (m.get("date") or "")[:10],
-                })
-    except Exception as exc:
-        print(f"Warning fetching exploreabujhmad media: {exc}")
-
-    if not posts_out and PREVIOUS_EXPLORE.get("posts"):
-        posts_out = PREVIOUS_EXPLORE["posts"]
-    if not media_out and PREVIOUS_EXPLORE.get("media"):
-        media_out = PREVIOUS_EXPLORE["media"]
-
-    posts_out.sort(key=lambda x: x.get("date") or "", reverse=True)
-    return {"posts": posts_out[:16], "media": media_out[:12]}
-
-
 def _recover_video_entry(video):
     vid = video["id"]
     prev = PREVIOUS_STATS.get(vid, {})
@@ -639,7 +536,6 @@ def main():
         raise RuntimeError("Video feed integrity check failed")
 
     ibc_news = ultron.self_heal_and_evolve(fetch_ibc24_narayanpur, fallback=lambda: list(PREVIOUS_NEWS))
-    explore_data = ultron.self_heal_and_evolve(fetch_explore_abujhmad, fallback=lambda: dict(PREVIOUS_EXPLORE))
 
     jarvis.subsystems["IBC24_RSS_SYNC"] = "ONLINE" if ibc_news else "DEGRADED"
     jarvis.subsystems["WHATSAPP_GATEWAY"] = "READY"
@@ -648,7 +544,6 @@ def main():
 
     print(ultron.assimilate_data("YOUTUBE_VIDEOS_FEED", [{"id": v["id"], "views": v["views"], "likes": v["likes"]} for v in video_results]))
     print(ultron.assimilate_data("NARAYANPUR_NEWS_FEED", [{"url": n.get("url"), "title": n.get("title")} for n in ibc_news]))
-    print(ultron.assimilate_data("EXPLORE_ABUJHMAD_FEED", explore_data))
 
     total_views = sum(v["views"] for v in video_results)
     total_likes = sum(v["likes"] for v in video_results if isinstance(v["likes"], int))
@@ -662,7 +557,6 @@ def main():
             "total_likes": total_likes,
             "likes_tracked_videos": likes_tracked,
             "ibc24_news_count": len(ibc_news),
-            "explore_abujhmad_count": len(explore_data.get("posts", [])),
         },
         "jarvis_system": {
             "protocol": "HOUSE_PARTY_PROTOCOL",
@@ -693,7 +587,6 @@ def main():
         },
         "videos": video_results,
         "ibc24_narayanpur": ibc_news,
-        "explore_abujhmad": explore_data,
     }
 
     os.makedirs("data", exist_ok=True)
@@ -701,9 +594,8 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"Synced {len(video_results)} videos (views={total_views}, likes={total_likes}), "
-        f"{len(ibc_news)} IBC24 Narayanpur news items, and "
-        f"{len(explore_data.get('posts', []))} Explore Abujhmad posts / {len(explore_data.get('media', []))} photos."
+        f"Synced {len(video_results)} videos (views={total_views}, likes={total_likes}) and "
+        f"{len(ibc_news)} IBC24 Narayanpur news items."
     )
 
 

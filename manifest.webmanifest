@@ -1,7 +1,7 @@
 {
-  "name": "Atul Netam | IBC24 Bastar News & Portfolio",
-  "short_name": "Atul Netam",
-  "description": "अतुल नेताम (IBC24 News) — 22+ ग्राउंड वीडियो रिपोर्ट्स, लाइव YouTube एनालिटिक्स एवं नारायणपुर ताज़ा खबरें।",
+  "name": "IBC24 बस्तर न्यूज़ नेटवर्क — अतुल नेताम",
+  "short_name": "IBC24 बस्तर",
+  "description": "नारायणपुर एवं बस्तर का आधिकारिक ग्राउंड रिपोर्टिंग न्यूज़ नेटवर्क — 22+ ग्राउंड वीडियो रिपोर्ट्स और IBC24 लाइव ताज़ा खबरें।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

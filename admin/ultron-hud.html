@@ -461,7 +461,7 @@
       <p>Commander Atul Netam | Rebuild &amp; Permanent Purge Access | WhatsApp: +91 7587776030</p>
     </div>
     <div class="root-actions">
-      <a class="btn-back" href="../">← पोर्टफोलियो</a>
+      <a class="btn-back" href="../">← वेबसाइट होम</a>
       <button type="button" class="btn-rebuild" id="btnSpawnAi" onclick="openAiForge()">🧬 + CREATE AI</button>
       <button type="button" class="btn-rebuild" id="btnRebuildAll" onclick="jarvisRebuildAll(this)">🔄 J.A.R.V.I.S. FULL REBUILD</button>
       <button type="button" class="btn-repair" onclick="runUltronSelfHeal()">⚡ ULTRON AUTO-REPAIR</button>
@@ -505,18 +505,19 @@
       <select id="ag-filter" class="agency-select" onchange="onAgencyFilterChange()">
         <option value="">All Categories</option>
       </select>
+      <span class="ag-pill" id="ag-result-count" style="padding:8px 12px;align-self:center;">Loading...</span>
     </div>
 
     <div class="agency-list" id="agency-list"></div>
     <div class="agency-more" id="agency-more"></div>
   </section>
 
-  <div class="prompt-modal" id="prompt-modal" role="dialog" aria-modal="true" aria-labelledby="prompt-modal-title">
+  <div class="prompt-modal" id="prompt-modal" role="dialog" aria-modal="true" aria-labelledby="prompt-modal-title" onclick="if(event.target===this) closePromptModal()">
     <div class="prompt-box">
       <div class="ag-row">
         <strong id="prompt-modal-title" style="color:var(--jarvis-cyan)">Agent System Prompt</strong>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="ag-btn" onclick="copyAgentPrompt()">📋 COPY PROMPT</button>
+          <button type="button" class="ag-btn" id="btnCopyPrompt" onclick="copyAgentPrompt()">📋 COPY PROMPT</button>
           <button type="button" class="ag-btn" onclick="downloadAgentPrompt()">⬇️ .MD</button>
           <button type="button" class="btn-purge" onclick="closePromptModal()">✕ CLOSE</button>
         </div>
@@ -525,7 +526,7 @@
     </div>
   </div>
 
-  <div class="prompt-modal" id="ai-forge-modal" role="dialog" aria-modal="true" aria-labelledby="forge-modal-title">
+  <div class="prompt-modal" id="ai-forge-modal" role="dialog" aria-modal="true" aria-labelledby="forge-modal-title" onclick="if(event.target===this) closeAiForge()">
     <div class="prompt-box">
       <div class="ag-row">
         <strong id="forge-modal-title" style="color:var(--jarvis-cyan)">🧬 J.A.R.V.I.S. AI FORGE — CREATE NEW AI</strong>
@@ -534,7 +535,8 @@
       <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.45;">
         J.A.R.V.I.S. अपनी ज़रूरत या आपके निर्देश के अनुसार तुरंत नया Specialist AI (Live Card + Agency Agent + .MD System Prompt) बना और डिप्लॉय कर सकता है।
       </p>
-      <input type="text" id="forge-need" class="agency-input" style="flex:none;width:100%;" placeholder="नए AI का काम लिखें (उदा: Narayanpur Fact-Checker AI / Breaking SEO Bot)..." />
+      <input type="text" id="forge-need" class="agency-input" style="flex:none;width:100%;" placeholder="नए AI का काम लिखें (उदा: Narayanpur Fact-Checker AI / Breaking SEO Bot)..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitAiForge(false);}" />
+      <div id="forge-feedback" style="display:none;font-size:0.72rem;color:#ffaa00;font-weight:600;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <select id="forge-division" class="agency-select">
           <option value="auto">🤖 Auto-Select Best Division (33 Divisions)</option>
@@ -755,23 +757,19 @@
     }
 
     async function syncSovereignTelemetry() {
-      let vids = 0, ibc = 0, ea = 0, eaLive = 0;
+      let vids = 0, ibc = 0, totalViews = 0;
       try {
         const feed = await fetchJsonQuick("../data/live-feed.json?t=" + Date.now());
         lastFeedSnapshot = feed;
         vids = (feed.videos || []).length;
         ibc = (feed.ibc24_narayanpur || []).length;
-        ea = (feed.explore_abujhmad?.posts || []).length;
-        try {
-          const wp = await fetchJsonQuick("https://exploreabujhmad.in/wp-json/wp/v2/posts?per_page=5", 5000);
-          if (Array.isArray(wp)) eaLive = wp.length;
-        } catch (_) {}
+        totalViews = (feed.videos || []).reduce((sum, v) => sum + (Number(v.views) || 0), 0);
         const friday = CORE_AI_BLUEPRINT.find(u => u.id === "FRIDAY");
         const fc = feed.friday_combat;
         if (friday) {
           friday.telemetry = fc
-            ? `${vids} Videos | ${ibc} IBC24 | ${Math.max(ea, eaLive)} Abujhmad | Nanotech: ${fc.nanotech_integrity}% (${fc.pattern_analysis?.counter_measure || "SHIELD"})`
-            : `${vids} Videos | ${ibc} IBC24 | ${Math.max(ea, eaLive)} Abujhmad Posts`;
+            ? `${vids} Videos (${totalViews.toLocaleString('en-IN')} Views) | ${ibc} IBC24 | Nanotech: ${fc.nanotech_integrity}% (${fc.pattern_analysis?.counter_measure || "SHIELD"})`
+            : `${vids} Videos (${totalViews.toLocaleString('en-IN')} Views) | ${ibc} IBC24 News`;
         }
         const jarvis = CORE_AI_BLUEPRINT.find(u => u.id === "JARVIS");
         const edith = CORE_AI_BLUEPRINT.find(u => u.id === "EDITH");
@@ -790,11 +788,8 @@
             jarvis.telemetry = `Commander: ${ep.commander}${omegaTag}`;
           }
         } else {
-          if (edith) edith.telemetry = eaLive > 0 ? "All Endpoints Verified (HTTPS 200)" : "Archive & Cache Perimeter Active";
+          if (edith) edith.telemetry = vids > 0 ? "All Feed Endpoints Verified (HTTPS 200)" : "Archive & Cache Perimeter Active";
           if (jarvis) jarvis.telemetry = (js?.protocol ? `${js.protocol} Active` : `Synced: ${String(feed.updated_at || "").slice(0, 16).replace("T", " ")}`) + omegaTag;
-        }
-        if (js && Array.isArray(js.diagnostics)) {
-          logRoot("J.A.R.V.I.S.", `House Party Protocol: ${js.diagnostics.length} subsystems checked.`, "#00f0ff");
         }
         const uc = feed.ultron_core;
         const ultron = CORE_AI_BLUEPRINT.find(u => u.id === "ULTRON");
@@ -884,15 +879,15 @@
         btnEl.textContent = "🔄 J.A.R.V.I.S. FULL REBUILD";
       }
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-      logRoot("J.A.R.V.I.S.", "SYSTEM-WIDE REBUILD INITIATED: चारों AI नोड्स को नए सिरे से तैयार किया जा रहा है...", "#00f0ff");
+      logRoot("J.A.R.V.I.S.", "SYSTEM-WIDE REBUILD INITIATED: सभी AI नोड्स को नए सिरे से तैयार किया जा रहा है...", "#00f0ff");
       await syncSovereignTelemetry();
-      logRoot("J.A.R.V.I.S.", "REBUILD COMPLETE: 100% क्लीन और फ्रेश 4-AI आर्किटेक्चर सक्रिय है।", "#25D366");
+      logRoot("J.A.R.V.I.S.", `REBUILD COMPLETE: 100% क्लीन और फ्रेश ${getAllSovereignNodes().length}-AI आर्किटेक्चर सक्रिय है।`, "#25D366");
     }
 
     async function runUltronSelfHeal() {
       const purged = getPurgedList();
       let corruptFixed = 0;
-      ["cached_yt_videos", "cached_ibc24_news", "cached_explore_abujhmad", "atul_auto_projects"].forEach(k => {
+      ["cached_yt_videos", "cached_ibc24_news", "JARVIS_PERMANENT_PURGED_NODES_V1", "JARVIS_FORGED_AI_NODES_V1", "JARVIS_OMEGA_NEURAL_BRAIN_V9"].forEach(k => {
         try {
           const v = localStorage.getItem(k);
           if (v) JSON.parse(v);
@@ -943,6 +938,13 @@
     window.addEventListener("error", (e) => {
       logRoot("J.A.R.V.I.S.", `रनटाइम एरर को रूट लेवल पर ब्लॉक और रीबिल्ट किया गया: ${e.message}`, "#25D366");
       e.preventDefault();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePromptModal();
+        closeAiForge();
+      }
     });
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1122,7 +1124,11 @@
     async function renderAgencyTab() {
       const listEl = document.getElementById("agency-list");
       const moreEl = document.getElementById("agency-more");
+      const countEl = document.getElementById("ag-result-count");
       if (!listEl || !moreEl) return;
+      const setCount = (shown, total, label) => {
+        if (countEl) countEl.textContent = `${shown} / ${total} ${label}`;
+      };
       const q = (document.getElementById("ag-search")?.value || "").trim().toLowerCase();
       const f = document.getElementById("ag-filter")?.value || "";
       moreEl.innerHTML = "";
@@ -1150,6 +1156,7 @@
           return `${a.id} ${a.title} ${a.team} ${a.focus} ${a.division}`.toLowerCase().includes(q);
         });
         const slice = items.slice(0, AG.limit);
+        setCount(slice.length, items.length, "Agents");
         listEl.innerHTML = slice.map(a => {
           const divMeta = divs[a.division] || { label: a.division, color: "#00f0ff" };
           const sc = perf[a.id];
@@ -1183,6 +1190,7 @@
           return `${s.id} ${s.title} ${s.description} ${s.category} ${(s.tags || []).join(" ")}`.toLowerCase().includes(q);
         });
         const slice = items.slice(0, AG.limit);
+        setCount(slice.length, items.length, "Skills");
         listEl.innerHTML = slice.map(s => `
           <div class="ag-item">
             <div>
@@ -1227,6 +1235,7 @@
             </div>`
           : "";
         const slice = rules.slice(0, AG.limit);
+        setCount(slice.length, rules.length, "Rules");
         listEl.innerHTML = hrCard + secretsCard + slice.map(r => `
           <div class="ag-item">
             <div>
@@ -1311,6 +1320,7 @@
               </div>`);
           });
         }
+        setCount(cards.length, cards.length, "Pipeline Items");
         listEl.innerHTML = cards.join("") || '<div class="ag-item"><div class="ag-desc">No matching pipeline entries.</div></div>';
       } else if (AG.tab === "apis") {
         const apiData = await fetchAgencyJson("data/public-apis.json");
@@ -1321,6 +1331,7 @@
           return `${a.name} ${a.description} ${a.category} ${a.auth}`.toLowerCase().includes(q);
         });
         const slice = items.slice(0, AG.limit);
+        setCount(slice.length, items.length, "APIs");
         listEl.innerHTML = slice.map(a => {
           const href = safeUrl(a.url);
           return `
@@ -1389,8 +1400,26 @@
 
     async function copyAgentPrompt() {
       if (!AG.rawPrompt) return;
+      const btn = document.getElementById("btnCopyPrompt");
       try {
-        await navigator.clipboard.writeText(AG.rawPrompt);
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(AG.rawPrompt);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = AG.rawPrompt;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          if (!ok) throw new Error("copy failed");
+        }
+        if (btn) {
+          btn.textContent = "✅ COPIED!";
+          setTimeout(() => { if (document.body.contains(btn)) btn.textContent = "📋 COPY PROMPT"; }, 1800);
+        }
         logRoot("J.A.R.V.I.S.", "Agent Markdown Prompt क्लिपबोर्ड पर कॉपी हो गया।", "#25D366");
       } catch (_) {
         logRoot("J.A.R.V.I.S.", "क्लिपबोर्ड पर कॉपी करने के लिए मैनुअली सेलेक्ट करें।", "#ffaa00");
@@ -1400,6 +1429,8 @@
     function openAiForge() {
       const modal = document.getElementById("ai-forge-modal");
       const divSel = document.getElementById("forge-division");
+      const fb = document.getElementById("forge-feedback");
+      if (fb) fb.style.display = "none";
       const org = AG.loaded["data/org.json"];
       if (divSel && org?.divisions && divSel.options.length <= 1) {
         Object.entries(org.divisions).forEach(([k, d]) => {
@@ -1427,7 +1458,7 @@
         { need: "Zero-Leak Security & XSS Auditor AI", div: "sec", tools: "Read, Grep, Glob", reason: "Continuous static security" },
         { need: "IBC24 & YouTube Viral SEO Strategist AI", div: "gro", tools: "Read, WebFetch, Write", reason: "Audience & reach growth" }
       ];
-      if (purged.includes("ULTRON") && !existing.includes("jarvis-forged-watchdog-sentinel")) return candidates[0];
+      if (purged.includes("ULTRON") && !existing.includes(slugifyNeed(candidates[0].need))) return candidates[0];
       return candidates.find(c => !existing.includes(slugifyNeed(c.need))) || {
         need: `Autonomous Specialist #${existing.length + 1}`,
         div: "agt",
@@ -1455,11 +1486,21 @@
       const needInput = document.getElementById("forge-need");
       const divInput = document.getElementById("forge-division");
       const modelInput = document.getElementById("forge-model");
+      const fb = document.getElementById("forge-feedback");
       let rawNeed = (needInput?.value || "").trim();
       let autoPick = null;
-      if (autoDetect || !rawNeed) {
+      if (!autoDetect && !rawNeed) {
+        if (fb) {
+          fb.textContent = "⚠️ कृपया नए AI का काम लिखें या 'AUTO-CREATE BY NEED' दबाएं।";
+          fb.style.display = "block";
+        }
+        needInput?.focus();
+        return;
+      }
+      if (fb) fb.style.display = "none";
+      if (autoDetect && !rawNeed) {
         autoPick = detectMissingAiNeed();
-        rawNeed = rawNeed || autoPick.need;
+        rawNeed = autoPick.need;
       }
       const div = inferDivision(rawNeed, autoPick ? autoPick.div : divInput?.value);
       const model = modelInput?.value || "auto-failover";

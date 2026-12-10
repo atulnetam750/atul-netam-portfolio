@@ -1,12 +1,11 @@
 {
-  "updated_at": "2026-12-10T06:38:50Z",
+  "updated_at": "2026-12-10T10:49:26Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68945,
+    "total_views": 68956,
     "total_likes": 325,
     "likes_tracked_videos": 11,
-    "ibc24_news_count": 82,
-    "explore_abujhmad_count": 6
+    "ibc24_news_count": 82
   },
   "jarvis_system": {
     "protocol": "HOUSE_PARTY_PROTOCOL",
@@ -43,15 +42,11 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "03a5087461a0",
+        "hash": "cdce95abf40c",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
         "hash": "46d404fbb12c",
-        "status": "ASSIMILATED"
-      },
-      "EXPLORE_ABUJHMAD_FEED": {
-        "hash": "5e8829ca9a29",
         "status": "ASSIMILATED"
       }
     }
@@ -60,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-10T06:38:26.984577+00:00",
+      "timestamp": "2026-12-10T10:48:49.266730+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -81,12 +76,12 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13140,
+      "views": 13142,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur Naxal Encounter : नारायणपुर में जहां मुठभेड़ हुई, वहां से IBC24 की ग्राउंड रिपोर्ट",
       "thumbnail": "https://i.ytimg.com/vi/rZQpZJmWoqc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=rZQpZJmWoqc"
     },
@@ -103,7 +98,7 @@
       "likes_display": "42",
       "duration_sec": 794,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "अबूझमाड़ के जंगलो में हुई थी मुठभेड़, ग्राउंड ज़ीरो पर पहुंचा ibc24। Narayanpur News",
       "thumbnail": "https://i.ytimg.com/vi/clVJVPqR3dk/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=clVJVPqR3dk"
     },
@@ -115,12 +110,12 @@
       "channel": "IBC24 BASTAR",
       "cat": "जन-सरोकार",
       "mention": true,
-      "views": 13796,
+      "views": 13797,
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "नारायणपुर–कोंडागांव रोड पर अधूरा निर्माण, यात्रियों और वाहनों के लिए बनी परेशानी | Narayanpur",
       "thumbnail": "https://i.ytimg.com/vi/rjqJ6LEHvI0/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=rjqJ6LEHvI0"
     },
@@ -137,7 +132,7 @@
       "likes_display": "1",
       "duration_sec": 1960,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Abujhmarh Peace Marathon में पुरुष मे इथियोपिया प्रथम, महिला मे हरियाणा की मुन्नी देवी दर्ज कराई जीत",
       "thumbnail": "https://i.ytimg.com/vi/TvVsvxd3JwY/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=TvVsvxd3JwY"
     },
@@ -154,7 +149,7 @@
       "likes_display": "4",
       "duration_sec": 653,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "नक्सल प्रभावित नारायणपुर में समृद्ध सांस्कृतिक धरोहर उत्सव | Narayanpur News",
       "thumbnail": "https://i.ytimg.com/vi/nG_WrINs7Xc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=nG_WrINs7Xc"
     },
@@ -166,12 +161,12 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3618,
+      "views": 3619,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur Conversion News: धर्मांतरण को लेकर जमकर बवाल। छावनी में तब्दील हुआ भरण्डा गांव। देखिए..",
       "thumbnail": "https://i.ytimg.com/vi/MgChUJknAlM/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=MgChUJknAlM"
     },
@@ -183,12 +178,12 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1878,
+      "views": 1879,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur News : धर्मांतरन के आरोप म मचिस बवाल | गांव म जबर तनाव, भारी पुलिस बल तैनात | CG News",
       "thumbnail": "https://i.ytimg.com/vi/iteSkoeMiW4/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=iteSkoeMiW4"
     },
@@ -205,7 +200,7 @@
       "likes_display": "—",
       "duration_sec": 39,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur में सुरक्षाबलों ने नक्सलियों से 29हथियार किए बरामद |बरामद हथियार में रायफलों की हुई पहचान",
       "thumbnail": "https://i.ytimg.com/vi/LqjeIpjBqUs/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=LqjeIpjBqUs"
     },
@@ -222,7 +217,7 @@
       "likes_display": "—",
       "duration_sec": 63,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur Naxal News: जंगल में मिला नक्सलियों का बड़ा डंप! DRG के हाथ लगी भारी मशीनरी",
       "thumbnail": "https://i.ytimg.com/vi/bFrQvd7bczw/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=bFrQvd7bczw"
     },
@@ -239,7 +234,7 @@
       "likes_display": "34",
       "duration_sec": 817,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "अबूझमाड़ के नक्सलियों की राजधानी कुतुल में जवानों ने ग्रामीणों संग मनाई धूमधाम से Holi | Narayanpur",
       "thumbnail": "https://i.ytimg.com/vi/2Y4tfLnULdI/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=2Y4tfLnULdI"
     },
@@ -256,7 +251,7 @@
       "likes_display": "9",
       "duration_sec": 1496,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur: अबूझमाड़ में देखने को मिला चुनावी प्रक्रिया में ऐतिहासिक बदलाव | Panchayat Chunav 2025",
       "thumbnail": "https://i.ytimg.com/vi/xIIu44nAJAQ/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=xIIu44nAJAQ"
     },
@@ -273,7 +268,7 @@
       "likes_display": "20",
       "duration_sec": 1257,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "अति संवेदनशील इलाकों में पहली बार होने जा रहा मतदान,मतदान दलों को हेलीकॉप्टर से भेजा गया |Narayanpur",
       "thumbnail": "https://i.ytimg.com/vi/vatiFZ1jc_E/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=vatiFZ1jc_E"
     },
@@ -290,7 +285,7 @@
       "likes_display": "4",
       "duration_sec": 690,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur nikay chunav result : भाजपा के इंद्रप्रसाद बघेल ने रचा इतिहास, 25 साल बाद हारी कांग्रेस",
       "thumbnail": "https://i.ytimg.com/vi/wzFw2Rga438/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=wzFw2Rga438"
     },
@@ -307,7 +302,7 @@
       "likes_display": "5",
       "duration_sec": 542,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur नगरीय निकाय चुनाव में इस बार मुकाबला और भी दिलचस्प | Nagriya Nikay Chunav 2025",
       "thumbnail": "https://i.ytimg.com/vi/YWD5c-k6l4s/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=YWD5c-k6l4s"
     },
@@ -324,7 +319,7 @@
       "likes_display": "25",
       "duration_sec": 819,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Abujhmad Peace Half Marathon 2025 : अबूझमाड़ पीस मैराथन की तैयारी जोरों पर जारी | Narayanpur News",
       "thumbnail": "https://i.ytimg.com/vi/CZdfSLwGMXg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=CZdfSLwGMXg"
     },
@@ -341,7 +336,7 @@
       "likes_display": "6",
       "duration_sec": 945,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur: रामनवमी के अवसर पर हर साल इस गांव में होता है सामूहिक विवाह",
       "thumbnail": "https://i.ytimg.com/vi/HIauWkdd1eA/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=HIauWkdd1eA"
     },
@@ -358,7 +353,7 @@
       "likes_display": "—",
       "duration_sec": 117,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur News : भव्य देवी जात्रा का आयोजन | बमनी गांव में आस्था और परंपरा का अनूठा संगम",
       "thumbnail": "https://i.ytimg.com/vi/0ndXpLlI0nA/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=0ndXpLlI0nA"
     },
@@ -375,7 +370,7 @@
       "likes_display": "—",
       "duration_sec": 73,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur News: जिला अस्पताल के डॉक्टरों का धरना जारी | Collector से मुलाकात के बाद भी नहीं बनी बात",
       "thumbnail": "https://i.ytimg.com/vi/rdm41bY4z3s/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=rdm41bY4z3s"
     },
@@ -392,7 +387,7 @@
       "likes_display": "—",
       "duration_sec": 90,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur News : परेशानी का सबब बना सड़क निर्माण कार्य | सैकड़ों ट्रक कीचड़ में फंसे, चालक आक्रोशित",
       "thumbnail": "https://i.ytimg.com/vi/j3jYKuVND7o/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=j3jYKuVND7o"
     },
@@ -404,12 +399,12 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9719,
+      "views": 9723,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Heavy Rain in Narayanpur: तेज बारिश से तालाब बनीं सड़कें। पानी भरने से आवागमन बंद। देखिए..",
       "thumbnail": "https://i.ytimg.com/vi/eWHFSFtjqXg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=eWHFSFtjqXg"
     },
@@ -426,7 +421,7 @@
       "likes_display": "—",
       "duration_sec": 103,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur Flood News: बालेबेड़ा कैंप में अचानक आई बाढ़। 10 BSF जवान फंसे, Video Viral",
       "thumbnail": "https://i.ytimg.com/vi/Kko20g5ALiE/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Kko20g5ALiE"
     },
@@ -438,12 +433,12 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1266,
+      "views": 1268,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
       "stats_status": "fresh",
-      "yt_title": "",
+      "yt_title": "Narayanpur Flood News: बारिस म चिकपाल गांव जलमग्न। बाढ़ म फंसे 16 ग्रामीण के करे गिस रेस्क्यू",
       "thumbnail": "https://i.ytimg.com/vi/6KJ_8Xw2AC4/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=6KJ_8Xw2AC4"
     }
@@ -1105,131 +1100,5 @@
       "category": "Chhattisgarh",
       "source": "IBC24 News Portal"
     }
-  ],
-  "explore_abujhmad": {
-    "posts": [
-      {
-        "title": "आदिमपर जलप्रपात – अबूझमाड़ की छिपी हुई सुंदरता को जानें",
-        "excerpt": "Explore Abujhmad · Travel Journal AadimparWaterfall A journey into the untouched landscapes of Abujhmad, where flowing water, forest trails ",
-        "url": "https://exploreabujhmad.in/2682-2/",
-        "date": "2026-11-26",
-        "kind": "पोस्ट / गाइड",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-scaled.jpg"
-      },
-      {
-        "title": "Travel GUIDES",
-        "excerpt": "Explore Abujhmad · Travel Collection Travel Guides Every destination has a story. Find the routes, discover the journey and explore the unex",
-        "url": "https://exploreabujhmad.in/travel-diaries/",
-        "date": "2026-11-26",
-        "kind": "एक्सपीडिशन / पेज",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-scaled.jpg"
-      },
-      {
-        "title": "Aadimpar Waterfall – Discover the Hidden Beauty of Abujhmad",
-        "excerpt": "EXPLORE ABUJHMAD · TRAVEL JOURNAL AADIMPAR WATERFALL A journey through the unexplored landscapes of Abujhmad. Discover the route, the forest",
-        "url": "https://exploreabujhmad.in/aadimpar-waterfall-discover-the-hidden-beauty-of-abujhmad/",
-        "date": "2026-11-25",
-        "kind": "पोस्ट / गाइड",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-scaled.jpg"
-      },
-      {
-        "title": "abujhmad expedition",
-        "excerpt": "AN EXPLORATION INTO THE WILD ABUJHMADEXPEDITION Discover hidden waterfalls, explore untouched landscapes and experience the spirit of advent",
-        "url": "https://exploreabujhmad.in/abujhmad-expedition/",
-        "date": "2026-11-25",
-        "kind": "एक्सपीडिशन / पेज",
-        "image": ""
-      },
-      {
-        "title": "DESTINATIONS",
-        "excerpt": "destinations Waterfalls & Rivers Discover the beautiful waterfalls and flowing rivers of Abujhmad and Bastar. Explore peaceful natural surro",
-        "url": "https://exploreabujhmad.in/projects/",
-        "date": "2026-11-15",
-        "kind": "एक्सपीडिशन / पेज",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-rotated-1-edited-1-1024x717.jpg"
-      },
-      {
-        "title": "Services",
-        "excerpt": "Our Services DISCOVER ABUJHMAD Explore the beauty of the Nature Explore Abujhmad is dedicated to discovering and showcasing the untouched na",
-        "url": "https://exploreabujhmad.in/services/",
-        "date": "2026-11-15",
-        "kind": "एक्सपीडिशन / पेज",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/SAVE_20250709_143118-683x1024.jpg"
-      }
-    ],
-    "media": [
-      {
-        "title": "whatsapp image 2026 11 30 at 8.54.44 pm",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.54.44-PM-768x256.png",
-        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-54-44-pm-2/",
-        "date": "2026-11-30"
-      },
-      {
-        "title": "screenshot",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4790-1-768x1352.jpg",
-        "url": "https://exploreabujhmad.in/screenshot-2/",
-        "date": "2026-11-30"
-      },
-      {
-        "title": "1754417746874 (1)",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/1754417746874-1-768x512.jpg",
-        "url": "https://exploreabujhmad.in/1754417746874-1/",
-        "date": "2026-11-30"
-      },
-      {
-        "title": "whatsapp image 2026 11 30 at 8.48.41 pm",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-30-at-8.48.41-PM-768x314.jpeg",
-        "url": "https://exploreabujhmad.in/whatsapp-image-2026-11-30-at-8-48-41-pm/",
-        "date": "2026-11-30"
-      },
-      {
-        "title": "img 4539",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4539-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4539/",
-        "date": "2026-11-26"
-      },
-      {
-        "title": "img 4475",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4475-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/aadimpar-waterfall-discover-the-hidden-beauty-of-abujhmad/img_4475/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4349",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4349-2-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4349-3/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "dsc00868",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC00868-768x1152.jpg",
-        "url": "https://exploreabujhmad.in/dsc00868/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4343",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4343-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4343/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4492",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4492-1-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4492-2/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "dsc00938",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/DSC00938-768x512.jpg",
-        "url": "https://exploreabujhmad.in/dsc00938/",
-        "date": "2026-11-25"
-      },
-      {
-        "title": "img 4492",
-        "image": "https://exploreabujhmad.in/wp-content/uploads/2026/11/IMG_4492-768x1024.jpg",
-        "url": "https://exploreabujhmad.in/img_4492/",
-        "date": "2026-11-25"
-      }
-    ]
-  }
+  ]
 }

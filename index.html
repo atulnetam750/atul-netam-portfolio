@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
   <title>IBC24 बस्तर न्यूज़ नेटवर्क &amp; डिजिटल मीडिया पोर्टल — अतुल नेताम</title>
-  <meta name="description" content="बस्तर एवं नारायणपुर का आधिकारिक ग्राउंड रिपोर्टिंग न्यूज़ पोर्टल, लाइव वीडियो थियेटर, IBC24 ताज़ा खबरें, Explore Abujhmad और AI मीडिया कमांड।"/>
+  <meta name="description" content="बस्तर एवं नारायणपुर का आधिकारिक ग्राउंड रिपोर्टिंग न्यूज़ नेटवर्क, लाइव वीडियो थियेटर, IBC24 ताज़ा खबरें और AI मीडिया कमांड — अतुल नेताम।"/>
   <meta name="theme-color" content="#0b0c10"/>
   <meta name="color-scheme" content="dark light"/>
   <meta property="og:type" content="website"/>
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Atul Netam - Cameraman & Video Journalist (IBC24 News)"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="IBC24 बस्तर न्यूज़ नेटवर्क &amp; मीडिया पोर्टल"/>
-  <meta name="twitter:description" content="नारायणपुर व बस्तर लाइव ग्राउंड वीडियो रिपोर्ट्स, एनालिटिक्स एवं ताज़ा समाचार पोर्टल।"/>
+  <meta name="twitter:description" content="नारायणपुर व बस्तर लाइव ग्राउंड वीडियो रिपोर्ट्स एवं IBC24 ताज़ा समाचार पोर्टल।"/>
   <meta name="twitter:image" content="https://atulnetam750.github.io/atul-netam-portfolio/atul-photo.jpg"/>
   <link rel="canonical" href="https://atulnetam750.github.io/atul-netam-portfolio/"/>
   <link rel="manifest" href="./manifest.webmanifest"/>
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <meta name="keywords" content="IBC24 Bastar News, Narayanpur News Portal, Atul Netam, Bastar Sandesh, Explore Abujhmad, Video Journalist Chhattisgarh"/>
+  <meta name="keywords" content="IBC24 Bastar News, Narayanpur News Portal, Abujhmad News, Atul Netam, Bastar Sandesh, Video Journalist Chhattisgarh"/>
 
   <!-- Google SEO Structured Data (JSON-LD Website + Journalist) -->
   <script type="application/ld+json">
@@ -390,7 +390,8 @@
       color: var(--text-muted); font-weight: 500;
     }
     .ticker-items:hover { animation-play-state: paused; }
-    .ticker-items span { margin-right: 36px; }
+    .ticker-items span, .ticker-items a { margin-right: 36px; text-decoration: none; color: inherit; }
+    .ticker-items a:hover { color: #fff; text-decoration: underline; }
     .ticker-items b { color: var(--gold-light); }
     @keyframes tickerRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -415,9 +416,13 @@
     .nav-menu { display: flex; gap: 1.1rem; list-style: none; }
     .nav-menu a {
       color: var(--text-muted); text-decoration: none; font-size: 0.8rem; font-weight: 600;
-      transition: var(--ease); white-space: nowrap;
+      transition: var(--ease); white-space: nowrap; position: relative; padding: 4px 0;
     }
-    .nav-menu a:hover { color: var(--gold); }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--gold); }
+    .nav-menu a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+      background: var(--gold); border-radius: 2px;
+    }
     .nav-right { display: flex; align-items: center; gap: 8px; }
     .sync-pill {
       display: inline-flex; align-items: center; gap: 5px;
@@ -466,6 +471,15 @@
     .hub-title-area h1 span { color: var(--gold); }
     .hub-title-area p { font-size: 0.82rem; color: #cbd5e1; margin-top: 8px; line-height: 1.55; max-width: 640px; }
     .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .hero-stats-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    }
+    .hero-stat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; color: #cbd5e1; font-weight: 600;
+    }
+    .hero-stat-pill strong { color: var(--gold-light); font-weight: 800; }
     .hero-btn-primary {
       background: linear-gradient(135deg, var(--gold), #eab308);
       color: #000; text-decoration: none; font-weight: 800; font-size: 0.78rem;
@@ -493,6 +507,14 @@
     .hero-lead-badge { background: rgba(229,57,53,0.2); color: #fca5a5; border: 1px solid rgba(229,57,53,0.45); padding: 2px 8px; border-radius: 999px; }
     .hero-lead-body { display: flex; gap: 12px; align-items: center; }
     .hero-lead-img { width: 88px; height: 66px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #151926; border: 1px solid rgba(255,255,255,0.08); }
+    .hero-lead-fallback {
+      width: 88px; height: 66px; border-radius: 9px; flex-shrink: 0;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(229,57,53,0.28), rgba(245,192,66,0.18));
+      border: 1px solid rgba(245,192,66,0.28); color: var(--gold-light);
+      font-size: 0.65rem; font-weight: 800; text-align: center; padding: 4px;
+    }
+    .hero-lead-fallback.show { display: flex; }
     .hero-lead-title { font-size: 0.85rem; font-weight: 700; color: #f8fafc; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .hero-lead-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; }
     .news-more-wrap { text-align: center; margin-top: 14px; }
@@ -600,6 +622,7 @@
       border-radius: var(--r-sm); cursor: pointer; transition: var(--ease);
     }
     .pl-item:hover { background: var(--surface-hover); border-color: rgba(255, 255, 255, 0.14); }
+    .pl-item:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
     .pl-item.active { background: rgba(245, 192, 66, 0.12); border-color: var(--gold); }
     .pl-index { font-size: 0.72rem; font-weight: 800; color: var(--gold); min-width: 20px; }
     .pl-txt { flex: 1; min-width: 0; }
@@ -936,8 +959,8 @@
 <body id="top">
 
   <div id="progress-line"></div>
-  <div id="toast">लिंक कॉपी हो गया!</div>
-  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ऊपर जाएं">↑</button>
+  <div id="toast" role="status" aria-live="polite">लिंक कॉपी हो गया!</div>
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ऊपर जाएं" aria-label="ऊपर जाएं">↑</button>
 
   <!-- 1. CLEAN LIVE TICKER -->
   <div class="top-live-bar">
@@ -949,7 +972,7 @@
       <div class="ticker-items" id="liveTickerItems">
         <span><b>IBC24 नारायणपुर पोर्टल</b> — ताज़ा खबरें व 22+ ग्राउंड वीडियो रिपोर्ट्स ऑटो-अपडेट सक्रिय</span>
         <span><b>अतुल नेताम</b> — कैमरामैन एवं वीडियो जर्नलिस्ट (IBC24 News) | अबूझमाड़ व बस्तर कवरेज</span>
-        <span><b>YouTube लाइव एनालिटिक्स</b> — प्रत्येक रिपोर्ट के लाइव Views व Likes डैशबोर्ड पर उपलब्ध</span>
+        <span><b>लाइव ब्रॉडकास्ट सिंक</b> — हर 1 घंटे सर्वर सिंक + 5 मिनट ब्राउज़र लाइव RSS अपडेट सक्रिय</span>
         <span><b>IBC24 नारायणपुर पोर्टल</b> — ताज़ा खबरें व 22+ ग्राउंड वीडियो रिपोर्ट्स ऑटो-अपडेट सक्रिय</span>
         <span><b>अतुल नेताम</b> — कैमरामैन एवं वीडियो जर्नलिस्ट (IBC24 News) | अबूझमाड़ व बस्तर कवरेज</span>
       </div>
@@ -989,7 +1012,12 @@
         <div class="hub-title-area">
           <div class="hero-eyebrow"><span class="live-dot"></span> बस्तर &amp; अबूझमाड़ ग्राउंड नेटवर्क • 24×7 लाइव</div>
           <h1>बस्तर <span>लाइव न्यूज़ &amp; ग्राउंड रिपोर्टिंग</span> डिजिटल वेबसाइट</h1>
-          <p id="syncMetaLine">नारायणपुर और अबूझमाड़ से ताज़ा ग्राउंड वीडियो रिपोर्ट्स, IBC24 ब्रेकिंग समाचार, YouTube एनालिटिक्स एवं क्षेत्रीय पर्यटन मंच — अतुल नेताम द्वारा संचालित।</p>
+          <p id="syncMetaLine">नारायणपुर और अबूझमाड़ से ताज़ा ग्राउंड वीडियो रिपोर्ट्स, IBC24 ब्रेकिंग समाचार एवं त्वरित रिपोर्टिंग डेस्क — अतुल नेताम द्वारा संचालित।</p>
+          <div class="hero-stats-row">
+            <span class="hero-stat-pill">🎬 <strong id="heroVidCount">23+</strong> ग्राउंड वीडियो</span>
+            <span class="hero-stat-pill">📰 <strong id="heroNewsCount">82+</strong> ताज़ा खबरें</span>
+            <span class="hero-stat-pill">⚡ <strong id="heroViewCount">24×7</strong> लाइव सिंक</span>
+          </div>
           <div class="hero-cta-row">
             <a href="#videos" class="hero-btn-primary">▶ ग्राउंड रिपोर्ट्स देखें</a>
             <a href="#ibc-portal" class="hero-btn-secondary">📰 नारायणपुर ताज़ा खबरें</a>
@@ -1001,8 +1029,9 @@
             <span id="heroLeadTime" style="color:var(--gold-light)">ताज़ा अपडेट</span>
           </div>
           <div class="hero-lead-body">
-            <img id="heroLeadImg" class="hero-lead-img" src="https://images.ibc24.in/wp-content/uploads/2026/07/Chhattisgarh-Thana-Incharge-Suresh-Chandra-Yadav-Arrested_V_jpeg--340x200-4g.webp" alt="IBC24 Bastar Breaking Lead" loading="eager" referrerpolicy="no-referrer"/>
-            <div id="heroLeadTitle" class="hero-lead-title">Chhattisgarh Thana Incharge Arrested: नारायणपुर जिले में थाना प्रभारी गिरफ्तार, ज्यूडिशियल कस्टडी में जेल दाखिल</div>
+            <img id="heroLeadImg" class="hero-lead-img" src="https://images.ibc24.in/wp-content/uploads/2026/07/Chhattisgarh-Thana-Incharge-Suresh-Chandra-Yadav-Arrested_V_jpeg--340x200-4g.webp" alt="IBC24 Bastar Breaking Lead" loading="eager" referrerpolicy="no-referrer" onerror="this.style.display='none';document.getElementById('heroLeadFallback')?.classList.add('show');"/>
+            <div id="heroLeadFallback" class="hero-lead-fallback">IBC24<br/>नारायणपुर</div>
+            <div id="heroLeadTitle" class="hero-lead-title">बस्तर में नक्सली खत्म, अब जंगल उगल रहा है उनके छिपाए हथियार... नारायणपुर क्षेत्र से ताज़ा ग्राउंड अपडेट</div>
           </div>
           <div class="hero-lead-foot">
             <span id="heroLeadSource">IBC24 बस्तर ब्यूरो • लाइव सिंक</span>
@@ -1017,6 +1046,7 @@
       <div class="section-head" style="flex-wrap:wrap;gap:8px;">
         <h2 class="sec-title">वीडियो रिपोर्ट्स थियेटर (एड-मुक्त क्लीन प्लेयर)</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="vidShowingBadge" class="health-pill" style="border:1px solid var(--border-gold);color:var(--gold-light);background:rgba(245,192,66,0.08);border-radius:14px;padding:3px 10px;height:auto;">🎬 सभी वीडियो</span>
           <span id="vidSyncBadge" class="health-pill" style="border:1px solid rgba(74,222,128,0.35);border-radius:14px;padding:3px 10px;height:auto;">🔄 वीडियो सिंक हो रहे हैं...</span>
           <button type="button" onclick="loadAutoYtVideos(true)" class="add-proj-btn">🔄 रीफ्रेश</button>
           <a href="https://youtube.com/@AtulNetam" target="_blank" rel="noopener noreferrer" class="sec-action">YouTube चैनल ↗</a>
@@ -1025,23 +1055,23 @@
 
       <div class="toolbar-row">
         <div class="filter-pills" id="videoFilterPills">
-          <button class="f-pill active" onclick="setVideoFilter('all', this)">सभी (<span id="allVidCountBadge">23</span>)</button>
-          <button class="f-pill" onclick="setVideoFilter('ytlive', this)">🔴 लाइव IBC24 YouTube (<span id="ytLiveCount">1</span>)</button>
-          <button class="f-pill" onclick="setVideoFilter('mention', this)">★ कैमरामैन अतुल (5)</button>
-          <button class="f-pill" onclick="setVideoFilter('नक्सल एवं सुरक्षा', this)">नक्सल व सुरक्षा</button>
-          <button class="f-pill" onclick="setVideoFilter('चुनाव कवरेज', this)">चुनाव</button>
-          <button class="f-pill" onclick="setVideoFilter('बाढ़ एवं आपदा', this)">बाढ़ व आपदा</button>
-          <button class="f-pill" onclick="setVideoFilter('जन-सरोकार', this)">जन-सरोकार</button>
-          <button class="f-pill" onclick="setVideoFilter('संस्कृति एवं आयोजन', this)">संस्कृति</button>
+          <button type="button" class="f-pill active" onclick="setVideoFilter('all', this)">सभी (<span id="allVidCountBadge">23</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('ytlive', this)">🔴 लाइव IBC24 YouTube (<span id="ytLiveCount">1</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('mention', this)">★ कैमरामैन अतुल (<span id="mentionVidCount">5</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('नक्सल एवं सुरक्षा', this)">नक्सल व सुरक्षा (<span id="catNaxalCount">5</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('चुनाव कवरेज', this)">चुनाव (<span id="catElecCount">4</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('बाढ़ एवं आपदा', this)">बाढ़ व आपदा (<span id="catFloodCount">3</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('जन-सरोकार', this)">जन-सरोकार (<span id="catPublicCount">5</span>)</button>
+          <button type="button" class="f-pill" onclick="setVideoFilter('संस्कृति एवं आयोजन', this)">संस्कृति (<span id="catCultureCount">6</span>)</button>
         </div>
-        <input type="text" class="search-input" id="videoSearch" placeholder="🔍 वीडियो खोजें (नारायणपुर, अबूझमाड़, मुठभेड़)..." oninput="renderPlaylist()"/>
+        <input type="search" class="search-input" id="videoSearch" placeholder="🔍 वीडियो खोजें (नारायणपुर, अबूझमाड़, मुठभेड़)..." oninput="renderPlaylist()"/>
       </div>
 
       <div class="video-box-suite" id="videoSuiteBox">
         <!-- Video Player -->
         <div class="video-screen-container">
           <div class="video-player-embed">
-            <iframe id="mainYtPlayer"
+            <iframe id="mainYtPlayer" data-loaded-id="rZQpZJmWoqc"
               src="https://www.youtube-nocookie.com/embed/rZQpZJmWoqc?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&controls=1"
               title="IBC24 Ground Report"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -1052,11 +1082,11 @@
             <div class="np-top-row">
               <span class="np-tag" id="npBadge">कैमरामैन अतुल मेंशन</span>
               <div class="np-controls">
-                <button class="ctrl-btn" onclick="prevVideo()">⏮ पिछला</button>
-                <button class="ctrl-btn" onclick="nextVideo()">अगला ⏭</button>
-                <button class="ctrl-btn" onclick="toggleCinema()">🖥 थियेटर मोड</button>
-                <button class="ctrl-btn" onclick="copyCurrentVideo()">🔗 लिंक कॉपी</button>
-                <button class="ctrl-btn" onclick="shareCurrentVideo()">📤 शेयर</button>
+                <button type="button" class="ctrl-btn" onclick="prevVideo()">⏮ पिछला</button>
+                <button type="button" class="ctrl-btn" onclick="nextVideo()">अगला ⏭</button>
+                <button type="button" class="ctrl-btn" id="cinemaModeBtn" onclick="toggleCinema()">🖥 थियेटर मोड</button>
+                <button type="button" class="ctrl-btn" onclick="copyCurrentVideo()">🔗 लिंक कॉपी</button>
+                <button type="button" class="ctrl-btn" onclick="shareCurrentVideo()">📤 शेयर</button>
                 <a class="ctrl-btn" id="npWaShare" href="https://wa.me/?text=IBC24%20Ground%20Report%20-%20https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DrZQpZJmWoqc" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
                 <a class="ctrl-btn" id="npYtOpen" href="https://www.youtube.com/watch?v=rZQpZJmWoqc" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
               </div>
@@ -1094,7 +1124,7 @@
     <!-- SECTION 2: IBC24 NEWS PORTAL NARAYANPUR LIVE FEED -->
     <section id="ibc-portal" class="ibc-portal-box fx-reveal">
       <div class="section-head" style="flex-wrap:wrap;gap:8px;">
-        <h2 class="sec-title">IBC24 न्यूज़ पोर्टल — नारायणपुर की सभी ताज़ा खबरें (<span id="ibcAllCount">81</span>)</h2>
+        <h2 class="sec-title">IBC24 न्यूज़ पोर्टल — नारायणपुर की सभी ताज़ा खबरें (<span id="ibcAllCount">82</span>)</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <button type="button" onclick="syncLiveData(true)" class="add-proj-btn" style="background:rgba(16,185,129,0.16);color:#4ade80;border:1px solid rgba(74,222,128,0.35);">
             🔄 अभी लाइव सिंक करें
@@ -1104,12 +1134,12 @@
       </div>
       <div class="toolbar-row">
         <div class="filter-pills" id="ibcCatPills">
-          <button type="button" class="f-pill active" onclick="setIbcCatFilter('all', this)">सभी खबरें</button>
-          <button type="button" class="f-pill" onclick="setIbcCatFilter('narayanpur', this)">📍 नारायणपुर ब्यूरो</button>
-          <button type="button" class="f-pill" onclick="setIbcCatFilter('naxal', this)">🛡️ नक्सल व सुरक्षा</button>
-          <button type="button" class="f-pill" onclick="setIbcCatFilter('chhattisgarh', this)">🗺️ छत्तीसगढ़</button>
+          <button type="button" class="f-pill active" onclick="setIbcCatFilter('all', this)">सभी खबरें (<span id="ibcCatAllCount">82</span>)</button>
+          <button type="button" class="f-pill" onclick="setIbcCatFilter('narayanpur', this)">📍 नारायणपुर ब्यूरो (<span id="ibcCatNprCount">-</span>)</button>
+          <button type="button" class="f-pill" onclick="setIbcCatFilter('naxal', this)">🛡️ नक्सल व सुरक्षा (<span id="ibcCatNaxCount">-</span>)</button>
+          <button type="button" class="f-pill" onclick="setIbcCatFilter('chhattisgarh', this)">🗺️ छत्तीसगढ़ (<span id="ibcCatCgCount">-</span>)</button>
         </div>
-        <input type="text" class="search-input" id="ibcSearchInput" placeholder="🔍 नारायणपुर की खबर खोजें..." oninput="ibcNewsLimit=12;renderIbcNews()"/>
+        <input type="search" class="search-input" id="ibcSearchInput" placeholder="🔍 नारायणपुर की खबर खोजें..." oninput="ibcNewsLimit=12;renderIbcNews()"/>
       </div>
       <div style="font-size:0.73rem;color:var(--green);font-weight:600;margin-bottom:10px;" id="ibcFeedStatus">
         ● डबल ऑटो-अपडेट इनेबल्ड: हर 1 घंटे सर्वर सिंक + ब्राउज़र में हर 5 मिनट लाइव IBC24 RSS अपडेट
@@ -1318,14 +1348,15 @@
   </div>
 
   <!-- DIGITAL PRESS & VISITING CARD MODAL -->
-  <div id="id-modal" onclick="if(event.target===this) toggleIdModal()">
+  <div id="id-modal" role="dialog" aria-modal="true" aria-labelledby="id-modal-title" onclick="if(event.target===this) toggleIdModal()">
     <div class="id-modal-card">
       <button type="button" class="id-modal-close" onclick="toggleIdModal()" aria-label="Close">&times;</button>
       <span style="display:inline-block;background:var(--red);color:#fff;font-size:0.65rem;font-weight:800;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;">Digital Press & Business Card</span>
-      <h3 style="font-size:1.3rem;font-weight:800;color:#fff;margin-top:10px;">अतुल नेताम (Atul Netam)</h3>
+      <h3 id="id-modal-title" style="font-size:1.3rem;font-weight:800;color:#fff;margin-top:10px;">अतुल नेताम (Atul Netam)</h3>
       <p style="font-size:0.78rem;color:var(--gold);font-weight:700;margin-top:2px;">Cameraman & Video Journalist • IBC24 News</p>
       <div class="id-qr-box">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://atulnetam750.github.io/atul-netam-portfolio/" alt="Atul Netam Portfolio QR Code"/>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://atulnetam750.github.io/atul-netam-portfolio/" alt="Atul Netam IBC24 Digital Press Card QR Code" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"/>
+        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:#111;font-size:0.72rem;font-weight:700;text-align:center;">ऑफलाइन मोड:<br/>नीचे से नंबर सेव करें</div>
       </div>
       <p style="font-size:0.76rem;color:#d1d5db;line-height:1.5;margin-bottom:14px;">
         📞 +91 75877 76030 | +91 74893 00076<br/>
@@ -1357,15 +1388,15 @@
           <h4>सिस्टम एवं कंट्रोल</h4>
           <div class="site-footer-links">
             <a href="./admin/ultron-hud.html">⚡ STARK-4 AI Command</a>
-            <a href="https://exploreabujhmad.in/" target="_blank" rel="noopener noreferrer">🌿 Explore Abujhmad</a>
             <a href="https://www.ibc24.in/city/narayanpur" target="_blank" rel="noopener noreferrer">📰 IBC24 नारायणपुर</a>
             <a href="https://youtube.com/@AtulNetam" target="_blank" rel="noopener noreferrer">▶ YouTube चैनल</a>
+            <a href="#utility-controls">🎨 थीम &amp; ऐप इंस्टॉल</a>
           </div>
         </div>
       </div>
       <div class="site-footer-bottom">
         <span>© 2026 अतुल नेताम (Atul Netam) • कैमरामैन एवं वीडियो जर्नलिस्ट (IBC24 News Network) • नारायणपुर, बस्तर (छ.ग.)</span>
-        <span id="footerSyncStatus">⚡ ऑटो-अपडेट एवं ऑटो-फ़िक्सर सक्रिय • IBC24 नारायणपुर पोर्टल + YouTube Analytics लाइव सिंक</span>
+        <span id="footerSyncStatus">⚡ ऑटो-अपडेट एवं ऑटो-फ़िक्सर सक्रिय • IBC24 नारायणपुर न्यूज़ + YouTube ग्राउंड रिपोर्ट्स लाइव सिंक</span>
       </div>
     </div>
   </footer>
@@ -1438,9 +1469,12 @@
       if (!value || !String(value).trim()) return 'https://www.ibc24.in/city/narayanpur';
       try {
         const u = new URL(String(value).trim(), location.href);
-        const allowed = ['ibc24.in', 'www.ibc24.in', 'news.google.com', 'github.com', 'www.github.com', 'atulnetam750.github.io', 'exploreabujhmad.in', 'www.exploreabujhmad.in'];
+        const allowed = ['ibc24.in', 'www.ibc24.in', 'news.google.com', 'github.com', 'www.github.com', 'atulnetam750.github.io'];
         return u.protocol === 'https:' && allowed.includes(u.hostname) ? u.href : 'https://www.ibc24.in/city/narayanpur';
       } catch (_) { return 'https://www.ibc24.in/city/narayanpur'; }
+    }
+    function hasNumericLikes(v) {
+      return typeof v?.likes === 'number' && Number.isFinite(v.likes);
     }
     function safeExternalHttpsUrl(value, fallback = '') {
       const raw = String(value || '').trim();
@@ -1542,19 +1576,25 @@
       }
 
       const now = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-      const total = getAllTheaterVideos().length;
+      const pool = getAllTheaterVideos();
+      const total = pool.length;
       if (badge) badge.textContent = `✔ ${total} वीडियो लाइव (${now})`;
-      const allCountEl = document.getElementById('allVidCountBadge');
-      const liveCountEl = document.getElementById('ytLiveCount');
-      const navVidEl = document.getElementById('navVidCount');
-      if (allCountEl) allCountEl.textContent = String(total);
-      if (liveCountEl) liveCountEl.textContent = String(liveYtExtras.length);
-      if (navVidEl) navVidEl.textContent = String(total);
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+      setTxt('allVidCountBadge', total);
+      setTxt('ytLiveCount', liveYtExtras.length);
+      setTxt('navVidCount', total);
+      setTxt('heroVidCount', `${total}+`);
+      setTxt('mentionVidCount', pool.filter(v => v.mention).length);
+      setTxt('catNaxalCount', pool.filter(v => v.cat === 'नक्सल एवं सुरक्षा').length);
+      setTxt('catElecCount', pool.filter(v => v.cat === 'चुनाव कवरेज').length);
+      setTxt('catFloodCount', pool.filter(v => v.cat === 'बाढ़ एवं आपदा').length);
+      setTxt('catPublicCount', pool.filter(v => v.cat === 'जन-सरोकार').length);
+      setTxt('catCultureCount', pool.filter(v => v.cat === 'संस्कृति एवं आयोजन').length);
       renderPlaylist();
       if (manual) showToast(`YouTube से ${liveYtExtras.length} लाइव वीडियो अपडेट हुए!`);
     }
 
-    function selectVideo(videoId, autoplay = true) {
+    function selectVideo(videoId, autoplay = true, scrollIntoView = false) {
       const requestedId = safeVideoId(videoId);
       const pool = getAllTheaterVideos();
       const vid = pool.find(v => safeVideoId(v.id) && v.id === requestedId) || pool.find(v => safeVideoId(v.id)) || pool[0];
@@ -1578,7 +1618,7 @@
       document.getElementById('npTitle').textContent = `${vid.num}. ${vid.title}`;
       document.getElementById('npMeta').textContent = `${vid.date} • चैनल: ${vid.channel} • श्रेणी: ${vid.cat}`;
       document.getElementById('npViews').textContent = vid.views ? Number(vid.views).toLocaleString('en-IN') : 'Live Stream';
-      document.getElementById('npLikes').textContent = vid.likes !== null ? `${Number(vid.likes).toLocaleString('en-IN')} ❤️` : 'YouTube लाइव';
+      document.getElementById('npLikes').textContent = hasNumericLikes(vid) ? `${Number(vid.likes).toLocaleString('en-IN')} ❤️` : 'YouTube लाइव';
       document.getElementById('npChannel').textContent = vid.channel;
       document.getElementById('npDuration').textContent = fmtDuration(vid.duration_sec);
 
@@ -1586,25 +1626,48 @@
       document.getElementById('npYtOpen').href = ytUrl;
       document.getElementById('npWaShare').href = `https://wa.me/?text=${encodeURIComponent(vid.title + ' - IBC24 ग्राउंड रिपोर्ट: ' + ytUrl)}`;
 
-      renderPlaylist();
+      renderPlaylist(scrollIntoView);
+    }
+
+    function getFilteredTheaterVideos() {
+      const q = (document.getElementById('videoSearch')?.value || '').trim().toLowerCase();
+      return getAllTheaterVideos().filter(v => {
+        const matchCat = activeFilter === 'all'
+          || (activeFilter === 'ytlive' ? Boolean(v.isLiveYt)
+          : (activeFilter === 'mention' ? v.mention : v.cat === activeFilter));
+        const matchQ = !q || v.title.toLowerCase().includes(q) || v.date.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function resetVideoFilters() {
+      const searchEl = document.getElementById('videoSearch');
+      if (searchEl) searchEl.value = '';
+      const firstPill = document.querySelector('#videoFilterPills .f-pill');
+      setVideoFilter('all', firstPill);
     }
 
     function prevVideo() {
-      const pool = getAllTheaterVideos();
+      const filtered = getFilteredTheaterVideos();
+      const pool = filtered.length ? filtered : getAllTheaterVideos();
       const idx = pool.findIndex(v => v.id === currentVideoId);
-      const prev = pool[(idx - 1 + pool.length) % pool.length];
-      if (prev) selectVideo(prev.id, true);
+      const prev = pool[(idx <= 0 ? pool.length - 1 : idx - 1)];
+      if (prev) selectVideo(prev.id, true, true);
     }
 
     function nextVideo() {
-      const pool = getAllTheaterVideos();
+      const filtered = getFilteredTheaterVideos();
+      const pool = filtered.length ? filtered : getAllTheaterVideos();
       const idx = pool.findIndex(v => v.id === currentVideoId);
-      const next = pool[(idx + 1) % pool.length];
-      if (next) selectVideo(next.id, true);
+      const next = pool[(idx < 0 ? 0 : (idx + 1) % pool.length)];
+      if (next) selectVideo(next.id, true, true);
     }
 
     function toggleCinema() {
-      document.getElementById('videoSuiteBox').classList.toggle('cinema');
+      const suite = document.getElementById('videoSuiteBox');
+      const btn = document.getElementById('cinemaModeBtn');
+      const isCinema = suite.classList.toggle('cinema');
+      if (btn) btn.textContent = isCinema ? '🗗 सामान्य व्यू' : '🖥 थियेटर मोड';
     }
 
     async function copyCurrentVideo() {
@@ -1657,37 +1720,37 @@
       renderPlaylist();
     }
 
-    function renderPlaylist() {
-      const q = (document.getElementById('videoSearch').value || '').trim().toLowerCase();
+    function renderPlaylist(scrollActive = false) {
       const pool = getAllTheaterVideos();
-      const filtered = pool.filter(v => {
-        const matchCat = activeFilter === 'all'
-          || (activeFilter === 'ytlive' ? Boolean(v.isLiveYt)
-          : (activeFilter === 'mention' ? v.mention : v.cat === activeFilter));
-        const matchQ = !q || v.title.toLowerCase().includes(q) || v.date.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const filtered = getFilteredTheaterVideos();
+      const showBadge = document.getElementById('vidShowingBadge');
+      if (showBadge) showBadge.textContent = `🎬 दिखाए जा रहे: ${filtered.length} / ${pool.length}`;
 
       const container = document.getElementById('playlistContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.82rem;">कोई रिपोर्ट नहीं मिली</div>`;
+        container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:0.82rem;">कोई रिपोर्ट नहीं मिली<br/><button type="button" class="f-pill" style="margin-top:10px;border-color:var(--gold);color:var(--gold-light);" onclick="resetVideoFilters()">↻ फ़िल्टर रीसेट करें</button></div>`;
         return;
       }
 
       container.innerHTML = filtered.map(v => `
-        <div class="pl-item ${v.id === currentVideoId ? 'active' : ''}" onclick="selectVideo('${safeVideoId(v.id)}', true)">
+        <div class="pl-item ${v.id === currentVideoId ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${v.id === currentVideoId ? 'true' : 'false'}" onclick="selectVideo('${safeVideoId(v.id)}', true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectVideo('${safeVideoId(v.id)}', true);}">
           <span class="pl-index">${escapeHTML(String(v.num).padStart(2, '0'))}</span>
           <div class="pl-txt">
             <div class="pl-title">${escapeHTML(v.title)}</div>
             <div class="pl-meta-line">
               <span>${escapeHTML(v.date)}</span>
               <span>${v.isLiveYt ? '🔴 LIVE YT' : `👁️ ${Number(v.views || 0).toLocaleString('en-IN')}`}</span>
-              <span>${v.likes !== null ? `❤️ ${Number(v.likes || 0).toLocaleString('en-IN')}` : (v.isLiveYt ? '▶ चलाएं' : '❤️ —')}</span>
+              <span>${hasNumericLikes(v) ? `❤️ ${Number(v.likes).toLocaleString('en-IN')}` : (v.isLiveYt ? '▶ चलाएं' : '❤️ —')}</span>
             </div>
           </div>
           ${v.mention ? '<span class="pl-badge-mention">अतुल</span>' : (v.isLiveYt ? '<span class="pl-badge-mention" style="background:rgba(229,57,53,0.18);color:#fca5a5;border-color:rgba(229,57,53,0.4)">LIVE</span>' : '')}
         </div>
       `).join('');
+
+      if (scrollActive) {
+        const activeEl = container.querySelector('.pl-item.active');
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
     }
 
     let activeIbcCat = 'all';
@@ -1703,6 +1766,16 @@
       ibcNewsLimit += 12;
       renderIbcNews();
     }
+    function resetIbcNewsLimit() {
+      ibcNewsLimit = 12;
+      renderIbcNews();
+    }
+    function resetIbcFilters() {
+      const searchEl = document.getElementById('ibcSearchInput');
+      if (searchEl) searchEl.value = '';
+      const firstPill = document.querySelector('#ibcCatPills .f-pill');
+      setIbcCatFilter('all', firstPill);
+    }
     function updateHeroLeadStory(allNews) {
       const lead = (allNews || []).find(n => n && n.image) || (allNews || [])[0];
       if (!lead) return;
@@ -1710,19 +1783,35 @@
       const titleEl = document.getElementById('heroLeadTitle');
       const timeEl = document.getElementById('heroLeadTime');
       const imgEl = document.getElementById('heroLeadImg');
+      const fbEl = document.getElementById('heroLeadFallback');
       const srcEl = document.getElementById('heroLeadSource');
-      if (card) card.href = safeNewsUrl(lead.url);
+      const safeHref = safeNewsUrl(lead.url);
+      if (card) {
+        card.href = safeHref;
+        card.setAttribute('target', '_blank');
+        card.setAttribute('rel', 'noopener noreferrer');
+      }
       if (titleEl) titleEl.textContent = lead.title || '';
       if (timeEl) timeEl.textContent = lead.date || 'ताज़ा अपडेट';
       if (srcEl) srcEl.textContent = `${lead.source || 'IBC24 बस्तर ब्यूरो'} • लाइव सिंक`;
-      if (imgEl && lead.image) {
-        imgEl.style.display = 'block';
-        imgEl.src = safeImageUrl(lead.image);
+      const cleanImg = safeImageUrl(lead.image);
+      if (imgEl) {
+        if (cleanImg) {
+          imgEl.style.display = 'block';
+          imgEl.src = cleanImg;
+          if (fbEl) fbEl.classList.remove('show');
+        } else {
+          imgEl.style.display = 'none';
+          if (fbEl) fbEl.classList.add('show');
+        }
       }
     }
     function extractIbcArticleKey(url) {
       const m = String(url || '').match(/-(\d+)\.html/);
       return m ? m[1] : String(url || '').replace(/\/+$/, '').toLowerCase();
+    }
+    function isGenericNewsDate(val) {
+      return !val || /^(IBC24 ताज़ा|IBC24 नारायणपुर|IBC24 बस्तर|Google News|IBC24 नारायणपुर • ताज़ा अपडेट)$/i.test(String(val).trim());
     }
     function mergeIbcNewsList(primaryList, secondaryList) {
       const map = new Map();
@@ -1739,7 +1828,11 @@
           seenTitles.set(titleKey, key);
         } else {
           const prev = map.get(key) || map.get(existingKey);
-          if (prev && !prev.image && cleanImg) prev.image = cleanImg;
+          if (prev) {
+            if (!prev.image && cleanImg) prev.image = cleanImg;
+            if (isGenericNewsDate(prev.date) && !isGenericNewsDate(item.date)) prev.date = item.date;
+            if ((!prev.category || prev.category === 'Narayanpur') && item.category && item.category !== 'Narayanpur') prev.category = item.category;
+          }
         }
       });
       return Array.from(map.values());
@@ -1748,30 +1841,40 @@
       const wrap = document.getElementById('liveTickerItems');
       const items = (liveFeed.ibc24_narayanpur || []).slice(0, 5);
       if (!wrap || !items.length) return;
-      const chunks = items.map(n => `<span><b>IBC24 ताज़ा:</b> ${escapeHTML(n.title)}</span>`).join('');
+      const chunks = items.map(n => `<a href="${safeNewsUrl(n.url)}" target="_blank" rel="noopener noreferrer"><b>IBC24 ताज़ा:</b> ${escapeHTML(n.title)}</a>`).join('');
       wrap.innerHTML = chunks + chunks;
+    }
+
+    function matchesIbcCategory(n, cat) {
+      const hay = `${n.title || ''} ${n.category || ''} ${n.date || ''} ${n.url || ''}`.toLowerCase();
+      if (cat === 'narayanpur') return hay.includes('narayanpur') || hay.includes('नारायणपुर') || hay.includes('अबूझमाड़');
+      if (cat === 'naxal') return hay.includes('naxal') || hay.includes('नक्सल') || hay.includes('सरेंडर') || hay.includes('पुलिस') || hay.includes('bsf') || hay.includes('drg') || hay.includes('जवान');
+      if (cat === 'chhattisgarh') return (n.category || '').toLowerCase().includes('chhattisgarh') || hay.includes('छत्तीसगढ़') || hay.includes('बस्तर');
+      return true;
     }
 
     function renderIbcNews() {
       const allNews = liveFeed.ibc24_narayanpur || [];
       updateHeroLeadStory(allNews);
-      const countBadge = document.getElementById('ibcAllCount');
-      if (countBadge) countBadge.textContent = String(allNews.length);
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+      setTxt('ibcAllCount', allNews.length);
+      setTxt('ibcCatAllCount', allNews.length);
+      setTxt('ibcCatNprCount', allNews.filter(n => matchesIbcCategory(n, 'narayanpur')).length);
+      setTxt('ibcCatNaxCount', allNews.filter(n => matchesIbcCategory(n, 'naxal')).length);
+      setTxt('ibcCatCgCount', allNews.filter(n => matchesIbcCategory(n, 'chhattisgarh')).length);
+      setTxt('heroNewsCount', `${allNews.length}+`);
 
       const q = (document.getElementById('ibcSearchInput')?.value || '').trim().toLowerCase();
       const news = allNews.filter(n => {
         const hay = `${n.title || ''} ${n.category || ''} ${n.date || ''} ${n.url || ''}`.toLowerCase();
         if (q && !hay.includes(q)) return false;
-        if (activeIbcCat === 'narayanpur') return hay.includes('narayanpur') || hay.includes('नारायणपुर') || hay.includes('अबूझमाड़');
-        if (activeIbcCat === 'naxal') return hay.includes('naxal') || hay.includes('नक्सल') || hay.includes('सरेंडर') || hay.includes('पुलिस') || hay.includes('bsf') || hay.includes('drg') || hay.includes('जवान');
-        if (activeIbcCat === 'chhattisgarh') return (n.category || '').toLowerCase().includes('chhattisgarh') || hay.includes('छत्तीसगढ़') || hay.includes('बस्तर');
-        return true;
+        return matchesIbcCategory(n, activeIbcCat);
       });
 
       const grid = document.getElementById('ibcNewsGrid');
       const moreWrap = document.getElementById('ibcNewsMoreWrap');
       if (news.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted)">इस श्रेणी में कोई खबर नहीं मिली — <a href="https://www.ibc24.in/city/narayanpur" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">सीधे IBC24 पोर्टल पर देखें ↗</a></div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted)">इस श्रेणी में कोई खबर नहीं मिली — <button type="button" class="f-pill" style="margin:0 6px;border-color:var(--gold);color:var(--gold-light);" onclick="resetIbcFilters()">↻ सभी खबरें देखें</button> या <a href="https://www.ibc24.in/city/narayanpur" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">सीधे IBC24 पोर्टल पर देखें ↗</a></div>`;
         if (moreWrap) moreWrap.innerHTML = '';
         return;
       }
@@ -1800,9 +1903,14 @@
         `;
       }).join('');
       if (moreWrap) {
-        moreWrap.innerHTML = news.length > visibleNews.length
-          ? `<button type="button" class="news-more-btn" onclick="loadMoreIbcNews()">📰 और ताज़ा खबरें लोड करें (${visibleNews.length} / ${news.length})</button>`
-          : '';
+        const btns = [];
+        if (news.length > visibleNews.length) {
+          btns.push(`<button type="button" class="news-more-btn" onclick="loadMoreIbcNews()">📰 और ताज़ा खबरें लोड करें (${visibleNews.length} / ${news.length})</button>`);
+        }
+        if (ibcNewsLimit > 12) {
+          btns.push(`<button type="button" class="news-more-btn" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.18);color:var(--text-muted);" onclick="resetIbcNewsLimit()">▲ कम दिखाएं</button>`);
+        }
+        moreWrap.innerHTML = btns.join(' ');
       }
     }
 
@@ -1856,23 +1964,27 @@
       document.querySelectorAll('a[href^="tel:"]').forEach(tel => {
         tel.setAttribute('href', tel.getAttribute('href').replace(/[^\d+:]/g, ''));
       });
-      document.querySelectorAll('input, textarea, select').forEach(el => {
-        if (!el.classList.contains('wa-input') && !el.classList.contains('search-input') && el.type !== 'hidden' && el.dataset.noAutofix !== '1') {
-          el.classList.add('wa-input');
-          autoHealCount++;
-        }
-      });
       document.querySelectorAll('.ibc-card').forEach(card => {
         card.classList.add('glow-card');
       });
       updateHealthStatus();
     }
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.glow-card, .cmd-mini-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
 
-    // Live Auto-Sync Loader: validates remote feed, keeps last-known data, and never reports a false success.
+    // Live Auto-Sync Loader: validates remote feed, keeps last-known data, and merges fast RSS immediately.
     let syncInProgress = false;
+    let lastLiveSyncAt = 0;
     async function syncLiveData(manual = false) {
-      if (syncInProgress) return;
+      const nowMs = Date.now();
+      if (syncInProgress || (!manual && lastLiveSyncAt && nowMs - lastLiveSyncAt < 30000)) return;
       syncInProgress = true;
+      lastLiveSyncAt = nowMs;
       const badge = document.getElementById('navSyncBadge');
       if (manual && badge) badge.textContent = 'सिंक हो रहा है...';
       let syncOk = false;
@@ -1916,8 +2028,11 @@
         console.warn('Live feed sync failed; showing last known snapshot.', err);
       } finally {
         window.clearTimeout(timeoutId);
-        syncInProgress = false;
       }
+
+      const totalFeedViews = (liveFeed.videos || []).reduce((acc, v) => acc + (Number(v.views) || 0), 0);
+      const heroViewsEl = document.getElementById('heroViewCount');
+      if (heroViewsEl && totalFeedViews > 0) heroViewsEl.textContent = `${totalFeedViews.toLocaleString('en-IN')}+ Views`;
 
       const parsedDate = liveFeed.updated_at ? new Date(liveFeed.updated_at) : null;
       const timeStr = parsedDate && !Number.isNaN(parsedDate.getTime())
@@ -1935,9 +2050,9 @@
       selectVideo(currentVideoId, false);
       runAutoFixer();
 
-      // Live multi-source browser sync (IBC24 RSS + Direct AllOrigins scrape + Google News site:ibc24.in)
+      // Live multi-source browser sync (fast RSS sources update immediately; optional direct scrape runs non-blocking)
       async function fetchIbc24RssDirect() {
-        const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.ibc24.in/city/narayanpur/feed'), {}, 6500);
+        const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.ibc24.in/city/narayanpur/feed'), {}, 6000);
         if (!res.ok) return [];
         const data = await res.json();
         if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
@@ -1956,7 +2071,7 @@
       }
 
       async function fetchGoogleNewsIBC24() {
-        const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss/search?q=site:ibc24.in+narayanpur&hl=hi&gl=IN&ceid=IN:hi'), {}, 6500);
+        const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss/search?q=site:ibc24.in+narayanpur&hl=hi&gl=IN&ceid=IN:hi'), {}, 6000);
         if (!res.ok) return [];
         const data = await res.json();
         if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
@@ -1971,7 +2086,7 @@
       }
 
       async function scrapeDirectIBC24() {
-        const res = await fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent('https://www.ibc24.in/city/narayanpur'), {}, 6500);
+        const res = await fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent('https://www.ibc24.in/city/narayanpur'), {}, 3500);
         if (!res.ok) return [];
         const json = await res.json();
         if (!json.contents) return [];
@@ -1999,43 +2114,49 @@
         return out;
       }
 
-      const ibcStatus = document.getElementById('ibcFeedStatus');
-      if (ibcStatus) ibcStatus.textContent = '🔄 मल्टी-सोर्स IBC24 नारायणपुर खबरें सिंक हो रही हैं...';
-      try {
-        const [r1, r2, r3] = await Promise.allSettled([
-          fetchIbc24RssDirect(),
-          fetchGoogleNewsIBC24(),
-          scrapeDirectIBC24()
-        ]);
-        // Prioritize IBC24 Direct/RSS (with real news thumbnails) and archive before imageless Google News
-        const withThumbsFirst = [
-          ...(r1.status === 'fulfilled' ? r1.value : []),
-          ...(r3.status === 'fulfilled' ? r3.value : [])
-        ];
+      function applyMergedNews(primaryItems, fallbackItems = []) {
         let cachedPrev = [];
         try {
           const rawCached = JSON.parse(localStorage.getItem('cached_ibc24_news') || '[]');
           if (Array.isArray(rawCached)) cachedPrev = rawCached.map(n => ({ ...n, image: safeImageUrl(n.image) }));
         } catch (e) {}
         const archived = mergeIbcNewsList(liveFeed.ibc24_narayanpur || [], cachedPrev);
-        const gNews = r2.status === 'fulfilled' ? r2.value : [];
-        const combinedLive = mergeIbcNewsList(withThumbsFirst, mergeIbcNewsList(archived, gNews));
+        const combinedLive = mergeIbcNewsList(primaryItems, mergeIbcNewsList(archived, fallbackItems));
         if (combinedLive.length > 0) {
           liveFeed.ibc24_narayanpur = combinedLive;
           try { localStorage.setItem('cached_ibc24_news', JSON.stringify(combinedLive.slice(0, 80))); } catch (e) {}
-          if (withThumbsFirst.length > 0 || gNews.length > 0) syncOk = true;
+          if (primaryItems.length > 0 || fallbackItems.length > 0) syncOk = true;
         }
         const nowTime = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
+        const ibcStatus = document.getElementById('ibcFeedStatus');
         if (ibcStatus) ibcStatus.textContent = `✔ लाइव अपडेटेड (${nowTime}) • कुल ${(liveFeed.ibc24_narayanpur || []).length} नारायणपुर खबरें उपलब्ध`;
         renderIbcNews();
         updateNewsTicker();
         runAutoFixer();
-      } catch (e) {}
+      }
+
+      const ibcStatus = document.getElementById('ibcFeedStatus');
+      if (ibcStatus) ibcStatus.textContent = '🔄 मल्टी-सोर्स IBC24 नारायणपुर खबरें सिंक हो रही हैं...';
+      try {
+        const directScrapePromise = scrapeDirectIBC24();
+        const [r1, r2] = await Promise.allSettled([fetchIbc24RssDirect(), fetchGoogleNewsIBC24()]);
+        const rssItems = r1.status === 'fulfilled' ? r1.value : [];
+        const gNews = r2.status === 'fulfilled' ? r2.value : [];
+        applyMergedNews(rssItems, gNews);
+
+        const r3 = await Promise.allSettled([directScrapePromise]);
+        if (r3[0]?.status === 'fulfilled' && r3[0].value.length > 0) {
+          applyMergedNews(r3[0].value);
+        }
+      } catch (e) {
+      } finally {
+        syncInProgress = false;
+      }
 
       if (manual) showToast(syncOk ? 'डेटा सफलतापूर्वक अपडेट हुआ' : 'कनेक्शन नहीं मिला — पिछला डेटा दिखाया जा रहा है');
     }
 
-    // Clean Scroll Reveal + Back-to-Top Toggle (Lightweight & Battery-Friendly)
+    // Clean Scroll Reveal + Nav Scroll-Spy + Back-to-Top Toggle (Lightweight & Battery-Friendly)
     (function initScrollUI() {
       const revObs = new IntersectionObserver((entries) => {
         entries.forEach(en => {
@@ -2046,6 +2167,20 @@
         });
       }, { threshold: 0.06 });
       document.querySelectorAll('.fx-reveal').forEach(el => revObs.observe(el));
+
+      const navLinks = Array.from(document.querySelectorAll('.nav-menu a[href^="#"]'));
+      const spySections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if (spySections.length) {
+        const spyObs = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              const id = '#' + en.target.id;
+              navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+        spySections.forEach(sec => spyObs.observe(sec));
+      }
 
       const topBtn = document.getElementById('backToTop');
       window.addEventListener('scroll', () => {
@@ -2136,14 +2271,14 @@
       const data = collectContactFields();
       if (!data) return;
       const contactLine = `%0A*संपर्क:* ${encodeURIComponent(data.contact || 'नहीं दिया')}`;
-      const text = `*पोर्टफोलियो से नया संदेश (Atul Netam)*%0A%0A*नाम:* ${encodeURIComponent(data.name)}${contactLine}%0A*विषय:* ${encodeURIComponent(data.topic)}%0A*संदेश:* ${encodeURIComponent(data.message)}`;
+      const text = `*IBC24 बस्तर वेबसाइट से नया संदेश (Atul Netam)*%0A%0A*नाम:* ${encodeURIComponent(data.name)}${contactLine}%0A*विषय:* ${encodeURIComponent(data.topic)}%0A*संदेश:* ${encodeURIComponent(data.message)}`;
       window.open(`https://wa.me/917587776030?text=${text}`, '_blank', 'noopener,noreferrer');
       showToast('WhatsApp चैट खुल रही है!');
     }
     function sendViaEmail() {
       const data = collectContactFields();
       if (!data) return;
-      const subject = encodeURIComponent(`[Portfolio] ${data.topic} - ${data.name}`);
+      const subject = encodeURIComponent(`[IBC24 Bastar Website] ${data.topic} - ${data.name}`);
       const contactLine = `संपर्क: ${data.contact || 'नहीं दिया'}\n`;
       const body = encodeURIComponent(`नमस्ते अतुल नेताम जी,\n\nनाम: ${data.name}\n${contactLine}विषय: ${data.topic}\n\nसंदेश:\n${data.message}`);
       window.location.href = `mailto:atulnetam5@gmail.com?subject=${subject}&body=${body}`;
@@ -2167,6 +2302,14 @@
     updateLiveClock();
     setInterval(updateLiveClock, 1000);
 
+    function getWeatherEmoji(code) {
+      if (code === 0) return '☀️';
+      if (code <= 3) return '⛅';
+      if (code <= 48) return '🌫️';
+      if (code <= 67 || (code >= 80 && code <= 82)) return '🌧️';
+      if (code >= 95) return '⛈️';
+      return '🌤️';
+    }
     async function loadNarayanpurWeather() {
       const el = document.getElementById('live-weather');
       if (!el) return;
@@ -2175,18 +2318,26 @@
         if (!res.ok) throw new Error('Weather HTTP ' + res.status);
         const data = await res.json();
         if (data?.current_weather?.temperature !== undefined) {
-          el.textContent = `🌡️ नारायणपुर: ${Math.round(data.current_weather.temperature)}°C`;
+          const ico = getWeatherEmoji(Number(data.current_weather.weathercode));
+          el.textContent = `${ico} नारायणपुर: ${Math.round(data.current_weather.temperature)}°C`;
         }
       } catch (e) {
         el.textContent = '📍 नारायणपुर, बस्तर';
       }
     }
 
-    // 8. Digital Press Card Modal & One-Click vCard (.vcf) Contact Download
+    // 8. Digital Press Card Modal, Escape Handlers & One-Click vCard (.vcf) Contact Download
     function toggleIdModal() {
       const modal = document.getElementById('id-modal');
       if (modal) modal.classList.toggle('open');
     }
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const modal = document.getElementById('id-modal');
+      if (modal && modal.classList.contains('open')) modal.classList.remove('open');
+      const suite = document.getElementById('videoSuiteBox');
+      if (suite && suite.classList.contains('cinema')) toggleCinema();
+    });
     function downloadVCard() {
       const vcard = [
         'BEGIN:VCARD',
