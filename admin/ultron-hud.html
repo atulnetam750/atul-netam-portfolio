@@ -263,84 +263,6 @@
       .ai-grid { grid-template-columns: 1fr; }
     }
 
-    /* AUTONOMOUS SOFTWARE AGENCY MATRIX */
-    .agency-matrix {
-      background: var(--card-bg);
-      border: 1.5px solid rgba(0, 240, 255, 0.45);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.08);
-    }
-    .agency-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 12px;
-    }
-    .agency-head h2 {
-      font-size: 1.05rem;
-      color: var(--jarvis-cyan);
-      letter-spacing: 0.6px;
-    }
-    .agency-head p {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-    .agency-kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .agency-kpi {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(0, 240, 255, 0.22);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .agency-kpi strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--jarvis-cyan);
-    }
-    .agency-kpi span {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .agency-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .agency-tab {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.72rem;
-    }
-    .agency-tab.active {
-      background: var(--jarvis-cyan);
-      color: #000;
-      border-color: var(--jarvis-cyan);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
-    }
-    .agency-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
     .agency-input, .agency-select {
       background: #02050d;
       color: var(--text-main);
@@ -351,57 +273,12 @@
       min-width: 170px;
       flex: 1 1 200px;
     }
-    .agency-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 10px;
-      max-height: 540px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .ag-item {
-      background: rgba(7, 12, 24, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ag-item:hover { border-color: rgba(0, 240, 255, 0.45); }
     .ag-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-    }
-    .ag-pill {
-      font-size: 0.64rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: rgba(0, 240, 255, 0.14);
-      color: var(--jarvis-cyan);
-    }
-    .ag-pill.sev-critical { background: rgba(255, 42, 75, 0.22); color: #ff6b81; }
-    .ag-pill.sev-high { background: rgba(255, 170, 0, 0.2); color: #fbbf24; }
-    .ag-pill.sev-medium { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
-    .ag-pill.sev-low { background: rgba(37, 211, 102, 0.16); color: #4ade80; }
-    .ag-title { font-size: 0.85rem; font-weight: 700; color: #fff; }
-    .ag-sub { font-size: 0.7rem; color: var(--friday-gold); }
-    .ag-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.42; word-break: break-word; }
-    .ag-code {
-      font-size: 0.68rem;
-      background: #010308;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
-      padding: 6px 8px;
-      color: #a5f3fc;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
     }
     .ag-btn {
       padding: 6px 10px;
@@ -410,10 +287,6 @@
       color: var(--jarvis-cyan);
       border: 1px solid rgba(0, 240, 255, 0.35);
       border-radius: 6px;
-    }
-    .agency-more {
-      margin-top: 12px;
-      text-align: center;
     }
     .prompt-modal {
       position: fixed;
@@ -463,6 +336,7 @@
     <div class="root-actions">
       <a class="btn-back" href="../">← वेबसाइट होम</a>
       <button type="button" class="btn-rebuild" id="btnSpawnAi" onclick="openAiForge()">🧬 + CREATE AI</button>
+      <button type="button" class="ag-btn" onclick="exportForgedAIsJson()" style="padding:9px 14px;">📦 EXPORT FORGED AIs</button>
       <button type="button" class="btn-rebuild" id="btnRebuildAll" onclick="jarvisRebuildAll(this)">🔄 J.A.R.V.I.S. FULL REBUILD</button>
       <button type="button" class="btn-repair" onclick="runUltronSelfHeal()">⚡ ULTRON AUTO-REPAIR</button>
       <button type="button" class="btn-wa" onclick="sendWhatsAppStatus()">📲 WHATSAPP REPORT</button>
@@ -470,49 +344,6 @@
   </div>
 
   <div class="ai-grid" id="sovereign-grid"></div>
-
-  <section class="agency-matrix" aria-label="Autonomous Software Agency Command Matrix">
-    <div class="agency-head">
-      <div>
-        <h2>🤖 AUTONOMOUS SOFTWARE AGENCY — FULL DATA MATRIX</h2>
-        <p id="agency-sync-meta">Loading 749 Agents, 2,071 Skills, 132 Security Rules, 2,425 Public APIs &amp; Failover Orchestrator...</p>
-      </div>
-      <div class="root-actions">
-        <button type="button" class="ag-btn" onclick="exportForgedAIsJson()">📦 EXPORT FORGED AIs</button>
-        <button type="button" class="btn-repair" onclick="runAgencyAutoDelete()" title="Fired/Probation Agents और असुरक्षित HTTP APIs को ऑटो-डिलीट करें">🧹 AUTO-DELETE FLAGGED</button>
-        <button type="button" class="ag-btn" id="btnRestoreAgency" style="display:none;border-color:rgba(255,170,0,0.5);color:#fbbf24;" onclick="restoreAgencyPurged()">♻️ RESTORE (<span id="ag-purged-count">0</span>)</button>
-        <button type="button" class="ag-btn" onclick="reloadAgencyMatrix()">🔄 REFRESH DATA</button>
-      </div>
-    </div>
-
-    <div class="agency-kpis" id="agency-kpis">
-      <div class="agency-kpi"><strong id="kpi-agents-total">749</strong><span>Specialists</span></div>
-      <div class="agency-kpi"><strong id="kpi-divisions-total">33 / 174</strong><span>Divisions / Teams</span></div>
-      <div class="agency-kpi"><strong id="kpi-skills-total">2,071</strong><span>Self-Tested Skills</span></div>
-      <div class="agency-kpi"><strong id="kpi-rules-total">132 + 12</strong><span>Sec + Secret Rules</span></div>
-      <div class="agency-kpi"><strong id="kpi-apis-total">2,425</strong><span>Public APIs</span></div>
-      <div class="agency-kpi"><strong id="kpi-provider-active">GROQ</strong><span id="kpi-provider-label">Active / 8 Providers</span></div>
-    </div>
-
-    <div class="agency-tabs" role="tablist">
-      <button type="button" class="agency-tab active" data-ag-tab="agents" onclick="switchAgencyTab('agents', this)">🤖 Agents (<span id="tab-cnt-agents">749</span>)</button>
-      <button type="button" class="agency-tab" data-ag-tab="skills" onclick="switchAgencyTab('skills', this)">⚡ Skills (<span id="tab-cnt-skills">2,071</span>)</button>
-      <button type="button" class="agency-tab" data-ag-tab="security" onclick="switchAgencyTab('security', this)">🛡️ Security (<span id="tab-cnt-rules">132</span>) &amp; HR</button>
-      <button type="button" class="agency-tab" data-ag-tab="pipeline" onclick="switchAgencyTab('pipeline', this)">🔄 Failover &amp; Pipeline</button>
-      <button type="button" class="agency-tab" data-ag-tab="apis" onclick="switchAgencyTab('apis', this)">🌐 Public APIs (<span id="tab-cnt-apis">2,425</span>)</button>
-    </div>
-
-    <div class="agency-controls">
-      <input type="search" id="ag-search" class="agency-input" placeholder="Search agents, skills, CWE rules, providers or APIs..." oninput="onAgencyFilterChange()" />
-      <select id="ag-filter" class="agency-select" onchange="onAgencyFilterChange()">
-        <option value="">All Categories</option>
-      </select>
-      <span class="ag-pill" id="ag-result-count" style="padding:8px 12px;align-self:center;">Loading...</span>
-    </div>
-
-    <div class="agency-list" id="agency-list"></div>
-    <div class="agency-more" id="agency-more"></div>
-  </section>
 
   <div class="prompt-modal" id="prompt-modal" role="dialog" aria-modal="true" aria-labelledby="prompt-modal-title" onclick="if(event.target===this) closePromptModal()">
     <div class="prompt-box">
@@ -535,13 +366,13 @@
         <button type="button" class="btn-purge" onclick="closeAiForge()">✕ CLOSE</button>
       </div>
       <p style="font-size:0.74rem;color:var(--text-muted);line-height:1.45;">
-        J.A.R.V.I.S. अपनी ज़रूरत या आपके निर्देश के अनुसार तुरंत नया Specialist AI (Live Card + Agency Agent + .MD System Prompt) बना और डिप्लॉय कर सकता है।
+        J.A.R.V.I.S. अपनी ज़रूरत या आपके निर्देश के अनुसार तुरंत नया Specialist AI (Live Sovereign Card + .MD System Prompt) बना और डिप्लॉय कर सकता है।
       </p>
       <input type="text" id="forge-need" class="agency-input" style="flex:none;width:100%;" placeholder="नए AI का काम लिखें (उदा: Narayanpur Fact-Checker AI / Breaking SEO Bot)..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitAiForge(false);}" />
       <div id="forge-feedback" style="display:none;font-size:0.72rem;color:#ffaa00;font-weight:600;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <select id="forge-division" class="agency-select">
-          <option value="auto">🤖 Auto-Select Best Division (33 Divisions)</option>
+          <option value="auto">🤖 Auto-Select Best Division</option>
         </select>
         <select id="forge-model" class="agency-select">
           <option value="auto-failover">⚡ Auto-Failover (Gemini -> Groq -> Llama)</option>
@@ -838,11 +669,6 @@
 
       logRoot("J.A.R.V.I.S.", `PERMANENT TERMINATION EXECUTED: "${targetId}" को सिस्टम से हमेशा के लिए हटा दिया गया है।`, "#ff2a4b");
       renderSovereignGrid();
-      if (typeof updateAgencyKpis === "function") updateAgencyKpis();
-      if (typeof AG !== "undefined" && AG.tab === "agents") {
-        populateAgencyFilter();
-        renderAgencyTab();
-      }
     }
 
     async function jarvisRebuildNode(targetId) {
@@ -893,7 +719,7 @@
     async function runUltronSelfHeal() {
       const purged = getPurgedList();
       let corruptFixed = 0;
-      ["cached_yt_videos", "cached_ibc24_news", "JARVIS_PERMANENT_PURGED_NODES_V1", "JARVIS_FORGED_AI_NODES_V1", "JARVIS_OMEGA_NEURAL_BRAIN_V9", AGENCY_PURGE_KEY].forEach(k => {
+      ["cached_yt_videos", "cached_ibc24_news", "JARVIS_PERMANENT_PURGED_NODES_V1", "JARVIS_FORGED_AI_NODES_V1", "JARVIS_OMEGA_NEURAL_BRAIN_V9"].forEach(k => {
         try {
           const v = localStorage.getItem(k);
           if (v) JSON.parse(v);
@@ -957,256 +783,19 @@
       renderSovereignGrid();
       logRoot("J.A.R.V.I.S.", "Root Control सक्रिय है। सक्रिय नोड्स का पूर्ण नियंत्रण मेरे पास है।", "#00f0ff");
       syncSovereignTelemetry();
-      initAgencyMatrix();
     });
 
-    /* ================= AUTONOMOUS SOFTWARE AGENCY CONTROLLER ================= */
-    const AGENCY_PURGE_KEY = "AGENCY_PURGED_ITEMS_V1";
-    const AG = {
-      tab: "agents",
-      limit: 48,
-      loaded: {},
-      rawPrompt: "",
-      debounceTimer: null,
-      forceReload: false
-    };
-
-    function getAgencyPurged() {
-      const empty = { agents: [], skills: [], rules: [], apis: [] };
-      try {
-        const raw = JSON.parse(localStorage.getItem(AGENCY_PURGE_KEY) || "null");
-        if (!raw || typeof raw !== "object") return empty;
-        return {
-          agents: Array.isArray(raw.agents) ? raw.agents : [],
-          skills: Array.isArray(raw.skills) ? raw.skills : [],
-          rules: Array.isArray(raw.rules) ? raw.rules : [],
-          apis: Array.isArray(raw.apis) ? raw.apis : []
-        };
-      } catch (_) {
-        return empty;
-      }
-    }
-
-    function saveAgencyPurged(data) {
-      try { localStorage.setItem(AGENCY_PURGE_KEY, JSON.stringify(data)); } catch (_) {}
-    }
-
-    function getAgencyPurgedTotal() {
-      const p = getAgencyPurged();
-      return p.agents.length + p.skills.length + p.rules.length + p.apis.length;
-    }
-
-    function apiKeyOf(apiObj) {
-      return `${apiObj?.name || ""}::${apiObj?.url || ""}`;
-    }
-
-    function updateAgencyKpis() {
-      const org = AG.loaded["data/org.json"];
-      const sk = AG.loaded["skills/index.json"];
-      const sec = AG.loaded["data/security-rules.json"];
-      const apis = AG.loaded["data/public-apis.json"];
-      const prov = AG.loaded["data/providers.json"];
-      const state = AG.loaded["data/state.json"];
-      const purged = getAgencyPurged();
-      const forged = getForgedNodes();
-
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
-
-      const activeAgents = org ? Math.max(0, (org.agents || []).filter(a => !purged.agents.includes(a.id)).length + forged.length) : null;
-      const activeSkills = sk ? Math.max(0, (sk.skills || []).filter(s => !purged.skills.includes(s.id)).length) : null;
-      const activeRules = sec ? Math.max(0, (sec.rules || []).filter(r => !purged.rules.includes(r.id)).length) : null;
-      const activeApis = apis ? Math.max(0, (apis.apis || []).filter(a => !purged.apis.includes(apiKeyOf(a))).length) : null;
-
-      if (activeAgents !== null) {
-        setTxt("kpi-agents-total", activeAgents.toLocaleString("en-IN"));
-        setTxt("tab-cnt-agents", activeAgents.toLocaleString("en-IN"));
-      }
-      if (org) {
-        const divCnt = Object.keys(org.divisions || {}).length;
-        const teamCnt = Number(org.total_teams || 174);
-        setTxt("kpi-divisions-total", `${divCnt} / ${teamCnt}`);
-      }
-      if (activeSkills !== null) {
-        setTxt("kpi-skills-total", activeSkills.toLocaleString("en-IN"));
-        setTxt("tab-cnt-skills", activeSkills.toLocaleString("en-IN"));
-      }
-      if (activeRules !== null && sec) {
-        setTxt("kpi-rules-total", `${activeRules} + ${Number(sec.secret_patterns_count || 12)}`);
-        setTxt("tab-cnt-rules", activeRules);
-      }
-      if (activeApis !== null) {
-        setTxt("kpi-apis-total", activeApis.toLocaleString("en-IN"));
-        setTxt("tab-cnt-apis", activeApis.toLocaleString("en-IN"));
-      }
-
-      const activeProv = prov?.active ? prov.active.toUpperCase() : "AUTO";
-      const totalProv = Array.isArray(prov?.providers) ? prov.providers.length : 8;
-      setTxt("kpi-provider-active", activeProv);
-      setTxt("kpi-provider-label", `Active / ${totalProv} Providers`);
-
-      const purgedTotal = getAgencyPurgedTotal();
-      setTxt("ag-purged-count", purgedTotal);
-      const restoreBtn = document.getElementById("btnRestoreAgency");
-      if (restoreBtn) restoreBtn.style.display = purgedTotal > 0 ? "inline-flex" : "none";
-
-      const metaEl = document.getElementById("agency-sync-meta");
-      if (metaEl && org && sec) {
-        metaEl.textContent = `Source: ArjunKheni/autonomous-software-agency | ${activeAgents ?? org.total_agents} Active Agents • ${Object.keys(org.divisions || {}).length} Divisions • ${activeRules ?? sec.total_rules} Rules • Provider: ${activeProv} (${state?.stage || "ready"})${purgedTotal ? ` • 🗑️ ${purgedTotal} Purged` : ""}`;
-      }
-    }
-
-    function safeUrl(raw) {
-      try {
-        const u = new URL(String(raw || ""));
-        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
-      } catch (_) {
-        return "#";
-      }
-    }
-
-    async function fetchAgencyJson(relPath) {
-      if (AG.loaded[relPath] && !AG.forceReload) return AG.loaded[relPath];
-      const bust = AG.forceReload ? `t=${Date.now()}` : "v=12";
-      const data = await fetchJsonQuick(`../agency-core/${relPath}?${bust}`, 12000);
-      AG.loaded[relPath] = data;
-      return data;
-    }
-
-    async function initAgencyMatrix() {
-      try {
-        const [org, perf, providers, state, tasks, projects, meta, sec, sk, apis] = await Promise.all([
-          fetchAgencyJson("data/org.json"),
-          fetchAgencyJson("data/performance.json"),
-          fetchAgencyJson("data/providers.json"),
-          fetchAgencyJson("data/state.json"),
-          fetchAgencyJson("data/tasks.json"),
-          fetchAgencyJson("data/projects.json"),
-          fetchAgencyJson("data/orchestrator-meta.json"),
-          fetchAgencyJson("data/security-rules.json"),
-          fetchAgencyJson("skills/index.json"),
-          fetchAgencyJson("data/public-apis.json")
-        ]);
-        AG.forceReload = false;
-        bindAgencyDelegation();
-        updateAgencyKpis();
-        await populateAgencyFilter();
-        await renderAgencyTab();
-        logRoot("AGENCY MATRIX", `${org.total_agents} Agents, ${sk.total || sk.skills?.length || 0} Skills, ${sec.total_rules} Security Rules और ${(apis.apis || []).length} Public APIs लोड हो गए।`, "#00f0ff");
-      } catch (err) {
-        AG.forceReload = false;
-        const metaEl = document.getElementById("agency-sync-meta");
-        if (metaEl) metaEl.textContent = "Agency Data Load Error: " + (err?.message || "Offline");
-      }
-    }
-
-    function deleteAgencyItem(kind, itemId, btnEl) {
-      if (btnEl && !btnEl.dataset.armed) {
-        btnEl.dataset.armed = "1";
-        btnEl.classList.add("armed");
-        btnEl.textContent = "⚠️ CONFIRM?";
-        const timerKey = `ag_${kind}_${itemId}`;
-        clearTimeout(armTimers[timerKey]);
-        armTimers[timerKey] = setTimeout(() => {
-          if (document.body.contains(btnEl)) {
-            delete btnEl.dataset.armed;
-            btnEl.classList.remove("armed");
-            btnEl.textContent = "🗑️ DELETE";
-          }
-        }, 3500);
-        return;
-      }
-      if (kind === "agents") {
-        const forged = getForgedNodes();
-        if (forged.some(f => f.id === itemId)) {
-          saveForgedNodes(forged.filter(f => f.id !== itemId));
-          renderSovereignGrid();
-          updateAgencyKpis();
-          populateAgencyFilter();
-          renderAgencyTab();
-          logRoot("AGENCY PURGE", `Self-Forged Agent "${itemId}" को स्थायी रूप से हटा दिया गया।`, "#ff2a4b");
-          return;
-        }
-      }
-      const purged = getAgencyPurged();
-      if (Array.isArray(purged[kind]) && !purged[kind].includes(itemId)) {
-        purged[kind].push(itemId);
-        saveAgencyPurged(purged);
-      }
-      updateAgencyKpis();
-      populateAgencyFilter();
-      renderAgencyTab();
-      logRoot("AGENCY PURGE", `${kind.toUpperCase()} आइटम "${itemId}" को Auto-Purge लिस्ट में हटाया गया।`, "#ff2a4b");
-    }
-
-    async function runAgencyAutoDelete() {
-      const perf = (await fetchAgencyJson("data/performance.json").catch(() => ({})))?.agents || {};
-      const apis = (await fetchAgencyJson("data/public-apis.json").catch(() => ({})))?.apis || [];
-      const purged = getAgencyPurged();
-      let flaggedAgents = 0;
-      let insecureApis = 0;
-
-      Object.entries(perf).forEach(([agentId, info]) => {
-        if ((info?.status === "fired" || info?.status === "probation") && !purged.agents.includes(agentId)) {
-          purged.agents.push(agentId);
-          flaggedAgents++;
-        }
-      });
-
-      apis.forEach(a => {
-        const key = apiKeyOf(a);
-        if (!a.https && !purged.apis.includes(key)) {
-          purged.apis.push(key);
-          insecureApis++;
-        }
-      });
-
-      saveAgencyPurged(purged);
-      updateAgencyKpis();
-      await populateAgencyFilter();
-      await renderAgencyTab();
-
-      if (flaggedAgents === 0 && insecureApis === 0) {
-        logRoot("J.A.R.V.I.S. AUTO-CLEAN", "पहले से सभी फ़्लैग्ड एजेंट्स (Fired/Probation) और असुरक्षित HTTP APIs साफ़ हैं — 0 नए आइटम हटाए गए।", "#25D366");
-      } else {
-        logRoot("J.A.R.V.I.S. AUTO-CLEAN", `ऑटो-डिलीट पूर्ण: ${flaggedAgents} Fired/Probation Agents + ${insecureApis} Non-HTTPS असुरक्षित APIs हटाए गए।`, "#ff2a4b");
-      }
-    }
-
-    async function restoreAgencyPurged() {
-      try { localStorage.removeItem(AGENCY_PURGE_KEY); } catch (_) {}
-      updateAgencyKpis();
-      await populateAgencyFilter();
-      await renderAgencyTab();
-      logRoot("AGENCY RESTORE", "Auto-Delete / Purge किए गए सभी Agency आइटम्स वापस रीस्टोर कर दिए गए।", "#25D366");
-    }
-
-    function bindAgencyDelegation() {
-      const listEl = document.getElementById("agency-list");
-      if (!listEl || listEl.dataset.delegated) return;
-      listEl.dataset.delegated = "1";
-      listEl.addEventListener("click", (e) => {
-        const promptBtn = e.target.closest("[data-open-prompt]");
-        if (promptBtn) {
-          openAgentPrompt(promptBtn.dataset.openPrompt);
-          return;
-        }
-        const assignBtn = e.target.closest("[data-assign-agent]");
-        if (assignBtn) {
-          triggerAI("JARVIS", `Dispatched task to ${assignBtn.dataset.assignAgent} (${assignBtn.dataset.assignTeam || "Agency"})`);
-          return;
-        }
-        const delBtn = e.target.closest("[data-delete-id]");
-        if (delBtn) {
-          deleteAgencyItem(delBtn.dataset.deleteKind, delBtn.dataset.deleteId, delBtn);
-        }
-      });
-    }
-
-    async function reloadAgencyMatrix() {
-      AG.loaded = {};
-      AG.forceReload = true;
-      await initAgencyMatrix();
-    }
+    const PROMPT_STATE = { id: "", raw: "" };
+    const CORE_FORGE_DIVISIONS = [
+      ["agt", "Autonomous Agents & Orchestration"],
+      ["aca", "Journalism & Fact-Check"],
+      ["sec", "Cybersecurity & Auditing"],
+      ["gro", "YouTube, SEO & Growth"],
+      ["fe", "Frontend & Web UI"],
+      ["be", "Backend & APIs"],
+      ["ops", "DevOps & Self-Healing"],
+      ["dat", "Data & Analytics"]
+    ];
 
     function exportForgedAIsJson() {
       const forged = getForgedNodes();
@@ -1226,386 +815,36 @@
       logRoot("J.A.R.V.I.S.", `${forged.length} Self-Forged AI कॉन्फ़िगरेशन JSON के रूप में एक्सपोर्ट किए गए।`, "#25D366");
     }
 
-    function switchAgencyTab(tab, btn) {
-      AG.tab = tab;
-      AG.limit = 48;
-      document.querySelectorAll(".agency-tab").forEach(b => b.classList.toggle("active", b === btn));
-      const searchEl = document.getElementById("ag-search");
-      if (searchEl) searchEl.value = "";
-      populateAgencyFilter();
-      renderAgencyTab();
-    }
-
-    function onAgencyFilterChange() {
-      clearTimeout(AG.debounceTimer);
-      AG.debounceTimer = setTimeout(() => {
-        AG.limit = 48;
-        renderAgencyTab();
-      }, 150);
-    }
-
-    function showMoreAgency() {
-      AG.limit += 48;
-      renderAgencyTab();
-    }
-
-    async function populateAgencyFilter() {
-      const sel = document.getElementById("ag-filter");
-      if (!sel) return;
-      const prevVal = sel.value;
-      const purged = getAgencyPurged();
-      let opts = ['<option value="">All Categories / Filter</option>'];
-      if (AG.tab === "agents") {
-        const org = AG.loaded["data/org.json"];
-        if (org?.divisions) {
-          const forged = getForgedNodes();
-          const divCounts = {};
-          (org.agents || []).filter(a => !purged.agents.includes(a.id)).forEach(a => {
-            divCounts[a.division] = (divCounts[a.division] || 0) + 1;
-          });
-          forged.forEach(fn => {
-            const dk = fn.division || "agt";
-            divCounts[dk] = (divCounts[dk] || 0) + 1;
-          });
-          const divEntries = Object.entries(org.divisions);
-          opts = [`<option value="">All ${divEntries.length} Divisions</option>`].concat(
-            divEntries.map(([k, d]) => `<option value="${esc(k)}">${esc(d.label)} (${divCounts[k] || 0})</option>`)
-          );
-        }
-      } else if (AG.tab === "skills") {
-        const sk = await fetchAgencyJson("skills/index.json").catch(() => null);
-        if (sk?.categories) {
-          const catCounts = {};
-          (sk.skills || []).filter(s => !purged.skills.includes(s.id)).forEach(s => {
-            catCounts[s.category] = (catCounts[s.category] || 0) + 1;
-          });
-          const cats = Object.keys(sk.categories);
-          opts = [`<option value="">All ${cats.length} Skill Categories</option>`].concat(
-            cats.map(k => `<option value="${esc(k)}">${esc(k)} (${catCounts[k] || 0})</option>`)
-          );
-        }
-      } else if (AG.tab === "security") {
-        const sec = AG.loaded["data/security-rules.json"];
-        if (sec?.languages) {
-          opts = [`<option value="">All ${sec.languages.length} Languages</option>`].concat(
-            sec.languages.map(l => `<option value="${esc(l)}">${esc(l.toUpperCase())}</option>`)
-          );
-        }
-      } else if (AG.tab === "apis") {
-        const apis = await fetchAgencyJson("data/public-apis.json").catch(() => null);
-        if (Array.isArray(apis?.apis)) {
-          const activeApis = apis.apis.filter(a => !purged.apis.includes(apiKeyOf(a)));
-          const cats = Array.from(new Set(activeApis.map(a => a.category).filter(Boolean))).sort();
-          opts = [`<option value="">All ${cats.length} API Categories</option>`, `<option value="__NOAUTH__">✅ No-Auth + HTTPS Only</option>`, `<option value="__INSECURE__">⚠️ Non-HTTPS Only</option>`].concat(
-            cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`)
-          );
-        }
-      } else if (AG.tab === "pipeline") {
-        opts = [
-          '<option value="">All Sections (Providers + Stages + Tasks + Projects)</option>',
-          '<option value="providers">⚡ AI Providers & Failover Queue</option>',
-          '<option value="stages">🔄 13-Stage Pipeline Status</option>',
-          '<option value="tasks">📋 Active Tasks Ledger</option>',
-          '<option value="projects">🚀 Shipped Showcase Projects</option>'
-        ];
-      }
-      sel.innerHTML = opts.join("");
-      if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
-        sel.value = prevVal;
-      }
-    }
-
-    async function renderAgencyTab() {
-      const listEl = document.getElementById("agency-list");
-      const moreEl = document.getElementById("agency-more");
-      const countEl = document.getElementById("ag-result-count");
-      if (!listEl || !moreEl) return;
-      const setCount = (shown, total, label) => {
-        if (countEl) countEl.textContent = `${shown} / ${total} ${label}`;
-      };
-      const purged = getAgencyPurged();
-      const q = (document.getElementById("ag-search")?.value || "").trim().toLowerCase();
-      const f = document.getElementById("ag-filter")?.value || "";
-      moreEl.innerHTML = "";
-      listEl.innerHTML = '<div class="ag-item"><div class="ag-desc">Loading...</div></div>';
-
-      if (AG.tab === "agents") {
-        const org = await fetchAgencyJson("data/org.json");
-        const perf = (await fetchAgencyJson("data/performance.json"))?.agents || {};
-        const divs = org.divisions || {};
-        const forgedAgents = getForgedNodes().map(fn => ({
-          id: fn.id,
-          title: fn.title || fn.name,
-          division: fn.division || "agt",
-          team: fn.team || "J.A.R.V.I.S. Self-Forged Unit",
-          level: 2,
-          model: fn.model || "auto-failover",
-          tools: fn.tools || "Read, Grep, Glob, WebFetch",
-          focus: fn.desc,
-          isForged: true
-        }));
-        const allAgents = [...forgedAgents, ...(org.agents || []).filter(a => !purged.agents.includes(a.id))];
-        const items = allAgents.filter(a => {
-          if (f && a.division !== f) return false;
-          if (!q) return true;
-          return `${a.id} ${a.title} ${a.team} ${a.focus} ${a.division}`.toLowerCase().includes(q);
-        });
-        const slice = items.slice(0, AG.limit);
-        setCount(slice.length, items.length, "Agents");
-        listEl.innerHTML = slice.map(a => {
-          const divMeta = divs[a.division] || { label: a.division, color: "#00f0ff" };
-          const sc = perf[a.id];
-          const scoreBadge = sc ? ` | Score: ${Number(sc.score)} (${sc.status})` : "";
-          const flagged = sc && (sc.status === "fired" || sc.status === "probation");
-          return `
-            <div class="ag-item" style="${flagged ? "border-color:rgba(255,42,75,0.5);" : ""}">
-              <div>
-                <div class="ag-row">
-                  <span class="ag-pill" style="border:1px solid ${esc(divMeta.color)}">${esc(divMeta.label)}</span>
-                  <span class="ag-pill ${flagged ? "sev-critical" : ""}">${a.isForged ? "FORGED" : `L${Number(a.level ?? 0)}`} • ${esc(a.model || "sonnet")}</span>
-                </div>
-                <div class="ag-title" style="margin-top:6px;">${esc(a.title)}</div>
-                <div class="ag-sub">${esc(a.id)} • ${esc(a.team)}${esc(scoreBadge)}</div>
-                <div class="ag-desc" style="margin-top:5px;">${esc(a.focus)}</div>
-                <div class="ag-desc" style="margin-top:4px;color:#38bdf8;">Tools: ${esc(a.tools || "Read")}</div>
-              </div>
-              <div class="ag-row" style="margin-top:6px;">
-                <button type="button" class="ag-btn" data-open-prompt="${esc(a.id)}">📄 .MD</button>
-                <button type="button" class="ag-btn" data-assign-agent="${esc(a.id)}" data-assign-team="${esc(a.team)}">⚡ ASSIGN</button>
-                <button type="button" class="btn-purge" data-delete-kind="agents" data-delete-id="${esc(a.id)}">🗑️ DELETE</button>
-              </div>
-            </div>`;
-        }).join("") || '<div class="ag-item"><div class="ag-desc">No matching agents found.</div></div>';
-        if (items.length > slice.length) {
-          moreEl.innerHTML = `<button type="button" class="ag-btn" onclick="showMoreAgency()">LOAD MORE AGENTS (${slice.length} / ${items.length})</button>`;
-        }
-      } else if (AG.tab === "skills") {
-        const skData = await fetchAgencyJson("skills/index.json");
-        const items = (skData.skills || []).filter(s => {
-          if (purged.skills.includes(s.id)) return false;
-          if (f && s.category !== f) return false;
-          if (!q) return true;
-          return `${s.id} ${s.title} ${s.description} ${s.category} ${(s.tags || []).join(" ")}`.toLowerCase().includes(q);
-        });
-        const slice = items.slice(0, AG.limit);
-        setCount(slice.length, items.length, "Skills");
-        listEl.innerHTML = slice.map(s => `
-          <div class="ag-item">
-            <div>
-              <div class="ag-row">
-                <span class="ag-pill">${esc(s.category)}</span>
-                <span class="ag-pill">${esc(s.kind || "deterministic")}</span>
-              </div>
-              <div class="ag-title" style="margin-top:6px;">${esc(s.title)}</div>
-              <div class="ag-sub">${esc(s.id)}</div>
-              <div class="ag-desc" style="margin-top:5px;">${esc(s.description)}</div>
-            </div>
-            <div>
-              <div class="ag-code">python3 -m skills run ${esc(s.id)} ${esc(s.inputs || "")}</div>
-              <div class="ag-row" style="margin-top:6px;justify-content:flex-end;">
-                <button type="button" class="btn-purge" data-delete-kind="skills" data-delete-id="${esc(s.id)}">🗑️ DELETE</button>
-              </div>
-            </div>
-          </div>`).join("") || '<div class="ag-item"><div class="ag-desc">No matching skills found.</div></div>';
-        if (items.length > slice.length) {
-          moreEl.innerHTML = `<button type="button" class="ag-btn" onclick="showMoreAgency()">LOAD MORE SKILLS (${slice.length} / ${items.length})</button>`;
-        }
-      } else if (AG.tab === "security") {
-        const sec = await fetchAgencyJson("data/security-rules.json");
-        const meta = await fetchAgencyJson("data/orchestrator-meta.json");
-        const rules = (sec.rules || []).filter(r => {
-          if (purged.rules.includes(r.id)) return false;
-          if (f && r.lang !== f) return false;
-          if (!q) return true;
-          return `${r.id} ${r.desc} ${r.lang} ${r.cwe} ${r.severity}`.toLowerCase().includes(q);
-        });
-        const hrCard = !f && (!q || "hr probation fire three strikes mistakes policy".includes(q))
-          ? `<div class="ag-item" style="border-color:rgba(255,42,75,0.45);">
-              <div>
-                <div class="ag-row"><span class="ag-pill sev-critical">HR ACCOUNTABILITY</span><span class="ag-pill">3 STRIKES</span></div>
-                <div class="ag-title" style="margin-top:6px;">Probation, Firing &amp; Successor Hiring</div>
-                <div class="ag-desc" style="margin-top:5px;">Probation after ${Number(meta.hr_policy?.probation_after_consecutive_bad_runs ?? 2)} bad runs | Fired after ${Number(meta.hr_policy?.fire_after_consecutive_bad_runs ?? 3)} bad runs or critical failure | Protected levels: ${esc((meta.hr_policy?.protected_levels || []).join(", "))}</div>
-                <div class="ag-code" style="margin-top:6px;">${Object.entries(meta.mistakes_table || {}).map(([k, v]) => `[${v.severity.toUpperCase()}] ${k}: ${v.lesson}`).join("\n")}</div>
-              </div>
-            </div>`
-          : "";
-        const secretsCard = !f && (!q || "secret guard key token redact pattern".includes(q))
-          ? `<div class="ag-item" style="border-color:rgba(255,170,0,0.45);">
-              <div>
-                <div class="ag-row"><span class="ag-pill sev-high">SECRETS GUARD</span><span class="ag-pill">${Number(sec.secret_patterns_count || 12)} PATTERNS</span></div>
-                <div class="ag-title" style="margin-top:6px;">Zero-Keys Repo Scanner</div>
-                <div class="ag-code" style="margin-top:6px;">${(sec.secret_patterns || []).map(p => `${p.id}: ${p.regex}`).join("\n")}</div>
-              </div>
-            </div>`
-          : "";
-        const slice = rules.slice(0, AG.limit);
-        setCount(slice.length, rules.length, "Rules");
-        listEl.innerHTML = hrCard + secretsCard + slice.map(r => `
-          <div class="ag-item">
-            <div>
-              <div class="ag-row">
-                <span class="ag-pill">${esc(r.lang.toUpperCase())} • ${esc(r.cwe)}</span>
-                <span class="ag-pill sev-${esc(r.severity)}">${esc(r.severity.toUpperCase())}</span>
-              </div>
-              <div class="ag-title" style="margin-top:6px;">${esc(r.id)}</div>
-              <div class="ag-desc" style="margin-top:4px;">${esc(r.desc)}</div>
-            </div>
-            <div>
-              <div class="ag-code">BAD: ${esc(r.bad)}\nFIX: ${esc(r.good)}</div>
-              <div class="ag-row" style="margin-top:6px;justify-content:flex-end;">
-                <button type="button" class="btn-purge" data-delete-kind="rules" data-delete-id="${esc(r.id)}">🗑️ DELETE</button>
-              </div>
-            </div>
-          </div>`).join("");
-        if (rules.length > slice.length) {
-          moreEl.innerHTML = `<button type="button" class="ag-btn" onclick="showMoreAgency()">LOAD MORE RULES (${slice.length} / ${rules.length})</button>`;
-        }
-      } else if (AG.tab === "pipeline") {
-        const [prov, state, tasks, projects, meta] = await Promise.all([
-          fetchAgencyJson("data/providers.json"),
-          fetchAgencyJson("data/state.json"),
-          fetchAgencyJson("data/tasks.json"),
-          fetchAgencyJson("data/projects.json"),
-          fetchAgencyJson("data/orchestrator-meta.json")
-        ]);
-        const cards = [];
-        if (!f || f === "providers") {
-          (prov.providers || []).forEach(p => {
-            const spec = (meta.provider_specs || {})[p.name] || {};
-            if (q && !`${p.name} ${p.label} ${p.status} ${spec.model || ""}`.toLowerCase().includes(q)) return;
-            cards.push(`
-              <div class="ag-item" style="border-color:${p.name === prov.active ? "var(--whatsapp-green)" : "rgba(255,255,255,0.12)"}">
-                <div class="ag-row">
-                  <span class="ag-pill">${esc(p.free ? "FREE TIER" : "PAID")}</span>
-                  <span class="ag-pill">${esc(p.status.toUpperCase())}</span>
-                </div>
-                <div class="ag-title" style="margin-top:6px;">${esc(p.label)}</div>
-                <div class="ag-sub">Model: ${esc(spec.model || "custom")} | Env: ${esc(spec.env_key || "local")}</div>
-                <div class="ag-desc">Calls: ${Number(p.calls || 0)} | Tokens In/Out: ${Number(p.tokens_in || 0)} / ${Number(p.tokens_out || 0)}${p.last_error ? " | Err: " + esc(p.last_error) : ""}</div>
-              </div>`);
-          });
-        }
-        if (!f || f === "stages") {
-          (state.stages || []).forEach(st => {
-            if (q && !`${st.name} ${st.owner} ${st.status}`.toLowerCase().includes(q)) return;
-            cards.push(`
-              <div class="ag-item">
-                <div class="ag-row">
-                  <span class="ag-pill">STAGE</span>
-                  <span class="ag-pill">${esc(st.status.toUpperCase())}</span>
-                </div>
-                <div class="ag-title" style="margin-top:6px;">${esc(st.name)}</div>
-                <div class="ag-sub">Owner: ${esc(st.owner)}</div>
-                <div class="ag-desc">${esc(st.started || "")} → ${esc(st.ended || "running")}</div>
-              </div>`);
-          });
-        }
-        if (!f || f === "tasks") {
-          (tasks.tasks || []).forEach(t => {
-            if (q && !`${t.id} ${t.title} ${t.assignee} ${t.stage}`.toLowerCase().includes(q)) return;
-            cards.push(`
-              <div class="ag-item">
-                <div class="ag-row">
-                  <span class="ag-pill">${esc(t.id)} • ${esc(t.division)}</span>
-                  <span class="ag-pill">${esc(t.status.toUpperCase())}</span>
-                </div>
-                <div class="ag-title" style="margin-top:6px;">${esc(t.title)}</div>
-                <div class="ag-sub">Assignee: ${esc(t.assignee)} (${esc(t.stage)})</div>
-              </div>`);
-          });
-        }
-        if (!f || f === "projects") {
-          (projects.projects || []).forEach(pr => {
-            if (q && !`${pr.name} ${pr.pitch} ${pr.category} ${pr.platform}`.toLowerCase().includes(q)) return;
-            cards.push(`
-              <div class="ag-item" style="border-color:var(--friday-gold)">
-                <div class="ag-row">
-                  <span class="ag-pill">${esc(pr.platform)} • ${esc(pr.category)}</span>
-                  <span class="ag-pill">Score ${esc(pr.score)}</span>
-                </div>
-                <div class="ag-title" style="margin-top:6px;">${esc(pr.name)}</div>
-                <div class="ag-desc">${esc(pr.pitch)}</div>
-                <div class="ag-sub">Tests: ${pr.tests?.passed ? "PASS" : "FAIL"} (${esc(pr.tests?.ran || "")}) | Date: ${esc(pr.date)}</div>
-              </div>`);
-          });
-        }
-        setCount(cards.length, cards.length, "Pipeline Items");
-        listEl.innerHTML = cards.join("") || '<div class="ag-item"><div class="ag-desc">No matching pipeline entries.</div></div>';
-      } else if (AG.tab === "apis") {
-        const apiData = await fetchAgencyJson("data/public-apis.json");
-        const items = (apiData.apis || []).filter(a => {
-          if (purged.apis.includes(apiKeyOf(a))) return false;
-          if (f === "__NOAUTH__" && !(a.auth === "none" && a.https)) return false;
-          if (f === "__INSECURE__" && a.https) return false;
-          if (f && f !== "__NOAUTH__" && f !== "__INSECURE__" && a.category !== f) return false;
-          if (!q) return true;
-          return `${a.name} ${a.description} ${a.category} ${a.auth}`.toLowerCase().includes(q);
-        });
-        const slice = items.slice(0, AG.limit);
-        setCount(slice.length, items.length, "APIs");
-        listEl.innerHTML = slice.map(a => {
-          const href = safeUrl(a.url);
-          const aKey = apiKeyOf(a);
-          return `
-            <div class="ag-item" style="${!a.https ? "border-color:rgba(255,170,0,0.4);" : ""}">
-              <div>
-                <div class="ag-row">
-                  <span class="ag-pill">${esc(a.category)}</span>
-                  <span class="ag-pill ${!a.https ? "sev-high" : ""}">${a.https ? "HTTPS" : "HTTP ⚠️"} • auth:${esc(a.auth || "none")}</span>
-                </div>
-                <div class="ag-title" style="margin-top:6px;">${esc(a.name)}</div>
-                <div class="ag-desc" style="margin-top:4px;">${esc(a.description)}</div>
-              </div>
-              <div class="ag-row" style="margin-top:6px;">
-                <a class="ag-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:1;text-align:center;">🔗 DOCS ↗</a>
-                <button type="button" class="btn-purge" data-delete-kind="apis" data-delete-id="${esc(aKey)}">🗑️ DELETE</button>
-              </div>
-            </div>`;
-        }).join("") || '<div class="ag-item"><div class="ag-desc">No matching public APIs.</div></div>';
-        if (items.length > slice.length) {
-          moreEl.innerHTML = `<button type="button" class="ag-btn" onclick="showMoreAgency()">LOAD MORE APIS (${slice.length} / ${items.length})</button>`;
-        }
-      }
-    }
-
-    async function openAgentPrompt(agentId) {
+    function openAgentPrompt(agentId) {
       const modal = document.getElementById("prompt-modal");
       const titleEl = document.getElementById("prompt-modal-title");
       const bodyEl = document.getElementById("prompt-modal-body");
       if (!modal || !titleEl || !bodyEl) return;
-      AG.currentAgentId = agentId;
+      PROMPT_STATE.id = agentId;
       titleEl.textContent = `🤖 Agent System Prompt: ${agentId}.md`;
-      bodyEl.textContent = "Loading markdown definition...";
-      modal.classList.add("open");
       const forged = getForgedNodes().find(f => f.id === agentId);
       if (forged && forged.promptMd) {
-        AG.rawPrompt = forged.promptMd;
-        bodyEl.textContent = AG.rawPrompt;
-        return;
+        PROMPT_STATE.raw = forged.promptMd;
+        bodyEl.textContent = PROMPT_STATE.raw;
+      } else {
+        PROMPT_STATE.raw = "";
+        bodyEl.textContent = `No markdown definition found for ${agentId}.`;
       }
-      try {
-        const res = await fetch(`../agency-core/agents/${encodeURIComponent(agentId)}.md`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        AG.rawPrompt = await res.text();
-        bodyEl.textContent = AG.rawPrompt;
-      } catch (e) {
-        AG.rawPrompt = "";
-        bodyEl.textContent = `Could not load ${agentId}.md (${e.message})`;
-      }
+      modal.classList.add("open");
     }
 
     function downloadAgentPrompt() {
-      if (!AG.rawPrompt) return;
-      const blob = new Blob([AG.rawPrompt], { type: "text/markdown;charset=utf-8" });
+      if (!PROMPT_STATE.raw) return;
+      const blob = new Blob([PROMPT_STATE.raw], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${AG.currentAgentId || "jarvis-agent"}.md`;
+      a.download = `${PROMPT_STATE.id || "jarvis-agent"}.md`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      logRoot("J.A.R.V.I.S.", `${AG.currentAgentId || "agent"}.md डाउनलोड किया गया।`, "#25D366");
+      logRoot("J.A.R.V.I.S.", `${PROMPT_STATE.id || "agent"}.md डाउनलोड किया गया।`, "#25D366");
     }
 
     function closePromptModal() {
@@ -1614,14 +853,14 @@
     }
 
     async function copyAgentPrompt() {
-      if (!AG.rawPrompt) return;
+      if (!PROMPT_STATE.raw) return;
       const btn = document.getElementById("btnCopyPrompt");
       try {
         if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(AG.rawPrompt);
+          await navigator.clipboard.writeText(PROMPT_STATE.raw);
         } else {
           const ta = document.createElement("textarea");
-          ta.value = AG.rawPrompt;
+          ta.value = PROMPT_STATE.raw;
           ta.setAttribute("readonly", "");
           ta.style.position = "fixed";
           ta.style.opacity = "0";
@@ -1646,12 +885,11 @@
       const divSel = document.getElementById("forge-division");
       const fb = document.getElementById("forge-feedback");
       if (fb) fb.style.display = "none";
-      const org = AG.loaded["data/org.json"];
-      if (divSel && org?.divisions && divSel.options.length <= 1) {
-        Object.entries(org.divisions).forEach(([k, d]) => {
+      if (divSel && divSel.options.length <= 1) {
+        CORE_FORGE_DIVISIONS.forEach(([k, label]) => {
           const opt = document.createElement("option");
           opt.value = k;
-          opt.textContent = `${d.label} (${k})`;
+          opt.textContent = `${label} (${k})`;
           divSel.appendChild(opt);
         });
       }
@@ -1775,9 +1013,6 @@
       if (needInput) needInput.value = "";
       closeAiForge();
       renderSovereignGrid();
-      updateAgencyKpis();
-      populateAgencyFilter();
-      if (typeof AG !== "undefined" && AG.tab === "agents") renderAgencyTab();
       logRoot("J.A.R.V.I.S. AI FORGE", `नया AI तैयार व सक्रिय किया गया: "${title}" (${uniqueId} • div:${div} • ${model})`, "#25D366");
     }
   </script>
