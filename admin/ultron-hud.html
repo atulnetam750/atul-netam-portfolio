@@ -662,7 +662,10 @@
         await syncSovereignTelemetry();
         const js = lastFeedSnapshot?.jarvis_system;
         const subs = js?.subsystems ? Object.entries(js.subsystems).map(([k, v]) => `${k}:${v}`).join(" | ") : "All Nodes Synchronized";
-        logRoot("J.A.R.V.I.S.", `House Party Protocol Executed -> ${subs} (Active Nodes: ${getAllSovereignNodes().length})`, "#fbbf24");
+        const purgedIds = getPurgedList();
+        const allNodes = getAllSovereignNodes();
+        const activeCount = allNodes.filter(ai => !purgedIds.includes(ai.id)).length;
+        logRoot("J.A.R.V.I.S.", `House Party Protocol Executed -> ${subs} (Active Nodes: ${activeCount}/${allNodes.length})`, "#fbbf24");
       } else if (unit === "FRIDAY") {
         await syncSovereignTelemetry();
         const fc = lastFeedSnapshot?.friday_combat;
@@ -879,6 +882,17 @@
                 if (sanitized.length === 0) localStorage.removeItem(k);
                 else localStorage.setItem(k, JSON.stringify(sanitized));
                 staleCleaned += (parsed.length - sanitized.length);
+              }
+            }
+          } else if (k === FORGED_STORAGE_KEY) {
+            if (!Array.isArray(parsed)) {
+              localStorage.removeItem(k);
+              corruptFixed++;
+            } else {
+              const sanitizedForged = parsed.filter(f => f && typeof f === "object" && typeof f.id === "string");
+              if (sanitizedForged.length !== parsed.length) {
+                saveForgedNodes(sanitizedForged);
+                corruptFixed += (parsed.length - sanitizedForged.length);
               }
             }
           }
