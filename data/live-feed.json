@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:16:09Z",
+  "updated_at": "2026-12-10T11:34:50Z",
   "summary": {
     "total_videos": 22,
     "total_views": 68959,
@@ -42,7 +42,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "b1be0fe4c6ae",
+        "hash": "b058de5f7ec5",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-10T11:15:57.133482+00:00",
+      "timestamp": "2026-12-10T11:34:35.991570+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -76,7 +76,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13142,
+      "views": 13143,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
@@ -161,7 +161,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3619,
+      "views": 3618,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
@@ -251,7 +251,7 @@
       "likes_display": "9",
       "duration_sec": 1496,
       "stats_status": "fresh",
-      "yt_title": "Narayanpur: अबूझमाड़ में देखने को मिला चुनावी प्रक्रिया में ऐतिहासिक बदलाव | Panchayat Chunav 2025",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/xIIu44nAJAQ/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=xIIu44nAJAQ"
     },
