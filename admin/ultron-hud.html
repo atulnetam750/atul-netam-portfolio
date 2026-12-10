@@ -245,6 +245,46 @@
       color: #e2e8f0;
     }
 
+    .purged-restore-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 170, 0, 0.1);
+      border: 1px solid rgba(255, 170, 0, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .purged-restore-bar.highlight {
+      box-shadow: 0 0 18px rgba(255, 170, 0, 0.35);
+      border-color: var(--friday-gold);
+    }
+
+    .purged-restore-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--friday-gold);
+    }
+
+    .purged-restore-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-restore-node {
+      background: rgba(37, 211, 102, 0.16);
+      color: var(--whatsapp-green);
+      border: 1px solid var(--whatsapp-green);
+      padding: 6px 11px;
+      font-size: 0.7rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
     .wa-fallback-link {
       display: inline-block;
       margin: 6px 0;
@@ -389,6 +429,8 @@
     </div>
   </div>
 
+  <div id="purged-restore-bar" class="purged-restore-bar"></div>
+
   <div class="terminal">
     <div class="terminal-head">
       <span>📡 STARK-4 EXECUTION CONSOLE (COMMANDER ATUL DIRECTIVES)</span>
@@ -501,6 +543,64 @@
       if (stream.children.length > 40) stream.lastChild.remove();
     }
 
+    function renderPurgedRestoreBar(purged, pulse = false) {
+      const bar = document.getElementById("purged-restore-bar");
+      if (!bar) return;
+      const validIds = CORE_AI_BLUEPRINT.map(ai => ai.id);
+      const validPurged = (Array.isArray(purged) ? purged : []).filter(id => validIds.includes(id));
+
+      if (validPurged.length === 0) {
+        bar.style.display = "none";
+        bar.classList.remove("highlight");
+        bar.innerHTML = "";
+        return;
+      }
+
+      bar.style.display = "flex";
+      bar.classList.toggle("highlight", Boolean(pulse));
+      bar.innerHTML = "";
+
+      const title = document.createElement("span");
+      title.className = "purged-restore-title";
+      title.textContent = `⚠️ परमानेंट डिलीट AI नोड्स (${validPurged.length}): ${validPurged.join(", ")}`;
+      bar.appendChild(title);
+
+      const actions = document.createElement("div");
+      actions.className = "purged-restore-actions";
+
+      validPurged.forEach(id => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-restore-node";
+        btn.textContent = `♻️ RESTORE ${id}`;
+        btn.addEventListener("click", () => jarvisRestoreNode(id));
+        actions.appendChild(btn);
+      });
+
+      if (validPurged.includes("ULTRON")) {
+        const forgeBtn = document.createElement("button");
+        forgeBtn.type = "button";
+        forgeBtn.className = "btn-sub-rebuild";
+        forgeBtn.style.flex = "0 0 auto";
+        forgeBtn.textContent = "🧬 AUTO-CREATE NEW SELF-HEAL AI";
+        forgeBtn.addEventListener("click", autoForgeMissingCoreAi);
+        actions.appendChild(forgeBtn);
+      }
+
+      if (validPurged.length > 1) {
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "btn-rebuild";
+        allBtn.style.padding = "6px 11px";
+        allBtn.style.fontSize = "0.7rem";
+        allBtn.textContent = `♻️ RESTORE ALL (${validPurged.length})`;
+        allBtn.addEventListener("click", jarvisRestoreAllPurged);
+        actions.appendChild(allBtn);
+      }
+
+      bar.appendChild(actions);
+    }
+
     function renderSovereignGrid() {
       const purged = getPurgedList();
       const allNodes = getAllSovereignNodes();
@@ -508,6 +608,7 @@
       const grid = document.getElementById("sovereign-grid");
 
       document.getElementById("active-counter").textContent = `Active Nodes: ${activeUnits.length} / ${allNodes.length}`;
+      renderPurgedRestoreBar(purged, false);
 
       grid.innerHTML = activeUnits.map(ai => `
         <div class="ai-card ${esc(ai.theme || "jarvis-root")}" id="node-${esc(ai.id)}">
@@ -716,26 +817,118 @@
       logRoot("J.A.R.V.I.S.", `REBUILD COMPLETE: 100% क्लीन और फ्रेश ${getAllSovereignNodes().length}-AI आर्किटेक्चर सक्रिय है।`, "#25D366");
     }
 
+    function jarvisRestoreNode(targetId) {
+      if (!targetId) return;
+      clearTimeout(armTimers[targetId]);
+      const purged = getPurgedList().filter(id => id !== targetId);
+      try {
+        if (purged.length === 0) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, JSON.stringify(purged));
+      } catch (_) {}
+      logRoot("J.A.R.V.I.S.", `♻️ RESTORED: "${targetId}" को वापस सक्रिय कर दिया गया है।`, "#25D366");
+      renderSovereignGrid();
+    }
+
+    function jarvisRestoreAllPurged() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      logRoot("J.A.R.V.I.S.", "♻️ ALL RESTORED: सभी डिलीट किए गए कोर AI नोड्स को वापस बहाल कर दिया गया है।", "#25D366");
+      renderSovereignGrid();
+    }
+
+    function autoForgeMissingCoreAi() {
+      const existing = getForgedNodes().some(f => f.id === "self-healing-watchdog-sentinel" || f.title === "Self-Healing Watchdog Sentinel");
+      if (existing) {
+        logRoot("J.A.R.V.I.S.", "Self-Healing Watchdog Sentinel पहले से सक्रिय है — J.A.R.V.I.S. ने सिंक अपडेट किया।", "#00f0ff");
+        syncSovereignTelemetry();
+        return;
+      }
+      const needInput = document.getElementById("forge-need");
+      if (needInput) needInput.value = "";
+      submitAiForge(true);
+    }
+
     async function runUltronSelfHeal() {
-      const purged = getPurgedList();
       let corruptFixed = 0;
+      let staleCleaned = 0;
+      let staleCachesCleared = 0;
+
+      // 1. Remove obsolete legacy keys left over from older versions
+      ["cached_explore_abujhmad", "atul_auto_projects", "AGENCY_PURGED_ITEMS_V1", "STARK_AGENCY_PURGED_V1"].forEach(oldKey => {
+        try {
+          if (localStorage.getItem(oldKey) !== null) {
+            localStorage.removeItem(oldKey);
+            staleCleaned++;
+          }
+        } catch (_) {}
+      });
+
+      // 2. Validate active JSON keys & sanitize purged node list
+      const validIds = new Set(CORE_AI_BLUEPRINT.map(ai => ai.id));
       ["cached_yt_videos", "cached_ibc24_news", "JARVIS_PERMANENT_PURGED_NODES_V1", "JARVIS_FORGED_AI_NODES_V1", "JARVIS_OMEGA_NEURAL_BRAIN_V9"].forEach(k => {
         try {
-          const v = localStorage.getItem(k);
-          if (v) JSON.parse(v);
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (k === STORAGE_KEY) {
+            if (!Array.isArray(parsed)) {
+              localStorage.removeItem(k);
+              corruptFixed++;
+            } else {
+              const sanitized = parsed.filter(id => typeof id === "string" && validIds.has(id));
+              if (sanitized.length !== parsed.length) {
+                if (sanitized.length === 0) localStorage.removeItem(k);
+                else localStorage.setItem(k, JSON.stringify(sanitized));
+                staleCleaned += (parsed.length - sanitized.length);
+              }
+            }
+          }
         } catch (_) {
           try { localStorage.removeItem(k); } catch (__) {}
           corruptFixed++;
         }
       });
+
+      // 3. Clean old Service Worker caches when multiple buckets exist
+      if (typeof caches !== "undefined" && typeof caches.keys === "function") {
+        try {
+          const keys = (await caches.keys()).filter(k => k.startsWith("atul-portfolio-"));
+          if (keys.length > 1) {
+            keys.sort((a, b) => {
+              const na = parseInt(a.replace(/\D+/g, ""), 10) || 0;
+              const nb = parseInt(b.replace(/\D+/g, ""), 10) || 0;
+              return nb - na;
+            });
+            for (const oldCache of keys.slice(1)) {
+              if (await caches.delete(oldCache)) staleCachesCleared++;
+            }
+          }
+        } catch (_) {}
+      }
+
+      // 4. Sync & audit live feed integrity
       await syncSovereignTelemetry();
+      const videosCount = Array.isArray(lastFeedSnapshot?.videos) ? lastFeedSnapshot.videos.length : 0;
+      const newsCount = Array.isArray(lastFeedSnapshot?.ibc24_narayanpur) ? lastFeedSnapshot.ibc24_narayanpur.length : 0;
+      const totalCleaned = corruptFixed + staleCleaned + staleCachesCleared;
+
+      const purged = getPurgedList();
       if (purged.includes("ULTRON")) {
-        logRoot("J.A.R.V.I.S.", `ULTRON परमानेंट डिलीट है — J.A.R.V.I.S. ने डायरेक्ट कैश व डेटा रिपेयर (${corruptFixed} फ़िक्स) पूरा किया।`, "#ffaa00");
+        renderSovereignGrid();
+        renderPurgedRestoreBar(purged, true);
+        logRoot(
+          "J.A.R.V.I.S.",
+          `ULTRON अभी डिलीट है — J.A.R.V.I.S. ने डायरेक्ट ऑडिट पूरा किया (${videosCount} वीडियो, ${newsCount} न्यूज़ वेरिफ़ाइड, ${totalCleaned} कैश/डेटा क्लीन)। ULTRON वापस लाने के लिए ऊपर '♻️ RESTORE ULTRON' या '🧬 AUTO-CREATE NEW SELF-HEAL AI' दबाएं।`,
+          "#ffaa00"
+        );
       } else {
         const u = CORE_AI_BLUEPRINT.find(x => x.id === "ULTRON");
-        if (u) u.telemetry = `Clean Audit (${corruptFixed} repaired)`;
+        if (u) u.telemetry = `Verified ${videosCount}V/${newsCount}N | ${totalCleaned} Cleaned`;
         renderSovereignGrid();
-        logRoot("ULTRON", `J.A.R.V.I.S. के आदेश पर लाइव डेटा और कैश सेल्फ-हीलिंग (${corruptFixed} फ़िक्स) पूरी हुई।`, "#ff2a4b");
+        logRoot(
+          "ULTRON",
+          `J.A.R.V.I.S. के आदेश पर लाइव ऑडिट पूरा (${videosCount} वीडियो व ${newsCount} न्यूज़ वेरिफ़ाइड, ${totalCleaned} कैश/डेटा आइटम साफ़)।`,
+          "#ff2a4b"
+        );
       }
     }
 
