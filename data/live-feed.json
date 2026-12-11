@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-10T23:52:11Z",
+  "updated_at": "2026-12-11T14:18:23Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 68976,
+    "total_views": 69011,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 82
@@ -42,7 +42,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "eeddd9211310",
+        "hash": "3ea7c56a8d1f",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-10T23:51:55.005940+00:00",
+      "timestamp": "2026-12-11T14:18:10.653009+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -76,7 +76,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13146,
+      "views": 13154,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
@@ -110,7 +110,7 @@
       "channel": "IBC24 BASTAR",
       "cat": "जन-सरोकार",
       "mention": true,
-      "views": 13798,
+      "views": 13800,
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
@@ -178,7 +178,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1880,
+      "views": 1882,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
@@ -365,7 +365,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1806,
+      "views": 1807,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
@@ -399,7 +399,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9727,
+      "views": 9742,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -416,7 +416,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 3373,
+      "views": 3379,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 103,
@@ -433,7 +433,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1270,
+      "views": 1271,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
