@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-14T22:06:59Z",
+  "updated_at": "2026-12-15T16:31:59Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 69143,
+    "total_views": 69177,
     "total_likes": 325,
     "likes_tracked_videos": 11,
-    "ibc24_news_count": 82
+    "ibc24_news_count": 83
   },
   "jarvis_system": {
     "protocol": "HOUSE_PARTY_PROTOCOL",
@@ -42,11 +42,11 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "cf67e675bed7",
+        "hash": "b0bb05d41688",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
-        "hash": "46d404fbb12c",
+        "hash": "262401caee95",
         "status": "ASSIMILATED"
       }
     }
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-14T22:06:45.244169+00:00",
+      "timestamp": "2026-12-15T16:31:43.600150+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -76,7 +76,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13162,
+      "views": 13166,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
@@ -110,7 +110,7 @@
       "channel": "IBC24 BASTAR",
       "cat": "जन-सरोकार",
       "mention": true,
-      "views": 13811,
+      "views": 13812,
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
@@ -178,7 +178,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1891,
+      "views": 1894,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
@@ -314,7 +314,7 @@
       "channel": "IBC24",
       "cat": "संस्कृति एवं आयोजन",
       "mention": false,
-      "views": 1216,
+      "views": 1217,
       "likes": 25,
       "likes_display": "25",
       "duration_sec": 819,
@@ -331,7 +331,7 @@
       "channel": "IBC24",
       "cat": "संस्कृति एवं आयोजन",
       "mention": false,
-      "views": 455,
+      "views": 456,
       "likes": 6,
       "likes_display": "6",
       "duration_sec": 945,
@@ -348,7 +348,7 @@
       "channel": "IBC24",
       "cat": "संस्कृति एवं आयोजन",
       "mention": false,
-      "views": 830,
+      "views": 831,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 117,
@@ -365,7 +365,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1808,
+      "views": 1809,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
@@ -382,7 +382,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1192,
+      "views": 1193,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 90,
@@ -399,7 +399,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9811,
+      "views": 9828,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -416,7 +416,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 3404,
+      "views": 3407,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 103,
@@ -433,7 +433,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1275,
+      "views": 1276,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
@@ -444,6 +444,14 @@
     }
   ],
   "ibc24_narayanpur": [
+    {
+      "title": "छत्तीसगढ़ में थाना प्रभारियों का ट्रांसफर, 8 पुलिसकर्मियों को नए जगहों पर मिली तैनाती, SP दफ्तर से लिस्ट जारी",
+      "url": "https://www.ibc24.in/chhattisgarh/narayanpur/chhattisgarh-narayanpur-police-transfer-order-8-personnel-new-posting-thana-incharge-3862288.html",
+      "date": "15 Dec 2026 | 11:52 am",
+      "image": "",
+      "category": "Narayanpur",
+      "source": "IBC24 News RSS"
+    },
     {
       "title": "बस्तर में नक्सली खत्म, अब जंगल उगल रहा है उनके छिपाए हथियार",
       "url": "https://www.ibc24.in/ibc24-originals/narayanpur-pangur-forest-naxal-dump-weapons-recovered-search-operation-3850972.html",
@@ -1013,7 +1021,7 @@
       "source": "IBC24 News Portal"
     },
     {
-      "title": "Narayanpur News: नक्सली कमांडर भूपति की तलाश में निकली थी पुलिस, मारी गई दो महिला नक्सली, शव बरामद",
+      "title": "Two women Maoists killed in encounter: छत्तीसगढ़ के नारायणपुर में सुरक्षाबलों के साथ मुठभेड़ में दो महिला नक्सली ढेर",
       "url": "https://www.ibc24.in/narayanpur/two-women-maoists-killed-in-encounter-with-security-forces-in-chhattisgarhs-narayanpur-see-3135149.html",
       "date": "26 Jun 2025 | 6:45 pm",
       "image": "https://images.ibc24.in/wp-content/uploads/2025/06/sunder-raj_V_jpg--340x200-4g.webp",
