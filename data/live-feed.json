@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-19T00:20:06Z",
+  "updated_at": "2026-12-19T05:59:34Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 69316,
+    "total_views": 69325,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 83
@@ -42,7 +42,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "c8696dd51180",
+        "hash": "f8821b22e417",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-19T00:19:52.904040+00:00",
+      "timestamp": "2026-12-19T05:59:18.886955+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -161,7 +161,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3624,
+      "views": 3625,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
@@ -178,7 +178,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1900,
+      "views": 1901,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 249,
@@ -268,7 +268,7 @@
       "likes_display": "20",
       "duration_sec": 1257,
       "stats_status": "fresh",
-      "yt_title": "अति संवेदनशील इलाकों में पहली बार होने जा रहा मतदान,मतदान दलों को हेलीकॉप्टर से भेजा गया |Narayanpur",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/vatiFZ1jc_E/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=vatiFZ1jc_E"
     },
@@ -319,7 +319,7 @@
       "likes_display": "25",
       "duration_sec": 819,
       "stats_status": "fresh",
-      "yt_title": "Abujhmad Peace Half Marathon 2025 : अबूझमाड़ पीस मैराथन की तैयारी जोरों पर जारी | Narayanpur News",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/CZdfSLwGMXg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=CZdfSLwGMXg"
     },
@@ -399,7 +399,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9880,
+      "views": 9883,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -433,7 +433,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1288,
+      "views": 1292,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
