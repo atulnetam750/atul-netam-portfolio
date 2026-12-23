@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-23T05:24:21Z",
+  "updated_at": "2026-12-23T13:23:14Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 69429,
+    "total_views": 69437,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 83
@@ -42,7 +42,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "a74dc57f549c",
+        "hash": "38926040fa7f",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-23T05:24:06.161097+00:00",
+      "timestamp": "2026-12-23T13:22:54.247238+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -76,7 +76,7 @@
       "channel": "IBC24",
       "cat": "नक्सल एवं सुरक्षा",
       "mention": true,
-      "views": 13205,
+      "views": 13206,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 1409,
@@ -110,7 +110,7 @@
       "channel": "IBC24 BASTAR",
       "cat": "जन-सरोकार",
       "mention": true,
-      "views": 13822,
+      "views": 13823,
       "likes": 175,
       "likes_display": "175",
       "duration_sec": 1462,
@@ -161,7 +161,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3631,
+      "views": 3632,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
@@ -297,7 +297,7 @@
       "channel": "IBC24",
       "cat": "चुनाव कवरेज",
       "mention": false,
-      "views": 1463,
+      "views": 1465,
       "likes": 5,
       "likes_display": "5",
       "duration_sec": 542,
@@ -399,7 +399,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9922,
+      "views": 9923,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -433,7 +433,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1306,
+      "views": 1308,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
