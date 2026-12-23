@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-22T23:46:10Z",
+  "updated_at": "2026-12-23T05:24:21Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 69427,
+    "total_views": 69429,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 83
@@ -42,7 +42,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "abadfb2ff123",
+        "hash": "a74dc57f549c",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-22T23:45:57.252781+00:00",
+      "timestamp": "2026-12-23T05:24:06.161097+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -348,7 +348,7 @@
       "channel": "IBC24",
       "cat": "संस्कृति एवं आयोजन",
       "mention": false,
-      "views": 831,
+      "views": 832,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 117,
@@ -399,7 +399,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9921,
+      "views": 9922,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
