@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26T02:49:21Z",
+  "updated_at": "2026-12-26T09:34:26Z",
   "summary": {
     "total_videos": 22,
-    "total_views": 69510,
+    "total_views": 69520,
     "total_likes": 325,
     "likes_tracked_videos": 11,
     "ibc24_news_count": 83
@@ -42,7 +42,7 @@
     "anomalies_recovered": 0,
     "hive_hashes": {
       "YOUTUBE_VIDEOS_FEED": {
-        "hash": "c30955859ac1",
+        "hash": "72805f2815a5",
         "status": "ASSIMILATED"
       },
       "NARAYANPUR_NEWS_FEED": {
@@ -55,7 +55,7 @@
     "commander": "ATUL_NETAM",
     "authorized": true,
     "orbital_scan": {
-      "timestamp": "2026-12-26T02:49:07.553181+00:00",
+      "timestamp": "2026-12-26T09:34:09.834731+00:00",
       "sector": "Narayanpur-Abujhmad",
       "coordinates": {
         "lat": 19.7167,
@@ -127,7 +127,7 @@
       "channel": "IBC24 BASTAR",
       "cat": "संस्कृति एवं आयोजन",
       "mention": true,
-      "views": 80,
+      "views": 81,
       "likes": 1,
       "likes_display": "1",
       "duration_sec": 1960,
@@ -149,7 +149,7 @@
       "likes_display": "4",
       "duration_sec": 653,
       "stats_status": "fresh",
-      "yt_title": "नक्सल प्रभावित नारायणपुर में समृद्ध सांस्कृतिक धरोहर उत्सव | Narayanpur News",
+      "yt_title": "",
       "thumbnail": "https://i.ytimg.com/vi/nG_WrINs7Xc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=nG_WrINs7Xc"
     },
@@ -161,7 +161,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 3634,
+      "views": 3635,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 175,
@@ -365,7 +365,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1824,
+      "views": 1826,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 73,
@@ -382,7 +382,7 @@
       "channel": "IBC24",
       "cat": "जन-सरोकार",
       "mention": false,
-      "views": 1204,
+      "views": 1207,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 90,
@@ -399,7 +399,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 9945,
+      "views": 9947,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 37,
@@ -433,7 +433,7 @@
       "channel": "IBC24",
       "cat": "बाढ़ एवं आपदा",
       "mention": false,
-      "views": 1320,
+      "views": 1321,
       "likes": null,
       "likes_display": "—",
       "duration_sec": 43,
